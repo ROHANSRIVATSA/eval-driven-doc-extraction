@@ -1,18 +1,28 @@
 """Read single members out of a large remote zip file with HTTP range requests.
 
-The IRS publishes Form 990 e-file XML as zip files of 100 to 350 MB each. A zip's
+The IRS publishes Form 990 e-file XML as zip files of 57 MB to 1.2 GB each. A zip's
 table of contents sits at the end of the file, so one filing can be read with a
 handful of small range requests instead of downloading the whole zip.
+
+Some IRS zips (for example 2025_TEOS_XML_05A, 05B and 11B) use Deflate64
+(compression method 9), which the standard zipfile module cannot read.
+read_member handles it with the inflate64 package.
 """
 
 from __future__ import annotations
 
 import io
+import struct
 import urllib.request
 import zipfile
+import zlib
 from collections.abc import Callable
 
+import inflate64
+
 USER_AGENT = "hospital990/0.1 (research on public IRS filings)"
+DEFLATE64 = 9
+_LOCAL_HEADER = struct.Struct("<4s5H3L2H")  # 30-byte local file header
 
 FetchRange = Callable[[int, int], bytes]
 """Return bytes [start, end] inclusive of the remote file."""
@@ -100,3 +110,24 @@ def member_index(zf: zipfile.ZipFile) -> dict[str, str]:
         if base.endswith(".xml"):
             out[base.split("_", 1)[0]] = name
     return out
+
+
+def read_member(zf: zipfile.ZipFile, name: str) -> bytes:
+    """Read one member, including Deflate64 members that zipfile cannot decompress."""
+    info = zf.getinfo(name)
+    if info.compress_type != DEFLATE64:
+        return zf.read(name)
+    fp = zf.fp
+    if fp is None:
+        raise ValueError("zip file is closed")
+    fp.seek(info.header_offset)
+    header = fp.read(_LOCAL_HEADER.size)
+    fields = _LOCAL_HEADER.unpack(header)
+    if fields[0] != b"PK\x03\x04":
+        raise zipfile.BadZipFile(f"bad local header for {name}")
+    name_len, extra_len = fields[-2], fields[-1]
+    fp.seek(info.header_offset + _LOCAL_HEADER.size + name_len + extra_len)
+    data = inflate64.Inflater().inflate(fp.read(info.compress_size))
+    if zlib.crc32(data) != info.CRC or len(data) != info.file_size:
+        raise zipfile.BadZipFile(f"CRC or size mismatch for {name}")
+    return data

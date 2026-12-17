@@ -7,7 +7,9 @@ license = "MIT"
 authors = [{ name = "Rohan A" }]
 requires-python = ">=3.12"
 dependencies = [
+    "inflate64>=1.0.4",
     "pydantic>=2.14.4",
+    "pypdfium2>=5.15.2",
 ]
 
 [project.scripts]
