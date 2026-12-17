@@ -1,0 +1,35 @@
+[project]
+name = "hospital990"
+version = "0.1.0"
+description = "Eval-driven extraction of financial fields from nonprofit hospital tax filings (IRS Form 990 with Schedule H)"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Rohan A" }]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+hospital990 = "hospital990.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
