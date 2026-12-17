@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data: never committed, rebuilt from manifests
+data/raw/
+data/scans/
+data/cache/
+
+# Run traces (large, rebuilt by reruns)
+results/runs/*.jsonl
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
