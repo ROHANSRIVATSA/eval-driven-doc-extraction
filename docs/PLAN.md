@@ -16,6 +16,15 @@ This file holds the original project prompt (below, unchanged) and the amendment
 - **Phase 7:** "prompt caching" and "Message Batches API" become Gemini's caching and batch features, if the free tier offers them; otherwise they are dropped and the cascade comparison stands on its own.
 - **Local model:** this laptop (8 GB RAM, no usable GPU) cannot run a useful local model at speed. Phase 11 stays a stretch goal, possibly run on a free cloud GPU (Kaggle or Colab).
 
+### 2026-12-17: corrections from checking current docs
+
+These replace the matching points above where they conflict. Model IDs and limits are rechecked against the docs at the start of Phase 2.
+
+- **GitHub Models was retired on 2026-07-30** ([GitHub changelog](https://github.blog/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026)). It is no longer the CI gate provider. Proposed replacement, to confirm in Phase 8: the Gemini free tier with the key in a GitHub secret, plus a response cache keyed by prompt hash so unchanged prompts make no API calls. The full dev suite may run weekly instead of nightly to stay inside the daily quota.
+- **IRS XML source:** the AWS S3 bucket `irs-form-990` is empty. Use the zip files and `index_YYYY.csv` files from [irs.gov Form 990 Series Downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) (years 2019 onward). The server accepts HTTP range requests, so single XML files can be read out of a remote zip without downloading the whole zip.
+- **Gemini free tier:** no Batch API on the free tier, so the Phase 7 batch mode is dropped. Context caching is free on some models but not on Flash-Lite models. Per-model rate limits are shown only in the AI Studio dashboard and are read from there once the key exists.
+- **Sampling:** current Gemini models ignore temperature, top_p, and top_k.
+
 ---
 
 ## Original prompt (2026-12-17)

@@ -36,8 +36,9 @@ Not in scope: web UI, vector database, agent.
 ## LLM calls
 
 - Budget is $0. Use free tiers only. Never enable billing or call a paid endpoint.
-- Primary provider: Google Gemini API free tier through the official `google-genai` Python SDK. CI gate provider: GitHub Models (free, `GITHUB_TOKEN` in Actions). Providers sit behind one small interface in the package so they can be swapped.
-- Before writing any call, check the current provider docs for model IDs, structured outputs, caching, batch mode, rate limits, and which request parameters current models accept. Do not design anything that depends on token logprobs.
+- Provider: Google Gemini API free tier through the official `google-genai` Python SDK (docs now live at aistudio.google.com/docs). The provider sits behind one small interface in the package so it can be swapped.
+- Before writing any call, check the current provider docs for model IDs, structured outputs, caching, rate limits, and which request parameters current models accept. Current Gemini models ignore temperature and other sampling parameters, so measure variance with repeated runs. Do not design anything that depends on token logprobs.
+- Free-tier prompts and responses may be used by Google to improve its products. Only public IRS data goes to the API.
 - Model IDs live in config, never hardcoded. Two tiers: a cheap model and a strong model.
 - Before any run that calls an API, print the estimated request and token count and compare it to the free-tier daily limits. Ask Rohan before any run expected to use more than half of a day's free quota for any model.
 - API keys come from the environment (`.env`, git-ignored). `.env.example` is committed.
