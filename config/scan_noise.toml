@@ -1,0 +1,12 @@
+# Synthetic scan noise applied to clean IRS page images (Phase 1).
+# Each page draws its own values from these ranges with a seed derived from the
+# filing ID and page number, so the same filing always gets the same "scan".
+
+dpi = 150                       # render resolution before noise
+rotation_deg = [-1.5, 1.5]      # skew from a crooked page on the scanner glass
+blur_radius = [0.3, 1.0]        # Gaussian blur, in pixels
+contrast = [0.65, 0.95]         # 1.0 = unchanged; lower = washed out
+brightness = [0.95, 1.12]       # 1.0 = unchanged
+shading_strength = [0.0, 0.15]  # darkening toward one edge (uneven lighting)
+speckle_density = [0.0005, 0.003]  # fraction of pixels flipped to dark or light
+jpeg_quality = [35, 70]         # lower = more compression artifacts
