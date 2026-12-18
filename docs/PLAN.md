@@ -32,6 +32,8 @@ See [FEASIBILITY.md](FEASIBILITY.md) for the numbers.
 - **Data source:** build the dataset from IRS files. XML comes from the irs.gov zip files. PDFs come from `apps.irs.gov/pub/epostcard/cor/`, with file names from the ProPublica API.
 - **Input paths:** the IRS PDFs have no text layer, so the two Phase 2 paths become (a) Tesseract OCR text into the cheap model and (b) page images into a vision model. Synthetic scan noise applies to both.
 - **Real paper filings:** dropped. Every input is already a page image, so the hand-labeled paper set from Phase 1 is not needed.
+- **XML source changed to a mirror.** From 2026-12-18 the IRS server redirects most XML zip downloads to its 404 page. XML now comes from the GivingTuesday 990 data lake (`gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/<object_id>_public.xml`), which mirrors the IRS files: 17 of 17 returns read from IRS zips were byte-identical to the mirror copies. Every file is still checked against the sha256 in the manifest.
+- **One return per filing period.** EINs with more than one Form 990 for the same tax period (an original and an amendment) are skipped, because the PDF listed for that period may belong to the other return.
 
 ---
 
