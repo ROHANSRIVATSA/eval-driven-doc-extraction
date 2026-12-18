@@ -30,7 +30,7 @@ class ManifestEntry(BaseModel):
     tax_period: str  # YYYYMM of the tax period end
     index_year: int
     return_version: str
-    irs_batch: str  # XML_BATCH_ID from the IRS index; empty for the 2023 index
+    irs_batch: str | None = None  # XML_BATCH_ID from the IRS index; None for the 2023 index
     xml_url: str
     xml_sha256: str
     xml_bytes: int

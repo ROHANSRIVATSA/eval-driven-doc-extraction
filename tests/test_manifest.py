@@ -50,12 +50,13 @@ class FakeSources:
 
 
 def test_manifest_round_trip_keeps_none_and_order(tmp_path: Path) -> None:
-    entries = [_entry(filing_id="2"), _entry(filing_id="1", cy_total_revenue=None)]
+    entries = [_entry(filing_id="2"), _entry(filing_id="1", cy_total_revenue=None, irs_batch=None)]
     path = tmp_path / "filings.csv"
     write_manifest(entries, path)
     back = read_manifest(path)
     assert [e.filing_id for e in back] == ["1", "2"]
     assert back[0].cy_total_revenue is None
+    assert back[0].irs_batch is None  # the 2023 index has no batch column
     assert back[1] == entries[0]
 
 
