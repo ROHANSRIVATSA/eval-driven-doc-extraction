@@ -12,6 +12,9 @@ from typing import Any
 
 XML_BASE = "https://apps.irs.gov/pub/epostcard/990/xml"
 IRS_PDF_BASE = "https://apps.irs.gov/pub/epostcard/cor"
+XML_MIRROR = (
+    "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/{object_id}_public.xml"
+)
 PROPUBLICA_ORG = "https://projects.propublica.org/nonprofits/api/v2/organizations/{ein}.json"
 DOWNLOADS_PAGE = "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
 BMF_URL = "https://www.irs.gov/pub/irs-soi/eo{region}.csv"
@@ -104,3 +107,8 @@ def pdf_file_for_period(org: dict[str, Any], tax_period: str) -> str | None:
 
 def irs_pdf_url(pdf_file: str) -> str:
     return f"{IRS_PDF_BASE}/{urllib.parse.quote(pdf_file)}"
+
+
+def mirror_xml_url(object_id: str) -> str:
+    """IRS e-file XML for one return, from the GivingTuesday 990 data lake mirror."""
+    return XML_MIRROR.format(object_id=object_id)

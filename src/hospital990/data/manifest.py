@@ -2,6 +2,10 @@
 
 The manifest is committed; the files are not. `fetch_manifest` rebuilds data/raw
 from the manifest alone and refuses files whose hash does not match.
+
+XML comes from the GivingTuesday 990 data lake, a mirror of the IRS e-file XML keyed
+by IRS object ID. On 2026-12-18, 17 of 17 returns read from IRS zips were
+byte-identical to the mirror copies. irs_batch records the IRS zip named in the index.
 """
 
 from __future__ import annotations
@@ -10,13 +14,12 @@ import csv
 import hashlib
 import os
 import urllib.request
-from collections import defaultdict
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
 from pydantic import BaseModel
 
-from hospital990.remote_zip import USER_AGENT, member_index, open_remote_zip, read_member
+from hospital990.remote_zip import USER_AGENT
 
 
 class ManifestEntry(BaseModel):
@@ -27,8 +30,8 @@ class ManifestEntry(BaseModel):
     tax_period: str  # YYYYMM of the tax period end
     index_year: int
     return_version: str
-    xml_zip_url: str
-    xml_member: str
+    irs_batch: str  # XML_BATCH_ID from the IRS index; empty for the 2023 index
+    xml_url: str
     xml_sha256: str
     xml_bytes: int
     pdf_url: str
@@ -95,47 +98,24 @@ def _http_get(url: str) -> bytes:
         return resp.read()
 
 
-def _zip_reader(url: str) -> Callable[[str], bytes]:
-    zf, _ = open_remote_zip(url)
-    names = set(member_index(zf).values())
-
-    def read(member: str) -> bytes:
-        if member not in names:
-            raise KeyError(f"{member} not in {url}")
-        return read_member(zf, member)
-
-    return read
-
-
 def fetch_manifest(
     entries: list[ManifestEntry],
     raw: Path,
     *,
     http_get: Callable[[str], bytes] = _http_get,
-    zip_reader: Callable[[str], Callable[[str], bytes]] = _zip_reader,
     log: Callable[[str], None] = print,
 ) -> dict[str, int]:
     """Download every file in the manifest into raw/, skipping files already verified."""
     stats = {"xml_ok": 0, "xml_fetched": 0, "pdf_ok": 0, "pdf_fetched": 0}
-    need_xml: dict[str, list[ManifestEntry]] = defaultdict(list)
     for e in entries:
-        p = e.xml_path(raw)
-        if p.exists() and sha256_file(p) == e.xml_sha256:
-            stats["xml_ok"] += 1
-        else:
-            need_xml[e.xml_zip_url].append(e)
-    for url, group in need_xml.items():
-        read = zip_reader(url)
-        for e in group:
-            write_verified(e.xml_path(raw), read(e.xml_member), e.xml_sha256)
-            stats["xml_fetched"] += 1
-        log(f"xml: {len(group)} from {url.rsplit('/', 1)[-1]}")
-    for e in entries:
-        p = e.pdf_path(raw)
-        if p.exists() and sha256_file(p) == e.pdf_sha256:
-            stats["pdf_ok"] += 1
-            continue
-        write_verified(p, http_get(e.pdf_url), e.pdf_sha256)
-        stats["pdf_fetched"] += 1
-        log(f"pdf: {e.pdf_file}")
+        for kind, path, url, sha in (
+            ("xml", e.xml_path(raw), e.xml_url, e.xml_sha256),
+            ("pdf", e.pdf_path(raw), e.pdf_url, e.pdf_sha256),
+        ):
+            if path.exists() and sha256_file(path) == sha:
+                stats[f"{kind}_ok"] += 1
+                continue
+            write_verified(path, http_get(url), sha)
+            stats[f"{kind}_fetched"] += 1
+            log(f"{kind}: {path.name}")
     return stats
