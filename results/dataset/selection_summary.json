@@ -1,0 +1,20 @@
+{
+  "args": {
+    "years": "2023,2024,2025",
+    "per_year": 110,
+    "seed": 20261218,
+    "pause": 1.5,
+    "download_inputs": false
+  },
+  "selected": 330,
+  "selected_by_index_year": {
+    "2023": 110,
+    "2025": 110,
+    "2024": 110
+  },
+  "attempt_outcomes": {
+    "ok": 330,
+    "no_schedule_h": 65,
+    "no_pdf_listed": 40
+  }
+}
