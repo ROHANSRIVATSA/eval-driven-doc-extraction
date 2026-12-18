@@ -25,6 +25,14 @@ These replace the matching points above where they conflict. Model IDs and limit
 - **Gemini free tier:** no Batch API on the free tier, so the Phase 7 batch mode is dropped. Context caching is free on some models but not on Flash-Lite models. Per-model rate limits are shown only in the AI Studio dashboard and are read from there once the key exists.
 - **Sampling:** current Gemini models ignore temperature, top_p, and top_k.
 
+### 2026-12-18: decisions after the Phase 1 feasibility check
+
+See [FEASIBILITY.md](FEASIBILITY.md) for the numbers.
+
+- **Data source:** build the dataset from IRS files. XML comes from the irs.gov zip files. PDFs come from `apps.irs.gov/pub/epostcard/cor/`, with file names from the ProPublica API.
+- **Input paths:** the IRS PDFs have no text layer, so the two Phase 2 paths become (a) Tesseract OCR text into the cheap model and (b) page images into a vision model. Synthetic scan noise applies to both.
+- **Real paper filings:** dropped. Every input is already a page image, so the hand-labeled paper set from Phase 1 is not needed.
+
 ---
 
 ## Original prompt (2026-12-17)
