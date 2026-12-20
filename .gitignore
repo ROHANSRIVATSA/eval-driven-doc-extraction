@@ -25,3 +25,7 @@ results/runs/*.jsonl
 .DS_Store
 .idea/
 .vscode/
+
+# Run outputs: predictions and traces stay local; summaries are committed deliberately
+results/runs/*/traces/
+results/runs/*/predictions/
