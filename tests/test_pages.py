@@ -52,3 +52,33 @@ def test_parse_tsv_groups_lines_and_averages_confidence():
     assert r.text == "Total revenue\n1,234"
     assert r.words == 3
     assert r.mean_conf == 80.0
+
+
+def test_find_pages_tolerates_scan_noise():
+    # Strips read from a noisy scan-variant filing (202323179349304097).
+    strips = [
+        F1,
+        "plcidldeedl Sods Page 2 HEXMMIEE statement of Program Service Accomplishments",
+        "",
+        "file GRAPHIC print - DO NOT PROCESS | As Filed Data -] CHEDULEH Hospitals [OMB No.",
+        "chedule H (Form 990) 2022 Li EY EEMETE community Building Activities Complete",
+        "poctstactnielinhth Merch edated Hau ad Page 3 KEEN Facitity torormation",
+    ]
+    pm = find_pages(strips)
+    assert pm.pages["sch_h_p1"] == 3
+    assert pm.pages["sch_h_p2"] == 4
+    assert pm.pages["sch_h_p3"] == 5
+
+
+def test_section_title_finds_page_3_but_not_its_continuation():
+    strips = [
+        F1,
+        F2,
+        "garbled",
+        "garbled",
+        "x Facility Information (continued)",
+        "Facility Information",
+    ]
+    pm = find_pages(strips)
+    assert pm.pages["sch_h_p3"] == 5
+    assert pm.pages["sch_h_p1"] == 3

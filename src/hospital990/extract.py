@@ -202,6 +202,8 @@ class OcrCache:
         return self.directory / doc.filing_id / sub
 
     def strip(self, doc: Document, page: int, dpi: int, height: float) -> str:
+        if doc.variant == "scan":
+            dpi = max(dpi, doc.noise.dpi)  # downscaling a noisy page loses the header text
         path = self._dir(doc) / f"strip-{dpi}-{height}-{page}.txt"
         if path.exists():
             return path.read_text()

@@ -117,8 +117,14 @@ def strip_text(doc: Document, page: int, dpi: int, height: float) -> str:
     return " ".join(ocr_image(img.crop((0, 0, w, max(1, int(h * height))))).text.split())
 
 
-_SCH_H_PAGE = re.compile(r"schedule\s*h\s*\(form\s*990\).{0,20}?page\s*([0-9])", re.I)
-_SCH_H_FIRST = re.compile(r"schedule\s*h\b.{0,40}hospitals", re.I)
+# Scan noise often drops the first letter ("CHEDULEH Hospitals"), so "s" is optional.
+_SCH_H_PAGE = re.compile(r"s?chedule\s*h\s*\(form\s*990\).{0,20}?page\s*([0-9])", re.I)
+_SCH_H_FIRST = re.compile(r"s?chedule\s*h.{0,40}hospitals", re.I)
+# Section titles printed at the top of Schedule H pages 2 and 3, for when "Page N" is unreadable.
+_SCH_H_TITLES = {
+    2: re.compile(r"community\s*building\s*activities", re.I),
+    3: re.compile(r"facility\s*[a-z]{0,3}nformation(?!\s*\(cont)", re.I),
+}
 _F990_PAGE = re.compile(r"form\s*990\s*\(\d{4}\)\s*page\s*([0-9]+)", re.I)
 
 
@@ -151,6 +157,12 @@ def find_pages(strips: list[str]) -> PageMap:
         m = _SCH_H_PAGE.search(s)
         if m and int(m.group(1)) in (2, 3) and int(m.group(1)) not in sch:
             sch[int(m.group(1))] = i
+    for n, title in _SCH_H_TITLES.items():
+        if n not in sch:
+            hits = [i for i, s in enumerate(strips) if title.search(s)]
+            if hits:
+                sch[n] = hits[0]
+                notes.append(f"Schedule H page {n} found by its section title")
     first = [i for i, s in enumerate(strips) if _SCH_H_FIRST.search(s)]
     if first:
         pages["sch_h_p1"] = first[0]
