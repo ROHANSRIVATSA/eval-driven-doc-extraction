@@ -22,11 +22,16 @@ uv run pytest
 
 All inputs are public IRS Form 990 filings from nonprofit hospitals. They contain no patient information.
 
-- Labels: IRS Form 990 e-file XML.
-- Documents: PDFs of the same filings.
-- The repo stores manifests (EIN, tax year, object ID, source URLs, sha256) and split files with their hashes, not the files themselves. A script rebuilds the dataset from the manifests.
+- 330 hospital returns (Form 990 with Schedule H), tax years 2021 to 2024.
+- Labels: IRS Form 990 e-file XML. Documents: the IRS PDF of the same return (page images, 42 to 377 pages).
+- Splits: dev 150, calibration 50, test 100. The test split is locked until the final run.
+- The repo stores manifests (EIN, tax year, object ID, source URLs, sha256) and split files with their hashes, not the files themselves.
 
-Details come in Phase 1.
+```bash
+uv run hospital990 data rebuild   # downloads about 1.6 GB, checks every sha256 and split hash
+```
+
+Details: [docs/DATASET.md](docs/DATASET.md).
 
 ## Method
 

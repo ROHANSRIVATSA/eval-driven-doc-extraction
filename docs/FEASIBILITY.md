@@ -54,7 +54,7 @@ How many nonprofit hospital filings have both an IRS e-file XML (the labels) and
 5. **Some IRS zips use Deflate64.** `2025_TEOS_XML_05A`, `05B`, and `11B` use compression method 9, which Python's `zipfile` cannot read. `hospital990.remote_zip.read_member` decodes them with `inflate64`.
 6. **PyMuPDF has no Intel macOS wheel.** PyMuPDF 2.2 fails to build from source on this Mac. pypdfium2 reads and renders the PDFs instead.
 
-## Open questions for Rohan
+## Open questions for Rohan (answered 2026-12-18, see the PLAN amendments)
 
 - **Real paper filings.** Large organizations have had to e-file Form 990 for years, so recent hospital returns are unlikely to exist as paper scans. Finding about 20 real paper filings may mean going back to returns filed before e-filing was required. This has not been checked.
 - **Input paths.** With no text layer, the two Phase 2 paths could become (a) Tesseract OCR text, then the cheap model, and (b) page images, then a vision model. The synthetic scan noise from the plan applies to both.

@@ -35,6 +35,13 @@ See [FEASIBILITY.md](FEASIBILITY.md) for the numbers.
 - **XML source changed to a mirror.** From 2026-12-18 the IRS server redirects most XML zip downloads to its 404 page. XML now comes from the GivingTuesday 990 data lake (`gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/<object_id>_public.xml`), which mirrors the IRS files: 17 of 17 returns read from IRS zips were byte-identical to the mirror copies. Every file is still checked against the sha256 in the manifest.
 - **One return per filing period.** EINs with more than one Form 990 for the same tax period (an original and an amendment) are skipped, because the PDF listed for that period may belong to the other return.
 
+### 2026-12-19: dataset built
+
+See [DATASET.md](DATASET.md).
+
+- **Split sizes stay at the original 150 / 50 / 100.** Building the dataset cost nothing, so the splits were frozen at full size. How many dev filings each LLM run covers, and how many repeats, is set in Phase 2 once the free-tier limits are read from AI Studio. Any subset is drawn from the frozen dev split with a fixed seed.
+- **330 returns aligned, 0 dropped.** Both the EIN and the total revenue were found by OCR on page 1 of every PDF.
+
 ---
 
 ## Original prompt (2026-12-17)
