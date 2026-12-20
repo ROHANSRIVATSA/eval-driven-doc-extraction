@@ -25,6 +25,23 @@ These replace the matching points above where they conflict. Model IDs and limit
 - **Gemini free tier:** no Batch API on the free tier, so the Phase 7 batch mode is dropped. Context caching is free on some models but not on Flash-Lite models. Per-model rate limits are shown only in the AI Studio dashboard and are read from there once the key exists.
 - **Sampling:** current Gemini models ignore temperature, top_p, and top_k.
 
+### 2026-12-18: decisions after the Phase 1 feasibility check
+
+See [FEASIBILITY.md](FEASIBILITY.md) for the numbers.
+
+- **Data source:** build the dataset from IRS files. XML comes from the irs.gov zip files. PDFs come from `apps.irs.gov/pub/epostcard/cor/`, with file names from the ProPublica API.
+- **Input paths:** the IRS PDFs have no text layer, so the two Phase 2 paths become (a) Tesseract OCR text into the cheap model and (b) page images into a vision model. Synthetic scan noise applies to both.
+- **Real paper filings:** dropped. Every input is already a page image, so the hand-labeled paper set from Phase 1 is not needed.
+- **XML source changed to a mirror.** From 2026-12-18 the IRS server redirects most XML zip downloads to its 404 page. XML now comes from the GivingTuesday 990 data lake (`gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/<object_id>_public.xml`), which mirrors the IRS files: 17 of 17 returns read from IRS zips were byte-identical to the mirror copies. Every file is still checked against the sha256 in the manifest.
+- **One return per filing period.** EINs with more than one Form 990 for the same tax period (an original and an amendment) are skipped, because the PDF listed for that period may belong to the other return.
+
+### 2026-12-19: dataset built
+
+See [DATASET.md](DATASET.md).
+
+- **Split sizes stay at the original 150 / 50 / 100.** Building the dataset cost nothing, so the splits were frozen at full size. How many dev filings each LLM run covers, and how many repeats, is set in Phase 2 once the free-tier limits are read from AI Studio. Any subset is drawn from the frozen dev split with a fixed seed.
+- **330 returns aligned, 0 dropped.** Both the EIN and the total revenue were found by OCR on page 1 of every PDF.
+
 ---
 
 ## Original prompt (2026-12-17)

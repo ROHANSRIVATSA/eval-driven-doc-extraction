@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-17",
+  "git_commit": "c51ecd3",
+  "git_dirty": false,
+  "args": {
+    "years": "2023,2024,2025",
+    "per_year": 50,
+    "pdf_text_checks_per_year": 4,
+    "seed": 7,
+    "pause": 1.5
+  },
+  "bmf_hospital_candidates": 8522,
+  "summary": {
+    "by_index_year": {
+      "2023": {
+        "candidate_990s": 5631,
+        "sampled": 50,
+        "xml_found": "50/50",
+        "has_schedule_h": "20/50",
+        "schedule_h_with_irs_pdf": "18/20",
+        "est_hospital_filings": 2252,
+        "est_pairs": 2027
+      },
+      "2024": {
+        "candidate_990s": 5688,
+        "sampled": 50,
+        "xml_found": "50/50",
+        "has_schedule_h": "25/50",
+        "schedule_h_with_irs_pdf": "21/25",
+        "est_hospital_filings": 2844,
+        "est_pairs": 2389
+      },
+      "2025": {
+        "candidate_990s": 5778,
+        "sampled": 50,
+        "xml_found": "50/50",
+        "has_schedule_h": "20/50",
+        "schedule_h_with_irs_pdf": "20/20",
+        "est_hospital_filings": 2311,
+        "est_pairs": 2311
+      }
+    },
+    "by_signal_group": {
+      "both": {
+        "candidates_all_years": 6693,
+        "has_schedule_h": "52/61"
+      },
+      "ntee_only": {
+        "candidates_all_years": 4454,
+        "has_schedule_h": "7/42"
+      },
+      "foundation_only": {
+        "candidates_all_years": 5950,
+        "has_schedule_h": "6/47"
+      }
+    },
+    "by_revenue": {
+      "<100M": {
+        "schedule_h": 26,
+        "with_irs_pdf": 23
+      },
+      "100M-500M": {
+        "schedule_h": 27,
+        "with_irs_pdf": 24
+      },
+      "500M-1B": {
+        "schedule_h": 6,
+        "with_irs_pdf": 6
+      },
+      ">=1B": {
+        "schedule_h": 6,
+        "with_irs_pdf": 6
+      }
+    },
+    "pdf_text_layer": {
+      "pdfs_checked": 12,
+      "pdfs_with_any_text_page": 0,
+      "titles": {
+        "PDF TIFF Wrapper": 12
+      },
+      "pages_min_max": [
+        62,
+        333
+      ]
+    },
+    "pdf_source_style": {
+      "bulk": 18,
+      "IRS": 41
+    },
+    "propublica_errors": 0
+  }
+}
