@@ -1,0 +1,62 @@
+{
+  "run_id": "baseline-11a22d66-dev",
+  "started_at": "2026-12-22T20:08:35+00:00",
+  "git": {
+    "commit": "082524c5daf15a9e3add13baccfae3daf258cbe7",
+    "dirty": false
+  },
+  "config_path": "configs/baseline.toml",
+  "config_hash": "11a22d66067de6c3e72dc40aa3d8abd136d8301bb66ad492780f2c95d13fff59",
+  "models": {
+    "cheap": "gemini-3.5-flash-lite",
+    "strong": "gemini-3.8-flash"
+  },
+  "thinking": {
+    "cheap": "minimal",
+    "strong": "low"
+  },
+  "split": "dev",
+  "split_sha256": "da9fcdbbf4e0594d5d4753567d17f342a4e81247d627a7435719c3e414af203c",
+  "selection": {
+    "limit": 5,
+    "ids": null,
+    "seed": 20261219
+  },
+  "filings": [
+    "202412289349301771",
+    "202522269349302952",
+    "202523219349304082",
+    "202323179349304097",
+    "202321359349302907"
+  ],
+  "final": false,
+  "finished_at": "2026-12-22T20:12:06+00:00",
+  "skipped_existing": 0,
+  "failed": [],
+  "summary": {
+    "documents": 5,
+    "routes": {
+      "ocr_text": 3,
+      "vision": 2
+    },
+    "usage": {
+      "requests": 8,
+      "input_tokens": 37988,
+      "output_tokens": 3068,
+      "thinking_tokens": 0
+    },
+    "cost_usd_list_price": 0.030837,
+    "per_document": {
+      "input_tokens_mean": 7598,
+      "output_tokens_mean": 614
+    },
+    "latency_s": {
+      "p50": 9.01,
+      "p95": 138.94
+    },
+    "llm_latency_s": {
+      "p50": 8.89,
+      "p95": 137.26
+    }
+  }
+}

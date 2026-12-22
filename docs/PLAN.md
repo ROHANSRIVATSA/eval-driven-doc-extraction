@@ -42,6 +42,14 @@ See [DATASET.md](DATASET.md).
 - **Split sizes stay at the original 150 / 50 / 100.** Building the dataset cost nothing, so the splits were frozen at full size. How many dev filings each LLM run covers, and how many repeats, is set in Phase 2 once the free-tier limits are read from AI Studio. Any subset is drawn from the frozen dev split with a fixed seed.
 - **330 returns aligned, 0 dropped.** Both the EIN and the total revenue were found by OCR on page 1 of every PDF.
 
+### 2026-12-22: Phase 2 baseline decisions
+
+- **Models:** cheap tier `gemini-3.5-flash-lite`, strong tier `gemini-3.8-flash`, both checked against the live models list. Thinking level: minimal for the cheap model, low for the strong one (its lowest setting).
+- **Free-tier limits** (AI Studio, 2026-12-22): 3.5 Flash-Lite 15 RPM, 250K TPM, 500 RPD; 3.8 Flash 5 RPM, 250K TPM, 20 RPD.
+- **Routing:** the IRS PDFs have no text layer, so routing uses Tesseract confidence on the five selected pages. At or above 76: OCR text to the cheap model. Below: page images plus OCR text to the strong model. On the first 5 dev filings, clean pages scored 80.9 to 81.5 and scan pages 62.4 to 63.3.
+- **Page finding:** OCR of a strip at the top of each page finds Form 990 pages 1 and 2 and Schedule H pages 1 to 3, which hold all 33 fields. The model sees five pages, about 5,000 input tokens on the text route and 11,000 on the vision route.
+- **Open for Phase 3:** the strong model allows 20 requests a day, and about 30% of dev filings (42 of 150) take the vision route. A full dev run on the current routing needs 42 strong-model requests, more than two days of quota per repeat.
+
 ---
 
 ## Original prompt (2026-12-17)

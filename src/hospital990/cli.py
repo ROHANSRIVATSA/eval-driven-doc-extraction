@@ -4,6 +4,7 @@ hospital990 data fetch     download every manifest file into data/raw, checking 
 hospital990 data align     check each PDF matches its XML; writes data/manifests/alignment.csv
 hospital990 data splits    freeze dev/calibration/test splits into data/splits/
 hospital990 data rebuild   fetch, rebuild splits from scratch, compare with committed hashes
+hospital990 extract        run the extractor on a split; writes predictions and traces
 """
 
 from __future__ import annotations
@@ -119,6 +120,111 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
     return 0 if match else 1
 
 
+def select_jobs(pairs: list[tuple[str, str]], limit: int | None, ids: list[str] | None, seed: int):
+    """Filings to run. --limit takes the first N of a seeded shuffle, so a larger N
+    always contains the smaller runs."""
+    import random
+
+    if ids:
+        wanted = set(ids)
+        chosen = [p for p in pairs if p[0] in wanted]
+        missing = wanted - {p[0] for p in chosen}
+        if missing:
+            raise SystemExit(f"not in this split: {', '.join(sorted(missing))}")
+        return chosen
+    order = sorted(pairs)
+    random.Random(seed).shuffle(order)
+    return order[:limit] if limit else order
+
+
+def cmd_extract(args: argparse.Namespace) -> int:
+    import datetime as dt
+
+    from hospital990.config import RunConfig
+    from hospital990.data.manifest import read_manifest
+    from hospital990.extract import (
+        Job,
+        Pacer,
+        UsageLedger,
+        check_quota,
+        estimate,
+        git_state,
+        run,
+        run_id,
+    )
+    from hospital990.splits import load_split
+
+    p = _paths(args)
+    root = Path(args.root)
+    cfg = RunConfig.load(Path(args.config))
+    pairs = load_split(args.split, p["splits"], final=args.final)
+    selected = select_jobs(pairs, args.limit, args.ids, args.seed)
+    entries = {e.filing_id: e for e in read_manifest(p["manifest"])}
+    jobs = [Job(entries[fid], variant) for fid, variant in selected]
+    rid = run_id(cfg, args.split, args.repeat)
+    run_dir = root / "results" / "runs" / rid
+    todo = [j for j in jobs if not (run_dir / "predictions" / f"{j.entry.filing_id}.json").exists()]
+
+    ledger = UsageLedger(root / "data" / "cache" / "usage")
+    print(f"run {rid}: {len(jobs)} filings, {len(jobs) - len(todo)} already done")
+    lines, problems = check_quota(
+        estimate(todo, cfg), cfg, ledger.today(), allow_over_half=args.allow_over_half
+    )
+    print("estimate before any API call:")
+    for line in lines:
+        print("  " + line)
+    if args.dry_run:
+        for msg in problems:
+            print("  would block: " + msg)
+        return 0
+    if problems and todo:
+        for msg in problems:
+            print("  BLOCKED: " + msg)
+        return 2
+
+    from dotenv import load_dotenv
+
+    from hospital990.llm import GeminiClient
+
+    load_dotenv(root / ".env")
+    client = GeminiClient(
+        timeout_s=cfg.llm.timeout_s,
+        max_attempts=cfg.llm.max_attempts,
+        backoff_base_s=cfg.llm.backoff_base_s,
+        backoff_max_s=cfg.llm.backoff_max_s,
+    )
+    splits_meta = json.loads((p["splits"] / "splits.json").read_text())
+    meta = {
+        "run_id": rid,
+        "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "git": git_state(root),
+        "config_path": args.config,
+        "config_hash": cfg.config_hash(),
+        "models": cfg.models.model_dump(),
+        "thinking": cfg.thinking.model_dump(),
+        "split": args.split,
+        "split_sha256": splits_meta["splits"][args.split]["sha256"],
+        "selection": {"limit": args.limit, "ids": args.ids, "seed": args.seed},
+        "filings": [j.entry.filing_id for j in jobs],
+        "final": args.final,
+    }
+    out = run(
+        jobs,
+        cfg=cfg,
+        client=client,
+        raw_dir=p["raw"],
+        run_dir=run_dir,
+        rid=rid,
+        cache_dir=root / "data" / "cache",
+        meta=meta,
+        ledger=ledger,
+        pacer=Pacer(cfg),
+    )
+    print(json.dumps(out["summary"], indent=2))
+    print(f"failed: {len(out['failed'])}; results in {run_dir}")
+    return 1 if out["failed"] else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hospital990",
@@ -142,6 +248,22 @@ def build_parser() -> argparse.ArgumentParser:
     rb = dsub.add_parser("rebuild", help="fetch and rebuild splits; compare hashes")
     rb.add_argument("--skip-fetch", action="store_true")
     rb.set_defaults(func=cmd_rebuild)
+
+    ex = sub.add_parser("extract", help="run the extractor on a split")
+    ex.add_argument("--split", default="dev", choices=["dev", "calibration", "test"])
+    ex.add_argument("--config", default="configs/baseline.toml")
+    ex.add_argument("--limit", type=int, help="first N filings of a seeded shuffle")
+    ex.add_argument("--ids", nargs="+", help="run only these filing IDs")
+    ex.add_argument("--seed", type=int, default=20261219, help="seed for --limit")
+    ex.add_argument("--repeat", type=int, default=1, help="repeat number (separate run dir)")
+    ex.add_argument("--dry-run", action="store_true", help="print the estimate; call nothing")
+    ex.add_argument(
+        "--allow-over-half",
+        action="store_true",
+        help="allow a run using more than half of a day's quota (ask Rohan first)",
+    )
+    ex.add_argument("--final", action="store_true", help="required to use the test split")
+    ex.set_defaults(func=cmd_extract)
     return parser
 
 

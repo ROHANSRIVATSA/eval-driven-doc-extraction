@@ -1,0 +1,57 @@
+# Baseline extractor configuration (Phase 2).
+# The config hash covers every value in this file; results record it.
+
+name = "baseline"
+
+[models]
+# Model IDs checked against the Gemini models list on 2026-12-19.
+cheap = "gemini-3.5-flash-lite"
+strong = "gemini-3.8-flash"
+
+[thinking]
+# Gemini 3 models take thinking_level. 3.5 Flash-Lite allows "minimal"; 3.8 Flash's lowest is "low".
+cheap = "minimal"
+strong = "low"
+
+[routing]
+# Mean Tesseract word confidence over the selected pages. At or above: OCR text to the cheap
+# model. Below: page images plus OCR text to the strong model. Measured on 4 dev filings:
+# clean pages 78.8 to 80.2, noisy pages 68.2 to 73.3.
+min_ocr_conf = 76.0
+# A PDF counts as having a text layer when page 1 has at least this many characters.
+min_text_layer_chars = 200
+
+[render]
+ocr_dpi = 200
+image_dpi = 150
+strip_dpi = 100
+strip_height = 0.09 # fraction of the page height read to find page headers
+
+[llm]
+timeout_s = 120
+max_attempts = 5
+backoff_base_s = 2.0
+backoff_max_s = 60.0
+max_output_tokens = 8192
+
+# Free-tier limits per model, read by Rohan from https://aistudio.google.com/rate-limit on
+# 2026-12-22 (the docs do not list them). 0 means unknown: extract then refuses to start.
+[limits."gemini-3.5-flash-lite"]
+rpm = 15
+tpm = 250000
+rpd = 500
+
+[limits."gemini-3.8-flash"]
+rpm = 5
+tpm = 250000
+rpd = 20
+
+# Paid-tier list prices in USD per 1M tokens, for reference only (the free tier costs $0).
+# From aistudio.google.com/docs/pricing on 2026-12-19.
+[prices."gemini-3.5-flash-lite"]
+input = 0.30
+output = 2.50
+
+[prices."gemini-3.8-flash"]
+input = 0.75
+output = 3.75
