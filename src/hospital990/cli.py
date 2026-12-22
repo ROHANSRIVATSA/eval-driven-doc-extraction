@@ -6,6 +6,8 @@ hospital990 data splits    freeze dev/calibration/test splits into data/splits/
 hospital990 data rebuild   fetch, rebuild splits from scratch, compare with committed hashes
 hospital990 prepare        find pages and OCR them into the cache, in parallel (local, free)
 hospital990 extract        run the extractor on a split; writes predictions and traces
+hospital990 eval           score one or more runs of a config against the XML labels
+hospital990 report         print and save the per-field table of an eval
 """
 
 from __future__ import annotations
@@ -252,6 +254,56 @@ def cmd_prepare(args: argparse.Namespace) -> int:
     return 1 if errors else 0
 
 
+def cmd_eval(args: argparse.Namespace) -> int:
+    from dataclasses import asdict
+
+    from hospital990.data.manifest import read_manifest
+    from hospital990.evaluate import evaluate, report_markdown
+    from hospital990.labels import parse_labels
+
+    p = _paths(args)
+    root = Path(args.root)
+    runs = [root / "results" / "runs" / r for r in args.runs]
+    for r in runs:
+        if not (r / "run.json").exists():
+            raise SystemExit(f"no run.json in {r}")
+    first = json.loads((runs[0] / "run.json").read_text())
+    if first["split"] == "test" and not args.final:
+        raise SystemExit("these runs are on the locked test split; pass --final")
+    entries = {e.filing_id: e for e in read_manifest(p["manifest"])}
+    labels = {
+        fid: parse_labels(entries[fid].xml_path(p["raw"]).read_bytes()) for fid in first["filings"]
+    }
+    result, rows = evaluate(runs, labels, iters=args.iterations)
+    name = args.name or args.runs[0]
+    out = root / "results" / "eval"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{name}.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+    with open(out / f"{name}.rows.jsonl", "w") as f:
+        for r in rows:
+            f.write(json.dumps(asdict(r), default=str) + "\n")
+    md = report_markdown(result)
+    (out / f"{name}.md").write_text(md)
+    o = result["overall"]
+    print(
+        f"{name}: accuracy {o['accuracy']:.4f} (95% CI {o['accuracy_ci95']}), "
+        f"hallucination rate {o['hallucination_rate']} (95% CI {o['hallucination_ci95']}); "
+        f"wrote {out / name}.json and .md"
+    )
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    from hospital990.evaluate import report_markdown
+
+    root = Path(args.root)
+    path = root / "results" / "eval" / f"{args.name}.json"
+    md = report_markdown(json.loads(path.read_text()))
+    path.with_suffix(".md").write_text(md)
+    print(md)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hospital990",
@@ -301,6 +353,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ex.add_argument("--final", action="store_true", help="required to use the test split")
     ex.set_defaults(func=cmd_extract)
+
+    ev = sub.add_parser("eval", help="score runs of one config against the XML labels")
+    ev.add_argument("--runs", nargs="+", required=True, help="run IDs under results/runs/")
+    ev.add_argument("--name", help="output name under results/eval/ (default: first run ID)")
+    ev.add_argument("--iterations", type=int, default=2000, help="bootstrap iterations")
+    ev.add_argument("--final", action="store_true", help="required for test-split runs")
+    ev.set_defaults(func=cmd_eval)
+
+    rp = sub.add_parser("report", help="print and save the per-field table of an eval")
+    rp.add_argument("name", help="eval name under results/eval/")
+    rp.set_defaults(func=cmd_report)
     return parser
 
 
