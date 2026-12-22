@@ -104,27 +104,28 @@ class UsageLedger:
 # ---------------------------------------------------------------- estimate and guard
 
 
-def expected_tier(variant: str) -> Tier:
+def expected_tier(variant: str, cfg: RunConfig) -> Tier:
     """Before OCR runs, assume clean pages take the text route and scans the vision route."""
-    return "cheap" if variant == "clean" else "strong"
+    return "cheap" if variant == "clean" else cfg.routing.vision_tier
 
 
 def estimate(jobs: Sequence[Job], cfg: RunConfig) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
     pages = len(PAGE_KEYS)
     for j in jobs:
-        tier = expected_tier(j.variant)
+        tier = expected_tier(j.variant, cfg)
         model = cfg.model_id(tier)
         inp = EST_PROMPT_TOKENS + pages * EST_OCR_TOKENS_PER_PAGE
-        if tier == "strong":
+        if j.variant == "scan":
             inp += pages * EST_IMAGE_TOKENS_PER_PAGE
         m = out.setdefault(
             model, {"requests": 0, "input_tokens": 0, "output_tokens": 0, "max_request": 0}
         )
         m["requests"] += 1
         m["input_tokens"] += inp
-        m["output_tokens"] += EST_OUTPUT_TOKENS[tier]
-        m["max_request"] = max(m["max_request"], inp + EST_OUTPUT_TOKENS[tier])
+        out_tokens = EST_OUTPUT_TOKENS[tier]
+        m["output_tokens"] += out_tokens
+        m["max_request"] = max(m["max_request"], inp + out_tokens)
     return out
 
 

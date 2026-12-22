@@ -274,3 +274,14 @@ def test_summarize_reports_percentiles_and_routes():
     assert s["routes"] == {"ocr_text": 2, "vision": 1}
     assert s["latency_s"]["p50"] == 20
     assert s["usage"]["input_tokens"] == 300
+
+
+def test_estimate_follows_the_vision_tier(tmp_path):
+    e = _entry(tmp_path)
+    jobs = [Job(e, "clean"), Job(e, "scan")]
+    cfg = _cfg()  # baseline: vision_tier = cheap
+    est = estimate(jobs, cfg)
+    assert list(est) == ["gemini-3.5-flash-lite"] and est["gemini-3.5-flash-lite"]["requests"] == 2
+    cfg.routing.vision_tier = "strong"
+    est = estimate(jobs, cfg)
+    assert est["gemini-3.8-flash"]["requests"] == 1
