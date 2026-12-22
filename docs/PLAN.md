@@ -50,6 +50,14 @@ See [DATASET.md](DATASET.md).
 - **Page finding:** OCR of a strip at the top of each page finds Form 990 pages 1 and 2 and Schedule H pages 1 to 3, which hold all 33 fields. The model sees five pages, about 5,000 input tokens on the text route and 11,000 on the vision route.
 - **Open for Phase 3:** the strong model allows 20 requests a day, and about 30% of dev filings (42 of 150) take the vision route. A full dev run on the current routing needs 42 strong-model requests, more than two days of quota per repeat.
 
+### 2026-12-22: Phase 3 eval decisions
+
+- **Vision route on Flash-Lite.** Scans go to `gemini-3.5-flash-lite` with page images (config `routing.vision_tier = "cheap"`), because 3.8 Flash allows 20 requests a day and dev has 42 scans. The full dev split runs 3 times in one day: about 450 of Flash-Lite's 500 daily requests, approved by Rohan.
+- **Routing check on all 150 dev filings:** clean filings score 80.3 to 85.1 Tesseract confidence, scans 56.8 to 67.3. The threshold of 76 sends every clean filing to the text route and every scan to the vision route.
+- **Comparators:** amounts within $1; percents within 0.005 percentage points (half the form's print precision); names compared after lowercasing and removing punctuation; IDs, codes, dates, counts and yes/no exact.
+- **Labels:** organization names that continue on a second XML line (43 of 330 filings) are joined, as the form prints them.
+- **Repeats:** 3 runs of the same config. Per document and field, outcomes are averaged over runs before the bootstrap; the per-run accuracies give the spread.
+
 ---
 
 ## Original prompt (2026-12-17)
