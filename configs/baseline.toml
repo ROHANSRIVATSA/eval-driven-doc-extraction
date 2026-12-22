@@ -15,11 +15,14 @@ strong = "low"
 
 [routing]
 # Mean Tesseract word confidence over the selected pages. At or above: OCR text to the cheap
-# model. Below: page images plus OCR text to the strong model. Measured on 4 dev filings:
+# model. Below: page images plus OCR text to the vision_tier model. Measured on 4 dev filings:
 # clean pages 78.8 to 80.2, noisy pages 68.2 to 73.3.
 min_ocr_conf = 76.0
 # A PDF counts as having a text layer when page 1 has at least this many characters.
 min_text_layer_chars = 200
+# Model tier for the vision route. "cheap" since 2026-12-22: 3.8 Flash allows 20 requests a
+# day, too few for 42 vision filings per dev run. 3.5 Flash-Lite accepts images.
+vision_tier = "cheap"
 
 [render]
 ocr_dpi = 200

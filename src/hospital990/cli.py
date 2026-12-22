@@ -4,6 +4,7 @@ hospital990 data fetch     download every manifest file into data/raw, checking 
 hospital990 data align     check each PDF matches its XML; writes data/manifests/alignment.csv
 hospital990 data splits    freeze dev/calibration/test splits into data/splits/
 hospital990 data rebuild   fetch, rebuild splits from scratch, compare with committed hashes
+hospital990 prepare        find pages and OCR them into the cache, in parallel (local, free)
 hospital990 extract        run the extractor on a split; writes predictions and traces
 """
 
@@ -225,6 +226,32 @@ def cmd_extract(args: argparse.Namespace) -> int:
     return 1 if out["failed"] else 0
 
 
+def cmd_prepare(args: argparse.Namespace) -> int:
+    from hospital990.config import RunConfig
+    from hospital990.data.manifest import read_manifest
+    from hospital990.extract import Job, prepare
+    from hospital990.splits import load_split
+
+    p = _paths(args)
+    root = Path(args.root)
+    cfg = RunConfig.load(Path(args.config))
+    pairs = select_jobs(
+        load_split(args.split, p["splits"], final=args.final), args.limit, args.ids, args.seed
+    )
+    entries = {e.filing_id: e for e in read_manifest(p["manifest"])}
+    jobs = [Job(entries[fid], variant) for fid, variant in pairs]
+    out = prepare(
+        jobs, cfg=cfg, raw_dir=p["raw"], cache_dir=root / "data" / "cache", workers=args.workers
+    )
+    errors = [r for r in out if "error" in r]
+    missing = [r for r in out if "pages" in r and None in r["pages"].values()]
+    print(
+        f"prepared {len(out) - len(errors)}/{len(out)}; errors {len(errors)}; "
+        f"filings with a page not found {len(missing)}"
+    )
+    return 1 if errors else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hospital990",
@@ -248,6 +275,16 @@ def build_parser() -> argparse.ArgumentParser:
     rb = dsub.add_parser("rebuild", help="fetch and rebuild splits; compare hashes")
     rb.add_argument("--skip-fetch", action="store_true")
     rb.set_defaults(func=cmd_rebuild)
+
+    pr = sub.add_parser("prepare", help="find pages and OCR them into the cache (local)")
+    pr.add_argument("--split", default="dev", choices=["dev", "calibration", "test"])
+    pr.add_argument("--config", default="configs/baseline.toml")
+    pr.add_argument("--limit", type=int)
+    pr.add_argument("--ids", nargs="+")
+    pr.add_argument("--seed", type=int, default=20261219)
+    pr.add_argument("--workers", type=int, default=4)
+    pr.add_argument("--final", action="store_true")
+    pr.set_defaults(func=cmd_prepare)
 
     ex = sub.add_parser("extract", help="run the extractor on a split")
     ex.add_argument("--split", default="dev", choices=["dev", "calibration", "test"])

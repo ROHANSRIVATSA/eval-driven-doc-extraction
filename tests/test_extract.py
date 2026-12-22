@@ -167,7 +167,7 @@ def test_low_ocr_confidence_takes_vision_route_with_images(tmp_path, canned_ocr)
     client = FakeClient([_answer()])
     _run(tmp_path, [Job(e, "scan")], client)
     pred = json.loads((tmp_path / "run" / "predictions" / f"{e.filing_id}.json").read_text())
-    assert pred["route"] == "vision" and pred["model"] == "gemini-3.8-flash"
+    assert pred["route"] == "vision" and pred["model"] == "gemini-3.5-flash-lite"
     images = [p for p in client.calls[0]["parts"] if isinstance(p, ImagePart)]
     assert len(images) == 5 and images[0].data.startswith(b"\x89PNG")
 
@@ -200,6 +200,8 @@ def test_choose_route():
     cfg = _cfg()
     assert choose_route(5000, 0.0, cfg) == ("pdf_text", "cheap")
     assert choose_route(0, 76.0, cfg) == ("ocr_text", "cheap")
+    assert choose_route(0, 75.9, cfg) == ("vision", "cheap")  # baseline: vision_tier = cheap
+    cfg.routing.vision_tier = "strong"
     assert choose_route(0, 75.9, cfg) == ("vision", "strong")
 
 
