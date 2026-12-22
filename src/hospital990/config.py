@@ -26,6 +26,7 @@ class Thinking(BaseModel):
 class Routing(BaseModel):
     min_ocr_conf: float
     min_text_layer_chars: int
+    vision_tier: Tier = "strong"
 
 
 class Render(BaseModel):

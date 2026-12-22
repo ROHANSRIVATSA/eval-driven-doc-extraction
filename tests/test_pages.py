@@ -1,4 +1,4 @@
-from hospital990.pages import find_pages, parse_tsv
+from hospital990.pages import find_pages, locate_pages, parse_tsv
 
 # Top-strip OCR text in the shape Tesseract produced for a real 62-page filing.
 F1 = "rom 990 Return of Organization Exempt From Income Tax OMB No. 1585-0047"
@@ -82,3 +82,22 @@ def test_section_title_finds_page_3_but_not_its_continuation():
     pm = find_pages(strips)
     assert pm.pages["sch_h_p3"] == 5
     assert pm.pages["sch_h_p1"] == 3
+
+
+def test_locate_pages_stops_after_schedule_h_page_3():
+    strips = [F1, F2, "", "", H1, H2, H3, H4, "", "", ""]
+    read = []
+
+    def reader(i):
+        read.append(i)
+        return strips[i]
+
+    pm, n = locate_pages(reader, len(strips))
+    assert pm.pages["sch_h_p1"] == 4 and pm.pages["sch_h_p3"] == 6
+    assert n == 7 and read == list(range(7))
+
+
+def test_locate_pages_reads_everything_when_schedule_h_is_missing():
+    strips = [F1, F2, F5, "", ""]
+    pm, n = locate_pages(lambda i: strips[i], len(strips))
+    assert n == 5 and pm.missing == ["sch_h_p1", "sch_h_p2", "sch_h_p3"]

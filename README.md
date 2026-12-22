@@ -4,7 +4,18 @@ Extracts about 25 financial fields from nonprofit hospital tax filings (IRS Form
 
 ## Results
 
-No results yet. This section will hold the held-out test numbers with 95% confidence intervals, the accuracy-versus-coverage chart, and the cost cascade comparison.
+Held-out test numbers come at release (Phase 10). Current baseline on the dev split (150 filings, 31 scored fields each, 2 runs), from [results/eval/baseline-dev.md](results/eval/baseline-dev.md):
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| Field accuracy | 95.0% | 93.9 to 96.0 |
+| Hallucination rate (value where the form is blank) | 38.2% | 24.2 to 54.4 |
+| Clean filings, OCR text route | 93.9% | |
+| Scanned filings, page image route | 97.9% | |
+| Tokens per filing | 6,790 in, 629 out | |
+| Cost per filing | $0 (free tier); $0.0036 at list price | |
+
+Confidence intervals come from a bootstrap over filings. Model: gemini-3.5-flash-lite.
 
 ## Setup
 

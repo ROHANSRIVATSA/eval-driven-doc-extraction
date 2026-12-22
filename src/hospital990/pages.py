@@ -16,6 +16,7 @@ import io
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -183,3 +184,21 @@ def find_pages(strips: list[str]) -> PageMap:
     if p1 is None:
         notes.append("Schedule H not found")
     return PageMap(pages=pages, notes=notes)
+
+
+def locate_pages(read_strip: Callable[[int], str], n_pages: int) -> tuple[PageMap, int]:
+    """Read page-top strips in order and stop once Schedule H page 3 has been read.
+
+    Schedule H sits a third of the way into a filing, so this reads about 40% of the
+    strips. Unread strips count as blank. Returns the page map and the strips read.
+    """
+    strips = [""] * n_pages
+    for i in range(n_pages):
+        strips[i] = read_strip(i)
+        if i < 2:
+            continue
+        pm = find_pages(strips[: i + 1])
+        p3 = pm.pages["sch_h_p3"]
+        if p3 is not None and i >= p3:
+            return find_pages(strips), i + 1
+    return find_pages(strips), n_pages

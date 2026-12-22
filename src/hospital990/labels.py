@@ -50,5 +50,10 @@ def parse_labels(xml: bytes) -> dict[str, Value]:
     out: dict[str, Value] = {}
     for spec in FIELDS:
         el = root.find(_ns_path(spec.xml_path))
-        out[spec.name] = convert(spec, el.text or "") if el is not None and el.text else None
+        text = el.text if el is not None and el.text else None
+        if text and spec.continuation:
+            more = root.find(_ns_path(spec.continuation))
+            if more is not None and more.text:
+                text = f"{text} {more.text}"  # long names continue on a second line
+        out[spec.name] = convert(spec, text) if text else None
     return out

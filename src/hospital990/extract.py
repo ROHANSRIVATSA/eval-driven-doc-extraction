@@ -34,7 +34,7 @@ from hospital990.pages import (
     Document,
     OcrResult,
     PageMap,
-    find_pages,
+    locate_pages,
     ocr_image,
     strip_text,
 )
@@ -104,27 +104,28 @@ class UsageLedger:
 # ---------------------------------------------------------------- estimate and guard
 
 
-def expected_tier(variant: str) -> Tier:
+def expected_tier(variant: str, cfg: RunConfig) -> Tier:
     """Before OCR runs, assume clean pages take the text route and scans the vision route."""
-    return "cheap" if variant == "clean" else "strong"
+    return "cheap" if variant == "clean" else cfg.routing.vision_tier
 
 
 def estimate(jobs: Sequence[Job], cfg: RunConfig) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
     pages = len(PAGE_KEYS)
     for j in jobs:
-        tier = expected_tier(j.variant)
+        tier = expected_tier(j.variant, cfg)
         model = cfg.model_id(tier)
         inp = EST_PROMPT_TOKENS + pages * EST_OCR_TOKENS_PER_PAGE
-        if tier == "strong":
+        if j.variant == "scan":
             inp += pages * EST_IMAGE_TOKENS_PER_PAGE
         m = out.setdefault(
             model, {"requests": 0, "input_tokens": 0, "output_tokens": 0, "max_request": 0}
         )
         m["requests"] += 1
         m["input_tokens"] += inp
-        m["output_tokens"] += EST_OUTPUT_TOKENS[tier]
-        m["max_request"] = max(m["max_request"], inp + EST_OUTPUT_TOKENS[tier])
+        out_tokens = EST_OUTPUT_TOKENS[tier]
+        m["output_tokens"] += out_tokens
+        m["max_request"] = max(m["max_request"], inp + out_tokens)
     return out
 
 
@@ -246,7 +247,7 @@ def choose_route(text_layer_chars: int, ocr_conf: float, cfg: RunConfig) -> tupl
         return "pdf_text", "cheap"
     if ocr_conf >= cfg.routing.min_ocr_conf:
         return "ocr_text", "cheap"
-    return "vision", "strong"
+    return "vision", cfg.routing.vision_tier
 
 
 def build_parts(
@@ -292,12 +293,20 @@ def process(
             s.set(output={"pages": len(doc), "text_layer_chars_page1": layer})
         try:
             with tr.span("find_pages", strip_dpi=cfg.render.strip_dpi) as s:
-                strips = [
-                    ocr_cache.strip(doc, i, cfg.render.strip_dpi, cfg.render.strip_height)
-                    for i in range(len(doc))
-                ]
-                pm = find_pages(strips)
-                s.set(output={"pages": pm.pages, "notes": pm.notes, "missing": pm.missing})
+                pm, read = locate_pages(
+                    lambda i: ocr_cache.strip(
+                        doc, i, cfg.render.strip_dpi, cfg.render.strip_height
+                    ),
+                    len(doc),
+                )
+                s.set(
+                    output={
+                        "pages": pm.pages,
+                        "notes": pm.notes,
+                        "missing": pm.missing,
+                        "strips_read": read,
+                    }
+                )
             with tr.span("ocr", dpi=cfg.render.ocr_dpi) as s:
                 ocr = {
                     k: ocr_cache.page(doc, i, cfg.render.ocr_dpi)
@@ -499,3 +508,60 @@ def run(
     run_dir.mkdir(parents=True, exist_ok=True)
     _atomic_write(run_dir / "run.json", json.dumps(summary, indent=2))
     return summary
+
+
+def prepare_one(args: tuple[ManifestEntry, str, Path, Path, RunConfig]) -> dict[str, Any]:
+    """Local, free step: find pages and OCR them into the cache. Runs in a worker process."""
+    entry, variant, raw_dir, cache_dir, cfg = args
+    noise = NoiseConfig()
+    cache = OcrCache(cache_dir / "ocr", noise)
+    t0 = time.monotonic()
+    doc = Document(entry.filing_id, entry.pdf_path(raw_dir), variant, noise)
+    try:
+        pm, read = locate_pages(
+            lambda i: cache.strip(doc, i, cfg.render.strip_dpi, cfg.render.strip_height),
+            len(doc),
+        )
+        ocr = [cache.page(doc, i, cfg.render.ocr_dpi) for i in pm.found]
+    finally:
+        doc.close()
+    words = sum(r.words for r in ocr)
+    conf = sum(r.mean_conf * r.words for r in ocr) / words if words else 0.0
+    return {
+        "filing_id": entry.filing_id,
+        "variant": variant,
+        "pages": pm.pages,
+        "notes": pm.notes,
+        "strips_read": read,
+        "ocr_conf": round(conf, 2),
+        "seconds": round(time.monotonic() - t0, 1),
+    }
+
+
+def prepare(
+    jobs: Sequence[Job],
+    *,
+    cfg: RunConfig,
+    raw_dir: Path,
+    cache_dir: Path,
+    workers: int,
+    log: Callable[[str], None] = print,
+) -> list[dict[str, Any]]:
+    """Fill the OCR cache for many filings in parallel (Tesseract limited to one thread each)."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+    out = []
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futs = {
+            pool.submit(prepare_one, (j.entry, j.variant, raw_dir, cache_dir, cfg)): j for j in jobs
+        }
+        for n, fut in enumerate(as_completed(futs), 1):
+            j = futs[fut]
+            try:
+                r = fut.result()
+            except Exception as e:
+                r = {"filing_id": j.entry.filing_id, "error": f"{type(e).__name__}: {e}"}
+            out.append(r)
+            log(f"[{n}/{len(jobs)}] {json.dumps(r)}")
+    return out
