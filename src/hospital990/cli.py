@@ -8,6 +8,8 @@ hospital990 prepare        find pages and OCR them into the cache, in parallel (
 hospital990 extract        run the extractor on a split; writes predictions and traces
 hospital990 eval           score one or more runs of a config against the XML labels
 hospital990 report         print and save the per-field table of an eval
+hospital990 failures       export every failed field of an eval as a CSV to annotate
+hospital990 categories     count hand-assigned categories; writes docs/ERROR_ANALYSIS.md
 """
 
 from __future__ import annotations
@@ -304,6 +306,55 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_failures(args: argparse.Namespace) -> int:
+    from hospital990.config import RunConfig
+    from hospital990.data.manifest import read_manifest
+    from hospital990.failures import build_failures, write_csv
+
+    p = _paths(args)
+    root = Path(args.root)
+    ev = json.loads((root / "results" / "eval" / f"{args.eval}.json").read_text())
+    if ev["split"] == "test":
+        raise SystemExit("error analysis runs on dev only; the test split stays locked")
+    rows_path = root / "results" / "eval" / f"{args.eval}.rows.jsonl"
+    rows = [json.loads(line) for line in rows_path.read_text().splitlines() if line]
+    cfg = RunConfig.load(Path(args.config))
+    raw_rel = {
+        e.filing_id: str(e.pdf_path(Path("data") / "raw")) for e in read_manifest(p["manifest"])
+    }
+    out = build_failures(
+        rows,
+        runs_dir=root / "results" / "runs",
+        cache_dir=root / "data" / "cache",
+        raw_rel=raw_rel,
+        ocr_dpi=cfg.render.ocr_dpi,
+    )
+    dest = (
+        Path(args.out)
+        if args.out
+        else root / "results" / "error_analysis" / (f"failures_{args.eval}.csv")
+    )
+    write_csv(out, dest)
+    found = {}
+    for r in out:
+        found[r["snippet_found_by"]] = found.get(r["snippet_found_by"], 0) + 1
+    print(f"{len(out)} failed (filing, field) pairs written to {dest}; snippet found by {found}")
+    return 0
+
+
+def cmd_categories(args: argparse.Namespace) -> int:
+    from hospital990.failures import categories_markdown, count_categories
+
+    root = Path(args.root)
+    src = Path(args.csv)
+    counts, annotated, total = count_categories(src)
+    md = categories_markdown(counts, annotated, total, str(src))
+    dest = root / "docs" / "ERROR_ANALYSIS.md"
+    dest.write_text(md)
+    print(md)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hospital990",
@@ -364,6 +415,16 @@ def build_parser() -> argparse.ArgumentParser:
     rp = sub.add_parser("report", help="print and save the per-field table of an eval")
     rp.add_argument("name", help="eval name under results/eval/")
     rp.set_defaults(func=cmd_report)
+
+    fl = sub.add_parser("failures", help="export failed fields of an eval as a CSV")
+    fl.add_argument("--eval", required=True, help="eval name under results/eval/")
+    fl.add_argument("--config", default="configs/baseline.toml")
+    fl.add_argument("--out", help="CSV path (default results/error_analysis/failures_<eval>.csv)")
+    fl.set_defaults(func=cmd_failures)
+
+    ct = sub.add_parser("categories", help="count categories in an annotated failures CSV")
+    ct.add_argument("csv", help="the annotated CSV")
+    ct.set_defaults(func=cmd_categories)
     return parser
 
 
