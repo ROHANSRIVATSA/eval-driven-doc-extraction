@@ -95,7 +95,8 @@ def test_count_categories_allows_several_per_row(tmp_path):
                 {"filing_id": "3", "category": ""},
             ]
         )
-    counts, annotated, total = count_categories(path)
+    counts, annotated, total, who = count_categories(path)
     assert counts == [("ocr digit", 2), ("table", 1)] and (annotated, total) == (2, 3)
-    md = categories_markdown(counts, annotated, total, "a.csv")
-    assert "| ocr digit | 2 | 100.0% |" in md
+    assert who == []
+    md = categories_markdown(counts, annotated, total, "a.csv", ["Rohan"])
+    assert "| ocr digit | 2 | 100.0% |" in md and "Annotator: Rohan." in md

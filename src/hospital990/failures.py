@@ -189,9 +189,10 @@ def write_csv(rows: list[dict[str, Any]], path: Path) -> None:
 # ---------------------------------------------------------------- after annotation
 
 
-def count_categories(path: Path) -> tuple[list[tuple[str, int]], int, int]:
-    """(category counts, annotated rows, total rows) from an annotated failures CSV.
-    A row may list several categories separated by ';'."""
+def count_categories(path: Path) -> tuple[list[tuple[str, int]], int, int, list[str]]:
+    """(category counts, annotated rows, total rows, annotators) from an annotated failures
+    CSV. A row may list several categories separated by ';'. The optional "annotator"
+    column records who assigned them."""
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     counts: Counter[str] = Counter()
@@ -201,16 +202,22 @@ def count_categories(path: Path) -> tuple[list[tuple[str, int]], int, int]:
         if cats:
             annotated += 1
         counts.update(cats)
-    return counts.most_common(), annotated, len(rows)
+    annotators = sorted({(r.get("annotator") or "").strip() for r in rows} - {""})
+    return counts.most_common(), annotated, len(rows), annotators
 
 
 def categories_markdown(
-    counts: list[tuple[str, int]], annotated: int, total: int, source: str
+    counts: list[tuple[str, int]],
+    annotated: int,
+    total: int,
+    source: str,
+    annotators: list[str] | None = None,
 ) -> str:
+    who = "; ".join(annotators) if annotators else "not recorded"
     lines = [
         "# Error analysis",
         "",
-        f"Source: `{source}`. {annotated} of {total} failures annotated by hand.",
+        f"Source: `{source}`. {annotated} of {total} failures annotated. Annotator: {who}.",
         f"A failure can carry more than one category, so counts can sum to more than {annotated}.",
         "",
         "| Category | Failures | Share of annotated |",

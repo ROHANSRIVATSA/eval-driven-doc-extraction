@@ -347,8 +347,8 @@ def cmd_categories(args: argparse.Namespace) -> int:
 
     root = Path(args.root)
     src = Path(args.csv)
-    counts, annotated, total = count_categories(src)
-    md = categories_markdown(counts, annotated, total, str(src))
+    counts, annotated, total, annotators = count_categories(src)
+    md = categories_markdown(counts, annotated, total, str(src), annotators)
     dest = root / "docs" / "ERROR_ANALYSIS.md"
     dest.write_text(md)
     print(md)
