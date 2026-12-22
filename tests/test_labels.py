@@ -77,3 +77,18 @@ def test_bool_rejects_unknown_value() -> None:
 
 def test_ein_keeps_leading_zero() -> None:
     assert convert(FIELDS_BY_NAME["ein"], "42133860") == "042133860"
+
+
+def test_org_name_joins_second_line_of_filer_name_only() -> None:
+    xml = XML.replace(
+        b"<BusinessNameLine1Txt>ST PETER'S HOSPITAL</BusinessNameLine1Txt>",
+        b"<BusinessNameLine1Txt>WELLMONT HAWKINS COUNTY MEMORIAL</BusinessNameLine1Txt>"
+        b"<BusinessNameLine2Txt>HOSPITAL INC</BusinessNameLine2Txt>",
+    ).replace(
+        b"<TaxYr>2022</TaxYr>",
+        b"<TaxYr>2022</TaxYr><PreparerFirmGrp><PreparerFirmName>"
+        b"<BusinessNameLine1Txt>A FIRM</BusinessNameLine1Txt>"
+        b"<BusinessNameLine2Txt>LLP</BusinessNameLine2Txt></PreparerFirmName></PreparerFirmGrp>",
+    )
+    assert parse_labels(xml)["org_name"] == "WELLMONT HAWKINS COUNTY MEMORIAL HOSPITAL INC"
+    assert parse_labels(XML)["org_name"] == "ST PETER'S HOSPITAL"

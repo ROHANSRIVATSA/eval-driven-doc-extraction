@@ -35,6 +35,7 @@ class FieldSpec:
     xml_path: str  # relative to <Return>, without namespace prefixes
     form_line: str
     description: str
+    continuation: str | None = None  # second XML element whose text is appended, if present
 
 
 FIELDS: tuple[FieldSpec, ...] = (
@@ -48,6 +49,7 @@ FIELDS: tuple[FieldSpec, ...] = (
         f"{HDR}/Filer/BusinessName/BusinessNameLine1Txt",
         "Header C",
         "Name of organization",
+        continuation=f"{HDR}/Filer/BusinessName/BusinessNameLine2Txt",
     ),
     FieldSpec(
         "state",
