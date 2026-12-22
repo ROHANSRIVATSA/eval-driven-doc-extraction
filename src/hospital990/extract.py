@@ -90,10 +90,11 @@ class UsageLedger:
     def today(self) -> dict[str, dict[str, int]]:
         return json.loads(self.path.read_text()) if self.path.exists() else {}
 
-    def add(self, model: str, input_tokens: int, output_tokens: int) -> None:
+    def add(self, model: str, input_tokens: int, output_tokens: int, requests: int = 1) -> None:
+        """requests counts every attempt, failed ones too, so the guard errs on the safe side."""
         data = self.today()
         m = data.setdefault(model, {"requests": 0, "input_tokens": 0, "output_tokens": 0})
-        m["requests"] += 1
+        m["requests"] += requests
         m["input_tokens"] += input_tokens
         m["output_tokens"] += output_tokens
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -352,10 +353,12 @@ def process(
                 )
             except LLMError as e:
                 s.set(attempts=e.attempts)
+                if ledger is not None:
+                    ledger.add(model, 0, 0, e.attempts)
                 raise
             u = resp.usage
             if ledger is not None:
-                ledger.add(model, u.input_tokens, u.billed_output_tokens)
+                ledger.add(model, u.input_tokens, u.billed_output_tokens, resp.attempts)
             cost = cfg.cost_usd(model, u.input_tokens, u.billed_output_tokens)
             s.set(
                 output={"text": resp.text, "finish_reason": resp.finish_reason},

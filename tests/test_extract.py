@@ -235,6 +235,8 @@ def test_usage_ledger_is_per_pacific_day(tmp_path):
     ledger.add("m", 100, 10)
     ledger.add("m", 50, 5)
     assert ledger.today() == {"m": {"requests": 2, "input_tokens": 150, "output_tokens": 15}}
+    ledger.add("m", 0, 0, requests=3)
+    assert ledger.today()["m"]["requests"] == 5
     day["now"] = dt.datetime(2026, 12, 20, 0, 5)
     assert ledger.today() == {}
 
