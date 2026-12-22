@@ -215,7 +215,8 @@ def test_build_parts_marks_missing_pages():
 def test_quota_guard(tmp_path):
     e = _entry(tmp_path)
     jobs = [Job(e, "clean")] * 6
-    unknown = check_quota(estimate(jobs, _cfg()), _cfg(), {}, allow_over_half=False)[1]
+    blank = _cfg(**{"gemini-3.5-flash-lite": Limits(rpm=0, tpm=0, rpd=0)})
+    unknown = check_quota(estimate(jobs, blank), blank, {}, allow_over_half=False)[1]
     assert any("limits unknown" in p for p in unknown)
 
     cfg = _cfg(**{"gemini-3.5-flash-lite": Limits(rpm=15, tpm=250_000, rpd=10)})
