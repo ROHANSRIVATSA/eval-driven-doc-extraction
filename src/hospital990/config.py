@@ -8,7 +8,7 @@ import tomllib
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 Tier = Literal["cheap", "strong"]
 
@@ -54,6 +54,11 @@ class Limits(BaseModel):
         return self.rpm > 0 and self.tpm > 0 and self.rpd > 0
 
 
+class SchemaSettings(BaseModel):
+    # Ask for both Form 990 Part I columns and pick in code (Phase 4 fix).
+    part1_both_columns: bool = False
+
+
 class Price(BaseModel):
     input: float
     output: float
@@ -68,6 +73,9 @@ class RunConfig(BaseModel):
     llm: LLMSettings
     limits: dict[str, Limits]
     prices: dict[str, Price]
+    schema_: SchemaSettings = Field(default_factory=SchemaSettings, alias="schema")
+
+    model_config = ConfigDict(populate_by_name=True)
 
     @classmethod
     def load(cls, path: Path) -> RunConfig:
@@ -80,7 +88,10 @@ class RunConfig(BaseModel):
         return getattr(self.thinking, tier)
 
     def config_hash(self) -> str:
-        canonical = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+        data = self.model_dump(mode="json")
+        if self.schema_ == SchemaSettings():
+            data.pop("schema_")  # default settings keep the hash of configs written before them
+        canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canonical.encode()).hexdigest()
 
     def cost_usd(self, model: str, input_tokens: int, output_tokens: int) -> float:

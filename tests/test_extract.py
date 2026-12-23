@@ -285,3 +285,21 @@ def test_estimate_follows_the_vision_tier(tmp_path):
     cfg.routing.vision_tier = "strong"
     est = estimate(jobs, cfg)
     assert est["gemini-3.8-flash"]["requests"] == 1
+
+
+def test_part1_columns_config_sends_two_column_schema(tmp_path, canned_ocr):
+    from hospital990.schema import PART1_LINES
+
+    cfg = RunConfig.load(ROOT / "configs" / "part1-columns.toml")
+    e = _entry(tmp_path)
+    ans = _answer()
+    for key, _, cols, mapping in PART1_LINES:
+        for f in mapping:
+            ans.pop(f)
+        ans[key] = {cols[0]: 1, cols[1]: 2}
+    client = FakeClient([ans])
+    _run(tmp_path, [Job(e, "clean")], client, cfg=cfg)
+    assert "part1_line12" in client.calls[0]["json_schema"]["properties"]
+    assert "print two numbers per line" in client.calls[0]["parts"][0]
+    pred = json.loads((tmp_path / "run" / "predictions" / f"{e.filing_id}.json").read_text())
+    assert pred["values"]["total_revenue_py"] == 1 and pred["values"]["total_revenue_cy"] == 2
