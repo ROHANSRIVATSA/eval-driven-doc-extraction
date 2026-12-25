@@ -1,0 +1,62 @@
+{
+  "filing_id": "202423189349309277",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 1 title not read; used the page before page 2"
+  ],
+  "ocr_conf": 60.93,
+  "values": {
+    "ein": "390869788",
+    "org_name": "THEDACARE MEDICAL CENTER - NEW LONDON INC",
+    "state": "WI",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 38469026,
+    "voting_members": 8,
+    "employee_count": 0,
+    "program_service_revenue_cy": 38051545,
+    "total_revenue_py": 38875936,
+    "total_revenue_cy": 38468676,
+    "salaries_cy": 17512186,
+    "total_expenses_cy": 33247456,
+    "revenue_less_expenses_cy": 5221220,
+    "total_assets_eoy": 138389535,
+    "total_liabilities_eoy": 1054340,
+    "net_assets_eoy": 137335195,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 295162,
+    "unreimbursed_medicaid_net": 842494,
+    "total_fa_means_tested_net": 1137656,
+    "total_community_benefit_net": 2062571,
+    "total_community_benefit_pct": 0.062,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 1640547,
+    "medicare_revenue": 4469331,
+    "medicare_cost": 3724331,
+    "medicare_surplus_shortfall": 745000,
+    "hospital_facilities_count": 1,
+    "mission_brief": "IMPROVING THE HEALTH OF OUR COMMUNITY.",
+    "mission_statement": "TO PROVIDE THE HIGHEST QUALITY HEALTH CARE, DELIVERED IN THE MOST EFFICIENT AND COST-EFFECTIVE WAYS, AND ACCESSIBLE TO ALL MEMBERS OF THE COMMUNITY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11539,
+    "output_tokens": 836,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005552
+  },
+  "latency_s": 6.57,
+  "llm_latency_s": 4.546
+}

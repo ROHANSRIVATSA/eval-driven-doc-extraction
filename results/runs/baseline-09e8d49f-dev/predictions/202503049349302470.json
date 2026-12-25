@@ -1,0 +1,62 @@
+{
+  "filing_id": "202503049349302470",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 28,
+    "sch_h_p2": 29,
+    "sch_h_p3": 30
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.19,
+  "values": {
+    "ein": "381565380",
+    "org_name": "HARBOR BEACH COMMUNITY HOSPITAL",
+    "state": "MI",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 19465659,
+    "voting_members": 6,
+    "employee_count": 232,
+    "program_service_revenue_cy": 17120246,
+    "total_revenue_py": 19091532,
+    "total_revenue_cy": 19445474,
+    "salaries_cy": 10801210,
+    "total_expenses_cy": 19754281,
+    "revenue_less_expenses_cy": -308807,
+    "total_assets_eoy": 12287043,
+    "total_liabilities_eoy": 4000434,
+    "net_assets_eoy": 8286609,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 259400,
+    "unreimbursed_medicaid_net": 606272,
+    "total_fa_means_tested_net": 865672,
+    "total_community_benefit_net": 904454,
+    "total_community_benefit_pct": 0.0461,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 146799,
+    "medicare_revenue": 4258380,
+    "medicare_cost": 4329290,
+    "medicare_surplus_shortfall": -70910,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE COMMUNITY ACCESS TO QUALITY HEALTH CARE.",
+    "mission_statement": null
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11122,
+    "output_tokens": 537,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004679
+  },
+  "latency_s": 6.73,
+  "llm_latency_s": 5.265
+}

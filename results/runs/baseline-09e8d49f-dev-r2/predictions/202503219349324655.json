@@ -1,0 +1,63 @@
+{
+  "filing_id": "202503219349324655",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 36,
+    "sch_h_p2": 37,
+    "sch_h_p3": 38
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 65.23,
+  "values": {
+    "ein": "210634462",
+    "org_name": "THE COOPER HEALTH SYSTEM A NEW JERSEY",
+    "state": "NJ",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 3038320816,
+    "voting_members": 22,
+    "employee_count": 12859,
+    "program_service_revenue_cy": 2391541266,
+    "total_revenue_py": 2311381212,
+    "total_revenue_cy": 2550029191,
+    "salaries_cy": 1372849762,
+    "total_expenses_cy": 2328736380,
+    "revenue_less_expenses_cy": 221292811,
+    "total_assets_eoy": 2736559069,
+    "total_liabilities_eoy": 1044031138,
+    "net_assets_eoy": 1692527931,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 41484501,
+    "unreimbursed_medicaid_net": 102967453,
+    "total_fa_means_tested_net": 144451954,
+    "total_community_benefit_net": 274046078,
+    "total_community_benefit_pct": 0.1177,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 31943835,
+    "medicare_revenue": 247923000,
+    "medicare_cost": 371685000,
+    "medicare_surplus_shortfall": -123762000,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO SERVE, TO HEAL, TO EDUCATE.",
+    "mission_statement": "COOPER HEALTH SYSTEM IS AN INTEGRATED HEALTH CARE DELIVERY SYSTEM SERVING THE SOUTHERN NEW JERSEY REGION. COOPER HEALTH SYSTEM'S MISSION IS TO SERVE, TO HEAL, AND TO EDUCATE, COOPER ACCOMPLISHES ITS MISSION THROUGH INNOVATIVE AND EFFECTIVE SYSTEMS TO CARE, AND BY BRINGING PEOPLE AND RESOURCES TOGETHER, CREATING VALUE FOR OUR PATIENTS AND THE COMMUNITY. COOPER'S VISION IS TO BE THE PREMIER HEALTH CARE PROVIDER IN THE REGION, DRIVEN BY ITS EXCEPTIONAL PEOPLE DELIVERING A WORLD CLASS PATIENT EXPERIENCE, ONE PATIENT AT A TIME, AND THROUGH ITS COMMITMENT TO EDUCATING THE PROVIDERS OF THE FUTURE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 10873,
+    "output_tokens": 734,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005097
+  },
+  "latency_s": 7.91,
+  "llm_latency_s": 6.239
+}

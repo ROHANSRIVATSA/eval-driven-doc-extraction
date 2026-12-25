@@ -1,0 +1,62 @@
+{
+  "filing_id": "202523219349327367",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 47,
+    "sch_h_p2": 48,
+    "sch_h_p3": 49
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 header not read; used page 1 + 2"
+  ],
+  "ocr_conf": 64.07,
+  "values": {
+    "ein": "362169147",
+    "org_name": "ADVOCATE HEALTH AND HOSPITALS CORP",
+    "state": "IL",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 12861343844,
+    "voting_members": 13,
+    "employee_count": 30638,
+    "program_service_revenue_cy": 6868499769,
+    "total_revenue_py": 6903058013,
+    "total_revenue_cy": 7808910070,
+    "salaries_cy": 3079338647,
+    "total_expenses_cy": 8322030624,
+    "revenue_less_expenses_cy": -513120554,
+    "total_assets_eoy": 23838091591,
+    "total_liabilities_eoy": 18231628310,
+    "net_assets_eoy": 5606463281,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 47622192,
+    "unreimbursed_medicaid_net": 287895459,
+    "total_fa_means_tested_net": 335517651,
+    "total_community_benefit_net": 464108328,
+    "total_community_benefit_pct": 0.0567,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 142706825,
+    "medicare_revenue": 1709461115,
+    "medicare_cost": 2418575104,
+    "medicare_surplus_shortfall": -709113989,
+    "hospital_facilities_count": 6,
+    "mission_brief": "SERVE HEALTH NEEDS OF COMMUNITIES THROUGH WHOLISTIC PHILOSOPHY ROOTED IN FUNDAMENTAL UNDERSTANDING OF HUMANS AS CREATED IN THE IMAGE OF GOD.",
+    "mission_statement": "THE MISSION OF ADVOCATE HEALTH AND HOSPITALS CORPORATION IS TO SERVETHE HEALTH NEEDS OF INDIVIDUALS, FAMILIES AND COMMUNITIES THOUGH AWHOLISTIC PHILOSOPY ROOTED IN OUR FUNDAMENTAL UNDERSTANDING OF HUMANBEINGS AS CREATED IN THE IMAGE OF GOD."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11152,
+    "output_tokens": 681,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005048
+  },
+  "latency_s": 12.9,
+  "llm_latency_s": 11.005
+}

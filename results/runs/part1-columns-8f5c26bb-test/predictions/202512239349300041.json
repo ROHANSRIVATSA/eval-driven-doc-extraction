@@ -1,0 +1,62 @@
+{
+  "filing_id": "202512239349300041",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 36,
+    "sch_h_p2": 37,
+    "sch_h_p3": 38
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 63.37,
+  "values": {
+    "ein": "042103575",
+    "org_name": "BAYSTATE FRANKLIN MEDICAL CENTER",
+    "state": "MA",
+    "tax_period_end": "2024-09-30",
+    "tax_year": 2023,
+    "gross_receipts": 141463960,
+    "voting_members": 21,
+    "employee_count": 904,
+    "program_service_revenue_cy": 123749254,
+    "total_revenue_py": 128542033,
+    "total_revenue_cy": 141071143,
+    "salaries_cy": 53370626,
+    "total_expenses_cy": 133187382,
+    "revenue_less_expenses_cy": 7883761,
+    "total_assets_eoy": 89670921,
+    "total_liabilities_eoy": 32735711,
+    "net_assets_eoy": 56935210,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 981620,
+    "unreimbursed_medicaid_net": 2683325,
+    "total_fa_means_tested_net": 3664945,
+    "total_community_benefit_net": 8196009,
+    "total_community_benefit_pct": 0.0615,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 1126851,
+    "medicare_revenue": 31843566,
+    "medicare_cost": 29241635,
+    "medicare_surplus_shortfall": 2601931,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE MISSION OF THE ORGANIZATION IS TO IMPROVE THE HEALTH OF THE PEOPLE IN OUR COMMUNITIES EVERY DAY, WITH QUALITY AND COMPASSION.",
+    "mission_statement": "THE MISSION OF THE ORGANIZATION IS TO IMPROVE THE HEALTH OF THE PEOPLE IN OUR COMMUNITIES EVERY DAY, WITH QUALITY AND COMPASSION."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11541,
+    "output_tokens": 856,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005602
+  },
+  "latency_s": 6.27,
+  "llm_latency_s": 4.931
+}

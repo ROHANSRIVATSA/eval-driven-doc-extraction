@@ -1,0 +1,63 @@
+{
+  "filing_id": "202423179349304512",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.76,
+  "values": {
+    "ein": "592043026",
+    "org_name": "St. Anthony's Hospital Inc",
+    "state": "FL",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 515096737,
+    "voting_members": 19,
+    "employee_count": 2705,
+    "program_service_revenue_cy": 510955467,
+    "total_revenue_py": 466653551,
+    "total_revenue_cy": 515096737,
+    "salaries_cy": 197975235,
+    "total_expenses_cy": 473317743,
+    "revenue_less_expenses_cy": 41778994,
+    "total_assets_eoy": 504198873,
+    "total_liabilities_eoy": 36983847,
+    "net_assets_eoy": 467215026,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 6977362,
+    "unreimbursed_medicaid_net": 30887885,
+    "total_fa_means_tested_net": 37986786,
+    "total_community_benefit_net": 47014248,
+    "total_community_benefit_pct": 0.0993,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 94750,
+    "medicare_revenue": 94325621,
+    "medicare_cost": 110083018,
+    "medicare_surplus_shortfall": -15757397,
+    "hospital_facilities_count": 1,
+    "mission_brief": "St. Anthony's Hospital, Inc. will improve the health of all we serve through community-owned health care services that set the standard for high quality compassionate care.",
+    "mission_statement": "To improve the health of all we serve through community-owned health care services that set the standard for high-quality, compassionate care. As a part of BayCare Health System, St. Anthony's Hospital is the best place to work, receive and provide care. We are powered by an extraordinary team that delivers quality, drives innovation and embraces inclusivity."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11283,
+    "output_tokens": 660,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005035
+  },
+  "latency_s": 8.27,
+  "llm_latency_s": 5.796
+}

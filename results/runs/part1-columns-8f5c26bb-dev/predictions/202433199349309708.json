@@ -1,0 +1,62 @@
+{
+  "filing_id": "202433199349309708",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 63.77,
+  "values": {
+    "ein": "420933383",
+    "org_name": "GRINNELL REGIONAL MEDICAL CENTER",
+    "state": "IA",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 64403190,
+    "voting_members": 15,
+    "employee_count": 386,
+    "program_service_revenue_cy": 62233099,
+    "total_revenue_py": 62426887,
+    "total_revenue_cy": 64403190,
+    "salaries_cy": 39935154,
+    "total_expenses_cy": 64105249,
+    "revenue_less_expenses_cy": 297941,
+    "total_assets_eoy": 32982535,
+    "total_liabilities_eoy": 21486925,
+    "net_assets_eoy": 11495610,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 224219,
+    "unreimbursed_medicaid_net": -1232204,
+    "total_fa_means_tested_net": 1456423,
+    "total_community_benefit_net": 1463032,
+    "total_community_benefit_pct": 0.0228,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 603022,
+    "medicare_revenue": 9584461,
+    "medicare_cost": 10729589,
+    "medicare_surplus_shortfall": -1145128,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO TREAT, HEAL AND CARE FOR THE SICK AND DISABLED.",
+    "mission_statement": "GRINNELL REGIONAL MEDICAL CENTER'S MISSION IS DEDICATION TO HEALTH CARE FOR LIFE THROUGH GENUINE CARE AND COMPASSION FOR THE HEALTH AND WELL-BEING OF PATIENTS, FAMILIES AND THE COMMUNITIES GRINNELL REGIONAL MEDICAL CENTER IS PRIVILEGED TO SERVE, RESPONSIVENESS TO BALANCING COMMUNITY NEEDS WITH AVAILABLE RESOURCES, MARVELOUS PEOPLE MAKING A DIFFERENCE THROUGH QUALITY CARE AND SERVICE EXCELLENCE EVERY DAY AND COMMITMENT TO PROMOTING WELLNESS, RESTORING HEALTH AND ENHANCING THE QUALITY OF LIFE WE SERVE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11197,
+    "output_tokens": 924,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005669
+  },
+  "latency_s": 7.98,
+  "llm_latency_s": 6.248
+}

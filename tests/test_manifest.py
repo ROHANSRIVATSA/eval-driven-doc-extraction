@@ -89,3 +89,12 @@ def test_fetch_replaces_corrupted_local_file(tmp_path: Path) -> None:
     stats = fetch_manifest([e], tmp_path, http_get=src.http_get)
     assert stats["pdf_fetched"] == 1
     assert e.pdf_path(tmp_path).read_bytes() == PDF
+
+
+def test_fetch_xml_only_skips_pdfs(tmp_path: Path) -> None:
+    src = FakeSources()
+    entries = [_entry()]
+    stats = fetch_manifest(entries, tmp_path, http_get=src.http_get, kinds=("xml",))
+    assert stats == {"xml_ok": 0, "xml_fetched": 1}
+    assert entries[0].xml_path(tmp_path).exists()
+    assert not entries[0].pdf_path(tmp_path).exists()

@@ -1,0 +1,62 @@
+{
+  "filing_id": "202500429349300345",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 26,
+    "sch_h_p2": 27,
+    "sch_h_p3": 28
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 64.24,
+  "values": {
+    "ein": "630891904",
+    "org_name": "GULF HEALTH HOSPITALS INC DBA THOMAS HOSPITAL NORTH BALDWIN",
+    "state": "AL",
+    "tax_period_end": "2024-03-31",
+    "tax_year": 2023,
+    "gross_receipts": 355220980,
+    "voting_members": 7,
+    "employee_count": 1920,
+    "program_service_revenue_cy": 347338068,
+    "total_revenue_py": 332660348,
+    "total_revenue_cy": 353644139,
+    "salaries_cy": 129500951,
+    "total_expenses_cy": 336530325,
+    "revenue_less_expenses_cy": 17113814,
+    "total_assets_eoy": 329366677,
+    "total_liabilities_eoy": 245355264,
+    "net_assets_eoy": 84011413,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 3693606,
+    "unreimbursed_medicaid_net": 12444287,
+    "total_fa_means_tested_net": 16137893,
+    "total_community_benefit_net": 16890842,
+    "total_community_benefit_pct": 0.053,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 17698906,
+    "medicare_revenue": 55704624,
+    "medicare_cost": 55530800,
+    "medicare_surplus_shortfall": 173824,
+    "hospital_facilities_count": 2,
+    "mission_brief": "TO ADVANCE THE PROMOTION OF HEALTH & TO PARTICIPATE IN ANY ACTIVITY DESIGNED TO PROMOTE HEALTH OR HEALING IN THE GULF COAST REGION.",
+    "mission_statement": "TO ADVANCE THE PROMOTION OF HEALTH & TO PARTICIPATE IN ANY ACTIVITY DESIGNED TO PROMOTE HEALTH OR HEALING IN THE GULF COAST REGION."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11139,
+    "output_tokens": 882,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005547
+  },
+  "latency_s": 7.19,
+  "llm_latency_s": 5.287
+}

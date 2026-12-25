@@ -43,7 +43,8 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
     p = _paths(args)
     entries = read_manifest(p["manifest"])
-    stats = fetch_manifest(entries, p["raw"])
+    kinds = ("xml",) if getattr(args, "xml_only", False) else ("xml", "pdf")
+    stats = fetch_manifest(entries, p["raw"], kinds=kinds)
     print(json.dumps(stats))
     return 0
 
@@ -188,6 +189,30 @@ def cmd_extract(args: argparse.Namespace) -> int:
         for msg in problems:
             print("  BLOCKED: " + msg)
         return 2
+    if args.split == "test":
+        import subprocess
+
+        from hospital990.splits import log_final_use
+
+        changed = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if changed:
+            print("  BLOCKED: uncommitted changes to tracked files; commit before a final run")
+            return 2
+        log_final_use(
+            root,
+            "extract",
+            run_id=rid,
+            config_path=args.config,
+            config_hash=cfg.config_hash(),
+            git=git_state(root),
+            filings=len(jobs),
+            to_do=len(todo),
+        )
 
     from dotenv import load_dotenv
 
@@ -279,6 +304,18 @@ def cmd_eval(args: argparse.Namespace) -> int:
         fid: parse_labels(entries[fid].xml_path(p["raw"]).read_bytes()) for fid in first["filings"]
     }
     result, rows = evaluate(runs, labels, iters=args.iterations)
+    if first["split"] == "test":
+        from hospital990.extract import git_state
+        from hospital990.splits import log_final_use
+
+        log_final_use(
+            root,
+            "eval",
+            runs=args.runs,
+            config_hash=result["config_hash"],
+            git=git_state(root),
+            accuracy=result["overall"]["accuracy"],
+        )
     name = args.name or args.runs[0]
     out = root / "results" / "eval"
     out.mkdir(parents=True, exist_ok=True)
@@ -412,9 +449,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     data = sub.add_parser("data", help="build and check the dataset")
     dsub = data.add_subparsers(dest="data_command", required=True)
-    dsub.add_parser("fetch", help="download manifest files, checking sha256").set_defaults(
-        func=cmd_fetch
+    fe = dsub.add_parser("fetch", help="download manifest files, checking sha256")
+    fe.add_argument(
+        "--xml-only", action="store_true", help="labels only (about 65 MB), to re-score results"
     )
+    fe.set_defaults(func=cmd_fetch)
     dsub.add_parser("align", help="check each PDF matches its XML").set_defaults(func=cmd_align)
     sp = dsub.add_parser("splits", help="freeze dev/calibration/test splits")
     sp.add_argument("--sizes", type=int, nargs=3, default=[150, 50, 100])

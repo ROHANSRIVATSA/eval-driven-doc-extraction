@@ -1,0 +1,61 @@
+{
+  "filing_id": "202331349349300138",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 38,
+    "sch_h_p2": 39,
+    "sch_h_p3": 40
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2"
+  ],
+  "ocr_conf": 62.7,
+  "values": {
+    "ein": "582095884",
+    "org_name": "PAULDING MEDICAL CENTER INC",
+    "state": "GA",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 284495833,
+    "voting_members": 18,
+    "employee_count": 1651,
+    "program_service_revenue_cy": 272684767,
+    "total_revenue_py": 264429310,
+    "total_revenue_cy": 284495833,
+    "salaries_cy": 140740132,
+    "total_expenses_cy": 227552061,
+    "revenue_less_expenses_cy": 56943772,
+    "total_assets_eoy": 169122097,
+    "total_liabilities_eoy": 117321431,
+    "net_assets_eoy": 51800666,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 19171960,
+    "unreimbursed_medicaid_net": 7616995,
+    "total_fa_means_tested_net": 26788955,
+    "total_community_benefit_net": 26972007,
+    "total_community_benefit_pct": 0.1186,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 5478830,
+    "medicare_revenue": 80997737,
+    "medicare_cost": 106127739,
+    "medicare_surplus_shortfall": -25130002,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE O",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11134,
+    "output_tokens": 780,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00529
+  },
+  "latency_s": 8.44,
+  "llm_latency_s": 6.373
+}

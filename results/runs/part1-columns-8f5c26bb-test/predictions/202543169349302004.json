@@ -1,0 +1,62 @@
+{
+  "filing_id": "202543169349302004",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 28,
+    "sch_h_p2": 29,
+    "sch_h_p3": 30
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.54,
+  "values": {
+    "ein": "640324402",
+    "org_name": "MAGEE BENEVOLENT ASSOCIATION",
+    "state": "MS",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 18453234,
+    "voting_members": 5,
+    "employee_count": 292,
+    "program_service_revenue_cy": 17861972,
+    "total_revenue_py": 17659738,
+    "total_revenue_cy": 18453234,
+    "salaries_cy": 8797716,
+    "total_expenses_cy": 19489282,
+    "revenue_less_expenses_cy": -1036048,
+    "total_assets_eoy": 8537217,
+    "total_liabilities_eoy": 2090811,
+    "net_assets_eoy": 6446406,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 47465,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 47465,
+    "total_community_benefit_net": 2811736,
+    "total_community_benefit_pct": 0.1564,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 1512687,
+    "medicare_revenue": 1944459,
+    "medicare_cost": 1944459,
+    "medicare_surplus_shortfall": 0,
+    "hospital_facilities_count": 1,
+    "mission_brief": "MAGEE GENERAL HOSPITAL SHALL CONTINUE TO PROVIDE QUALITY HEALTHCARE TO THOSE THAT PRESENT THEMSELVES FOR OUR SERVICES. WE ARE DEDICATED TO MEET THE CHALLENGES OF THE FUTURE TO ASSURE THAT PEOPLE OF THIS COMMUNITY RECEIVE QUALITY HEALTHCARE AT A REASONABLE COST. WE ARE COMMITTED TO MAINTAIN PATIENT CONFIDENTIALITY AND TO COMFORT AND RESPECT PATIENTS, FAMILIES AND FRIENDS.",
+    "mission_statement": "MAGEE GENERAL HOSPITAL SHALL CONTINUE TO PROVIDE QUALITY HEALTHCARE TO THOSE THAT PRESENT THEMSELVES FOR OUR SERVICES: WE ARE DEDICATED TO MEET THE CHALLENGES OF THE FUTURE TO ASSURE THAT PEOPLE OF THIS COMMUNITY RECEIVE QUALITY HEALTHCARE AT A REASONABLE COST. WE ARE COMMITTED TO MAINTAIN PATIENT CONFIDENTIALITY AND TO COMFORT AND RESPECT PATIENTS, FAMILIES AND FRIENDS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11672,
+    "output_tokens": 948,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005872
+  },
+  "latency_s": 7.08,
+  "llm_latency_s": 5.103
+}

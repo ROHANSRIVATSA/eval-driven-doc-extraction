@@ -1,0 +1,62 @@
+{
+  "filing_id": "202323199349301802",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 42,
+    "sch_h_p2": 43,
+    "sch_h_p3": 44
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 62.37,
+  "values": {
+    "ein": "910511770",
+    "org_name": "KAISER FOUNDATION HEALTH PLAN OF WASHINGTON",
+    "state": "WA",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 6407513192,
+    "voting_members": 9,
+    "employee_count": 10326,
+    "program_service_revenue_cy": 3861323806,
+    "total_revenue_py": 3924457720,
+    "total_revenue_cy": 3865934175,
+    "salaries_cy": 766123500,
+    "total_expenses_cy": 4279551496,
+    "revenue_less_expenses_cy": -413617321,
+    "total_assets_eoy": 3088214746,
+    "total_liabilities_eoy": 2077013788,
+    "net_assets_eoy": 1011200958,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 22312939,
+    "unreimbursed_medicaid_net": 43450791,
+    "total_fa_means_tested_net": 65763730,
+    "total_community_benefit_net": 90860368,
+    "total_community_benefit_pct": 0.0213,
+    "bad_debt_reported": true,
+    "bad_debt_expense": null,
+    "medicare_revenue": 514758,
+    "medicare_cost": 386968,
+    "medicare_surplus_shortfall": 127790,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE HIGH-QUALITY, AFFORDABLE HEALTH CARE SERVICES TO IMPROVE THE HEALTH OF OUR MEMBERS AND THE COMMUNITIES WE SERVE.",
+    "mission_statement": "TO PROVIDE HIGH-QUALITY, AFFORDABLE HEALTH CARE SERVICES TO IMPROVE THE HEALTH OF OUR MEMBERS AND THE COMMUNITIES WE SERVE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11037,
+    "output_tokens": 613,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004844
+  },
+  "latency_s": 6.55,
+  "llm_latency_s": 5.028
+}

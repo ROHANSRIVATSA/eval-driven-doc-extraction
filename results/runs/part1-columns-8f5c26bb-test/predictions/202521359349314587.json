@@ -1,0 +1,63 @@
+{
+  "filing_id": "202521359349314587",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 43,
+    "sch_h_p2": 44,
+    "sch_h_p3": 45
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 59.44,
+  "values": {
+    "ein": "310672132",
+    "org_name": "DAYTON CHILDREN'S HOSPITAL",
+    "state": "OH",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 836579633,
+    "voting_members": 22,
+    "employee_count": 4505,
+    "program_service_revenue_cy": 644014574,
+    "total_revenue_py": 651323624,
+    "total_revenue_cy": 741335116,
+    "salaries_cy": 316882515,
+    "total_expenses_cy": 618966034,
+    "revenue_less_expenses_cy": 122369082,
+    "total_assets_eoy": 1751404115,
+    "total_liabilities_eoy": 426818166,
+    "net_assets_eoy": 1324585949,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 2957723,
+    "unreimbursed_medicaid_net": 49331170,
+    "total_fa_means_tested_net": 52288893,
+    "total_community_benefit_net": 78651668,
+    "total_community_benefit_pct": 0.134,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 6713367,
+    "medicare_revenue": 406005,
+    "medicare_cost": 406005,
+    "medicare_surplus_shortfall": 0,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE RELENTLESS PURSUIT OF OPTIMAL HEALTH FOR EVERY CHILD WITHIN OUR REACH.",
+    "mission_statement": "THE RELENTLESS PURSUIT OF OPTIMAL HEALTH FOR EVERY CHILD WITHIN OUR REACH."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11424,
+    "output_tokens": 849,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00555
+  },
+  "latency_s": 7.7,
+  "llm_latency_s": 6.043
+}

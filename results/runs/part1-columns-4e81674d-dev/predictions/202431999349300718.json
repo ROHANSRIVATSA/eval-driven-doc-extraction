@@ -1,0 +1,63 @@
+{
+  "filing_id": "202431999349300718",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 66.11,
+  "values": {
+    "ein": "261938641",
+    "org_name": "NORTH CANYON MEDICAL CENTER INC",
+    "state": "ID",
+    "tax_period_end": "2023-09-30",
+    "tax_year": 2022,
+    "gross_receipts": 62501377,
+    "voting_members": 10,
+    "employee_count": 412,
+    "program_service_revenue_cy": 60612865,
+    "total_revenue_py": 53773625,
+    "total_revenue_cy": 62461282,
+    "salaries_cy": 31415062,
+    "total_expenses_cy": 58860243,
+    "revenue_less_expenses_cy": 3601039,
+    "total_assets_eoy": 66319456,
+    "total_liabilities_eoy": 47728324,
+    "net_assets_eoy": 18591132,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 136778,
+    "unreimbursed_medicaid_net": 917731,
+    "total_fa_means_tested_net": 1054509,
+    "total_community_benefit_net": 2802926,
+    "total_community_benefit_pct": 0.0476,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 769236,
+    "medicare_revenue": 11223873,
+    "medicare_cost": 11309429,
+    "medicare_surplus_shortfall": -85556,
+    "hospital_facilities_count": 1,
+    "mission_brief": "POWERED BY EXCELLENCE, WE ARE GROWING A MEDICAL ORGANIZATION THAT SERVES OUR COMMUNITIES.",
+    "mission_statement": "POWERED BY EXCELLENCE, WE ARE GROWING A MEDICAL ORGANIZATION THAT SERVES OUR COMMUNITIES."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11699,
+    "output_tokens": 788,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00548
+  },
+  "latency_s": 11.98,
+  "llm_latency_s": 10.713
+}

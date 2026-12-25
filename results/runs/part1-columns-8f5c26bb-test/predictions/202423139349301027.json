@@ -1,0 +1,61 @@
+{
+  "filing_id": "202423139349301027",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 27,
+    "sch_h_p2": 28,
+    "sch_h_p3": 29
+  },
+  "page_notes": [
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.95,
+  "values": {
+    "ein": "540853898",
+    "org_name": "POTOMAC HOSPITAL CORPORATION OF PRINCE WILLIAM",
+    "state": "VA",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 311154773,
+    "voting_members": 3,
+    "employee_count": 1195,
+    "program_service_revenue_cy": 310922210,
+    "total_revenue_py": 283948396,
+    "total_revenue_cy": 311101802,
+    "salaries_cy": 127133284,
+    "total_expenses_cy": 311653202,
+    "revenue_less_expenses_cy": -551400,
+    "total_assets_eoy": 210205031,
+    "total_liabilities_eoy": 56597343,
+    "net_assets_eoy": 153607688,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 7922951,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 7922951,
+    "total_community_benefit_net": 16544844,
+    "total_community_benefit_pct": 0.0526,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 25470722,
+    "medicare_revenue": 51413950,
+    "medicare_cost": 65517737,
+    "medicare_surplus_shortfall": -14103787,
+    "hospital_facilities_count": 2,
+    "mission_brief": "AS PART OF SENTARA HEALTH'S INTEGRATED HEALTH CARE SYSTEM, WE IMPROVE HEALTH EVERY DAY.",
+    "mission_statement": null
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11477,
+    "output_tokens": 825,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005506
+  },
+  "latency_s": 7.9,
+  "llm_latency_s": 5.808
+}

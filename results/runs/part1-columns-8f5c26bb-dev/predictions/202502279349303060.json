@@ -1,0 +1,63 @@
+{
+  "filing_id": "202502279349303060",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 59.44,
+  "values": {
+    "ein": "610420440",
+    "org_name": "HARRISON MEMORIAL HOSPITAL INC",
+    "state": "KY",
+    "tax_period_end": "2024-09-30",
+    "tax_year": 2023,
+    "gross_receipts": 104410767,
+    "voting_members": 11,
+    "employee_count": 762,
+    "program_service_revenue_cy": 90639607,
+    "total_revenue_py": 87548131,
+    "total_revenue_cy": 102428601,
+    "salaries_cy": 50114581,
+    "total_expenses_cy": 101882755,
+    "revenue_less_expenses_cy": 545846,
+    "total_assets_eoy": 82712482,
+    "total_liabilities_eoy": 47644697,
+    "net_assets_eoy": 35067785,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 394319,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 394319,
+    "total_community_benefit_net": 5133737,
+    "total_community_benefit_pct": 0.0504,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 7977953,
+    "medicare_revenue": 9144257,
+    "medicare_cost": 12584874,
+    "medicare_surplus_shortfall": -3440617,
+    "hospital_facilities_count": 1,
+    "mission_brief": "HARRISON MEMORIAL HOSPITAL EXISTS FOR THE PURPOSE OF PROVIDING HIGH QUALITY HEALTH AND MEDICAL CARE SERVICES TO THE PEOPLE OF HARRISON AND SURROUNDING COUNTIES OF OUT REGION WITHIN THE CAPABILITIES OF OUR RESOURCES. IN FULFILLING THIS MISSION, WE STRIVE FOR EXCELLENCE IN: THE CARE WE DELIVER; IN PATIENT SAFETY; IN THE FACILITIES WE PROVIDE; IN THE RECRUITMENT, RETENTION, AND DEVELOPMENT OF DEDICATED PHYSICIANS AND PERSONNEL; IN FACILITATING, COORDINATING AND PROVIDING ACCESS TO GENERAL AND SPECIALIZED HEALTH SERVICES THROUGH OUR OWN RESOURCES AND IN COLLABORATION WITH THE RESOURCES OF OTHERS.",
+    "mission_statement": "HARRISON MEMORIAL HOSPITAL EXISTS FOR THE PURPOSE OF PROVIDING HIGH QUALITY HEALTH AND MEDICAL CARE SERVICES TO THE PEOPLE OF HARRISON AND SURROUNDING COUNTIES OF OUT REGION WITHIN THE CAPABILITIES OF OUR RESOURCES. IN FULFILLING THIS MISSION, WE STRIVE FOR EXCELLENCE IN: THE CARE WE DELIVER; IN PATIENT SAFETY; IN THE FACILITIES WE PROVIDE; IN THE RECRUITMENT, RETENTION, AND DEVELOPMENT OF DEDICATED PHYSICIANS AND PERSONNEL; IN FACILITATING, COORDINATING AND PROVIDING ACCESS TO GENERAL AND SPECIALIZED HEALTH SERVICES THROUGH OUR OWN RESOURCES AND IN COLLABORATION WITH THE RESOURCES OF OTHERS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 12116,
+    "output_tokens": 1059,
+    "thinking_tokens": 0,
+    "cost_usd": 0.006282
+  },
+  "latency_s": 7.99,
+  "llm_latency_s": 6.003
+}

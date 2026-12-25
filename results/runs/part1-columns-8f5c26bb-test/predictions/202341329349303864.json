@@ -1,0 +1,62 @@
+{
+  "filing_id": "202341329349303864",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.52,
+  "values": {
+    "ein": "381576680",
+    "org_name": "ASCENSION BRIGHTON CENTER FOR RECOVERY",
+    "state": "MO",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 11408194,
+    "voting_members": 10,
+    "employee_count": 158,
+    "program_service_revenue_cy": 10255061,
+    "total_revenue_py": 10396649,
+    "total_revenue_cy": 11320129,
+    "salaries_cy": 8566265,
+    "total_expenses_cy": 14252187,
+    "revenue_less_expenses_cy": -2932058,
+    "total_assets_eoy": 6896196,
+    "total_liabilities_eoy": 2821970,
+    "net_assets_eoy": 4074226,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 9554,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 9554,
+    "total_community_benefit_net": 102007,
+    "total_community_benefit_pct": 0.0072,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 229687,
+    "medicare_revenue": 2533685,
+    "medicare_cost": 2896261,
+    "medicare_surplus_shortfall": -362576,
+    "hospital_facilities_count": 1,
+    "mission_brief": "To improve the health and well-being of all people in the communities we serve.",
+    "mission_statement": "ROOTED IN THE LOVING MINISTRY OF JESUS AS HEALER, WE COMMIT OURSELVES TO SERVING ALL PERSONS WITH SPECIAL ATTENTION TO THOSE WHO ARE POOR AND VULNERABLE. OUR CATHOLIC HEALTH MINISTRY IS DEDICATED TO SPIRITUALLY-CENTERED; HOLISTIC CARE WHICH SUSTAINS AND IMPROVES THE HEALTH OF INDIVIDUALS AND COMMUNITIES. WE ARE ADVOCATES FOR A COMPASSIONATE AND JUST SOCIETY THROUGH OUR ACTIONS AND OUR WORDS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 10964,
+    "output_tokens": 891,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005517
+  },
+  "latency_s": 6.21,
+  "llm_latency_s": 4.868
+}

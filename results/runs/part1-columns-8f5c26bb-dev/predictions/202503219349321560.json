@@ -1,0 +1,61 @@
+{
+  "filing_id": "202503219349321560",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 37,
+    "sch_h_p2": 38,
+    "sch_h_p3": 39
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 61.66,
+  "values": {
+    "ein": "350892672",
+    "org_name": "Reid Hospital & Health Care Services Inc",
+    "state": "IN",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 595533024,
+    "voting_members": 20,
+    "employee_count": 3789,
+    "program_service_revenue_cy": 549933336,
+    "total_revenue_py": 551319963,
+    "total_revenue_cy": 594223532,
+    "salaries_cy": 204429317,
+    "total_expenses_cy": 518834713,
+    "revenue_less_expenses_cy": 75388819,
+    "total_assets_eoy": 1698006574,
+    "total_liabilities_eoy": 384192178,
+    "net_assets_eoy": 1313814396,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 26762330,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 26762330,
+    "total_community_benefit_net": 30013666,
+    "total_community_benefit_pct": 0.05988,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 17623695,
+    "medicare_revenue": 96561528,
+    "medicare_cost": 372976697,
+    "medicare_surplus_shortfall": -276415169,
+    "hospital_facilities_count": 1,
+    "mission_brief": "OUR MISSION: TO LEAD OUR COMMUNITIES TO WELL-BEING, ONE PERSON AT A TIME.",
+    "mission_statement": "OUR MISSION: TO LEAD OUR COMMUNITIES TO WELL-BEING, ONE PERSON AT A TIME. THIS MISSION IS CARRIED OUT BY SERVING THE PEOPLE OF A MULTI-COUNTY SERVICE AREA IN REFERENCE TO THEIR CURRENT AND FUTURE NEEDS FOR HEALTH CARE SERVICES. OUR MAJOR FUNCTIONS ARE TO: 1.) PROVIDE A BROADLY DEFINED RANGE OF HEALTH CARE SERVICES THAT: A.) ADDRESS COMMUNITY AND SERVICE AREA NEEDS, B.) CAN BE OFFERED IN A HIGH QUALITY MANNER, AND C.) PROVIDE COST-EFFECTIVE VALUE; 2.) SUPPORT, ALONE OR COLLABORATIVELY, EDUCATIONAL EFFORTS DIRECTED TOWARD: A.) ENTRY LEVEL PREPARATION OF HEALTH CARE WORKERS, B.) LIFE-LONG LEARNING FOR THOSE SERVING IN HEALTH CARE, AND C.) ENHANCE HEALTHY LIFESTYLES AND CHOICES IN THE PEOPLE WE SERVE; AND 3.) INITIATE, PARTICIPATE, OR COOPERATIVELY SUPPORT COMMUNITY EFFORTS THAT ENHANCE THE GENERAL HEALTH STATUS, WELL-BEING AND TOTAL QUALITY OF LIFE IN OUR COMMUNITY AND SERVICE AREA."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11662,
+    "output_tokens": 1066,
+    "thinking_tokens": 0,
+    "cost_usd": 0.006164
+  },
+  "latency_s": 6.1,
+  "llm_latency_s": 4.568
+}

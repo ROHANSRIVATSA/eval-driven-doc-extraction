@@ -1,0 +1,63 @@
+{
+  "filing_id": "202411289349301976",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.09,
+  "values": {
+    "ein": "390806395",
+    "org_name": "HOLY FAMILY MEMORIAL INC",
+    "state": "WI",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 93151810,
+    "voting_members": 12,
+    "employee_count": 0,
+    "program_service_revenue_cy": 87403310,
+    "total_revenue_py": 110914142,
+    "total_revenue_cy": 92273059,
+    "salaries_cy": 57698722,
+    "total_expenses_cy": 118572494,
+    "revenue_less_expenses_cy": -26299435,
+    "total_assets_eoy": 39328429,
+    "total_liabilities_eoy": 11653791,
+    "net_assets_eoy": 27674638,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 410052,
+    "unreimbursed_medicaid_net": 9572139,
+    "total_fa_means_tested_net": 9982191,
+    "total_community_benefit_net": 12132220,
+    "total_community_benefit_pct": 0.1023,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 4463555,
+    "medicare_revenue": 14780269,
+    "medicare_cost": 21318308,
+    "medicare_surplus_shortfall": -6538039,
+    "hospital_facilities_count": 1,
+    "mission_brief": "HOLY FAMILY MEMORIAL PROFESSIONALS SERVE RESIDENTS OF MANITOWOC COUNTY. ROOTED IN THE HEALING MINISTRY OF JESUS CHRIST, WE HELP INDIVIDUALS TO ACHIEVE HEALTHIER LIVES.",
+    "mission_statement": "HOLY FAMILY MEMORIAL IS A NETWORK OF HEALTH PROFESSIONALS WHO, ROOTED IN THE HEALING MINISTRY OF JESUS CHRIST, PROVIDE SERVICES TO HELP INDIVIDUALS AND OUR COMMUNITIES ACHIEVE HEALTHIER LIVES."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11954,
+    "output_tokens": 881,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005789
+  },
+  "latency_s": 6.39,
+  "llm_latency_s": 5.084
+}

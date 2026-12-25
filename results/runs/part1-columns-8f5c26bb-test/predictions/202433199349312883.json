@@ -1,0 +1,61 @@
+{
+  "filing_id": "202433199349312883",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.46,
+  "values": {
+    "ein": "221537688",
+    "org_name": "HUNTERDON MEDICAL CENTER",
+    "state": "NJ",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 356189037,
+    "voting_members": 15,
+    "employee_count": 2893,
+    "program_service_revenue_cy": 342624280,
+    "total_revenue_py": 335891648,
+    "total_revenue_cy": 355944295,
+    "salaries_cy": 212029543,
+    "total_expenses_cy": 348722799,
+    "revenue_less_expenses_cy": 7221496,
+    "total_assets_eoy": 500670040,
+    "total_liabilities_eoy": 325133935,
+    "net_assets_eoy": 275536105,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 4652131,
+    "unreimbursed_medicaid_net": 14274526,
+    "total_fa_means_tested_net": 18926657,
+    "total_community_benefit_net": 46040874,
+    "total_community_benefit_pct": 0.132,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 7712821,
+    "medicare_revenue": 61825065,
+    "medicare_cost": 71849617,
+    "medicare_surplus_shortfall": -10024552,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO RESTORE, PRESERVE & ENHANCE THE HEALTH OF THE COMMUNITY BY PROVIDING A FULL RANGE OF PREVENTIVE, DIAGNOSTIC, HOLISTIC & THERAPEUTIC IP & OP HOSPITAL & COMMUNITY HEALTH SERVICES.",
+    "mission_statement": "TO RESTORE, PRESERVE, AND ENHANCE THE HEALTH OF THE COMMUNITY BY PROVIDING A FULL RANGE OF PREVENTIVE, DIAGNOSTIC, HOLISTIC AND THERAPEUTIC INPATIENT AND OUTPATIENT HOSPITAL AND COMMUNITY HEALTH SERVICES. PLEASE REFER TO SCHEDULE O FOR A DETAILED MISSION AND COMMUNITY BENEFIT STATEMENT."
+  },
+  "usage": {
+    "requests": 3,
+    "input_tokens": 11441,
+    "output_tokens": 930,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005757
+  },
+  "latency_s": 15.45,
+  "llm_latency_s": 14.127
+}

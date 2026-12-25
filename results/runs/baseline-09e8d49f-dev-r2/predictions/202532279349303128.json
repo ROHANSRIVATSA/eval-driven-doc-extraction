@@ -1,0 +1,62 @@
+{
+  "filing_id": "202532279349303128",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 26,
+    "sch_h_p2": 27,
+    "sch_h_p3": 28
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 65.38,
+  "values": {
+    "ein": "842569909",
+    "org_name": "MEDICAL CENTER OF DELTONA INC",
+    "state": "FL",
+    "tax_period_end": "2024-09-30",
+    "tax_year": 2023,
+    "gross_receipts": 65750318,
+    "voting_members": 6,
+    "employee_count": 0,
+    "program_service_revenue_cy": 63556943,
+    "total_revenue_py": 61480767,
+    "total_revenue_cy": 65750318,
+    "salaries_cy": 21273002,
+    "total_expenses_cy": 67055950,
+    "revenue_less_expenses_cy": -1305632,
+    "total_assets_eoy": 269758631,
+    "total_liabilities_eoy": 286499841,
+    "net_assets_eoy": -16741210,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 5806045,
+    "unreimbursed_medicaid_net": 4430979,
+    "total_fa_means_tested_net": 10285596,
+    "total_community_benefit_net": 10285596,
+    "total_community_benefit_pct": 0.173,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 6757961,
+    "medicare_revenue": 6576079,
+    "medicare_cost": 6867139,
+    "medicare_surplus_shortfall": -191060,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE CORPORATION IS FORMED FOR THE SPECIFIC PURPOSE OF ESTABLISHING, OWNING, AND OPERATING, A HOSPITAL IN DELTONA, FLORIDA TO PROVIDE HEALTH SERVICES.",
+    "mission_statement": "THE CORPORATION IS FORMED FOR THE SPECIFIC PURPOSE OF ESTABLISHING, OWNING, AND OPERATING, A HOSPITAL IN DELTONA, FLORIDA TO PROVIDE HEALTH SERVICES."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 10886,
+    "output_tokens": 612,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004796
+  },
+  "latency_s": 6.39,
+  "llm_latency_s": 5.038
+}

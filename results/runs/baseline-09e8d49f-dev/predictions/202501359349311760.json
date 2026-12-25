@@ -1,0 +1,63 @@
+{
+  "filing_id": "202501359349311760",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 31,
+    "sch_h_p2": 32,
+    "sch_h_p3": 33
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 67.31,
+  "values": {
+    "ein": "396105970",
+    "org_name": "Froedtert Memorial Lutheran Hospital Inc",
+    "state": "WI",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 2686717486,
+    "voting_members": 19,
+    "employee_count": 0,
+    "program_service_revenue_cy": 2583347647,
+    "total_revenue_py": 2481549002,
+    "total_revenue_cy": 2686528098,
+    "salaries_cy": 587969476,
+    "total_expenses_cy": 2464244933,
+    "revenue_less_expenses_cy": 222283165,
+    "total_assets_eoy": 1365033965,
+    "total_liabilities_eoy": 128976765,
+    "net_assets_eoy": 1236057200,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 11556504,
+    "unreimbursed_medicaid_net": 136382131,
+    "total_fa_means_tested_net": 147938635,
+    "total_community_benefit_net": 164612462,
+    "total_community_benefit_pct": 0.0668,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 70688175,
+    "medicare_revenue": 352082252,
+    "medicare_cost": 353209105,
+    "medicare_surplus_shortfall": -1126853,
+    "hospital_facilities_count": 2,
+    "mission_brief": "FROEDTERT MEMORIAL LUTHERAN HOSPITAL, INC. (FMLH) ADVANCES THE HEALTH OF THE PEOPLE OF THE DIVERSE COMMUNITIES WE SERVE THROUGH EXCEPTIONAL CARE ENHANCED BY INNOVATION.",
+    "mission_statement": "FROEDTERT MEMORIAL LUTHERAN HOSPITAL, INC. (FMLH) ADVANCES THE HEALTH OF THE PEOPLE OF THE DIVERSE COMMUNITIES WE SERVE THROUGH EXCEPTIONAL CARE ENHANCED BY INNOVATION AND DISCOVERY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 12079,
+    "output_tokens": 665,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005286
+  },
+  "latency_s": 8.36,
+  "llm_latency_s": 6.847
+}

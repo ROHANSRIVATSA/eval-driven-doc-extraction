@@ -1,0 +1,63 @@
+{
+  "filing_id": "202422119349300867",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 37,
+    "sch_h_p2": 38,
+    "sch_h_p3": 39
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.66,
+  "values": {
+    "ein": "030266986",
+    "org_name": "Northwestern Medical Center",
+    "state": "VT",
+    "tax_period_end": "2023-09-30",
+    "tax_year": 2022,
+    "gross_receipts": 133633026,
+    "voting_members": 11,
+    "employee_count": 982,
+    "program_service_revenue_cy": 122682296,
+    "total_revenue_py": 122760353,
+    "total_revenue_cy": 127734095,
+    "salaries_cy": 65533892,
+    "total_expenses_cy": 131432212,
+    "revenue_less_expenses_cy": -3698117,
+    "total_assets_eoy": 168086440,
+    "total_liabilities_eoy": 46260388,
+    "net_assets_eoy": 121826052,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 692556,
+    "unreimbursed_medicaid_net": 12587037,
+    "total_fa_means_tested_net": 13279593,
+    "total_community_benefit_net": 13894770,
+    "total_community_benefit_pct": 0.1057,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 0,
+    "medicare_revenue": 21948936,
+    "medicare_cost": 36937170,
+    "medicare_surplus_shortfall": -14988234,
+    "hospital_facilities_count": 1,
+    "mission_brief": "Northwestern Medical Center's mission is to provide exceptional healthcare for our community.",
+    "mission_statement": "Northwestern Medical Center's mission is to provide exceptional healthcare for our community."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11196,
+    "output_tokens": 790,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005334
+  },
+  "latency_s": 6.53,
+  "llm_latency_s": 5.101
+}

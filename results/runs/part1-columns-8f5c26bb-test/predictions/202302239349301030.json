@@ -1,0 +1,62 @@
+{
+  "filing_id": "202302239349301030",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 36,
+    "sch_h_p2": 37,
+    "sch_h_p3": 38
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 62.61,
+  "values": {
+    "ein": "590910342",
+    "org_name": "Baptist Hospital of Miami Inc",
+    "state": "FL",
+    "tax_period_end": "2022-09-30",
+    "tax_year": 2021,
+    "gross_receipts": 2064242815,
+    "voting_members": 15,
+    "employee_count": 6669,
+    "program_service_revenue_cy": 1973427523,
+    "total_revenue_py": 1982048142,
+    "total_revenue_cy": 2057768191,
+    "salaries_cy": 496141293,
+    "total_expenses_cy": 1785774340,
+    "revenue_less_expenses_cy": 271993851,
+    "total_assets_eoy": 1320828229,
+    "total_liabilities_eoy": 762228427,
+    "net_assets_eoy": 558599802,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 62458534,
+    "unreimbursed_medicaid_net": 81972474,
+    "total_fa_means_tested_net": 144431008,
+    "total_community_benefit_net": 155924623,
+    "total_community_benefit_pct": 0.094,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 30274027,
+    "medicare_revenue": 153357732,
+    "medicare_cost": 282132601,
+    "medicare_surplus_shortfall": -128774869,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE FORM 990, PART III, LINE 1",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11255,
+    "output_tokens": 852,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005507
+  },
+  "latency_s": 7.04,
+  "llm_latency_s": 4.938
+}

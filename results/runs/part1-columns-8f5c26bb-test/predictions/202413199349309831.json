@@ -1,0 +1,63 @@
+{
+  "filing_id": "202413199349309831",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title",
+    "Schedule H page 1 title not read; used the page before page 2"
+  ],
+  "ocr_conf": 61.82,
+  "values": {
+    "ein": "362264414",
+    "org_name": "St Bernard Hospital",
+    "state": "IL",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 122661368,
+    "voting_members": 13,
+    "employee_count": 879,
+    "program_service_revenue_cy": 91095743,
+    "total_revenue_py": 117220144,
+    "total_revenue_cy": 122653228,
+    "salaries_cy": 57964463,
+    "total_expenses_cy": 130902217,
+    "revenue_less_expenses_cy": -8248989,
+    "total_assets_eoy": 65709229,
+    "total_liabilities_eoy": 43623124,
+    "net_assets_eoy": 22086105,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 5557313,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 5557313,
+    "total_community_benefit_net": 20710689,
+    "total_community_benefit_pct": 0.1582,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 1788649,
+    "medicare_revenue": 18906601,
+    "medicare_cost": 27915490,
+    "medicare_surplus_shortfall": -9008889,
+    "hospital_facilities_count": 1,
+    "mission_brief": "St. Bernard Hospital (SBH) aspires to live the healing mission of Christ within the South Side community of Chicago. During 2023 SBH provided $5.5 million in charity care at cost under its charity care policy.",
+    "mission_statement": "Since founded in 1904 by the Religious Hospitallers of Saint Joseph, a Catholic facility now sponsored by Catholic Health International, St. Bernard Hospital (SBH) aspires to live the Healing Mission of Christ within the South Side Community of Chicago."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11834,
+    "output_tokens": 898,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005795
+  },
+  "latency_s": 7.46,
+  "llm_latency_s": 6.141
+}

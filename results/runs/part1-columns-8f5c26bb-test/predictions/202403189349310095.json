@@ -1,0 +1,62 @@
+{
+  "filing_id": "202403189349310095",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.1,
+  "values": {
+    "ein": "741461220",
+    "org_name": "Frio Hospital Association",
+    "state": "TX",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 34865007,
+    "voting_members": 7,
+    "employee_count": 253,
+    "program_service_revenue_cy": 34069150,
+    "total_revenue_py": 28309174,
+    "total_revenue_cy": 34865007,
+    "salaries_cy": 12738158,
+    "total_expenses_cy": 30957610,
+    "revenue_less_expenses_cy": 3907397,
+    "total_assets_eoy": 38097722,
+    "total_liabilities_eoy": 16869574,
+    "net_assets_eoy": 21228148,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 3725956,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 3725956,
+    "total_community_benefit_net": 3733822,
+    "total_community_benefit_pct": 0.141,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 4472026,
+    "medicare_revenue": 3992691,
+    "medicare_cost": 3554324,
+    "medicare_surplus_shortfall": 438367,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE QUALITY AND AFFORDABLE HEALTHCARE SERVICES TO THE CITIZENS OF PEARSALL AND THE SURROUNDING COMMUNITIES.",
+    "mission_statement": "IMPROVING THE QUALITY OF LIFE IN OUR COMMUNITY BY PROVIDING EXCEPTIONAL HEALTHCARE WITH COMPASSION AND RESPECT."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11225,
+    "output_tokens": 833,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00545
+  },
+  "latency_s": 7.1,
+  "llm_latency_s": 4.935
+}

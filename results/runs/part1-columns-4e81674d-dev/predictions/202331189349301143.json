@@ -1,0 +1,61 @@
+{
+  "filing_id": "202331189349301143",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2"
+  ],
+  "ocr_conf": 59.55,
+  "values": {
+    "ein": "370792770",
+    "org_name": "HSHS Holy Family Hospital",
+    "state": "IL",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 23116620,
+    "voting_members": 7,
+    "employee_count": 166,
+    "program_service_revenue_cy": 20862477,
+    "total_revenue_py": 30833859,
+    "total_revenue_cy": 23116620,
+    "salaries_cy": 8563085,
+    "total_expenses_cy": 27732614,
+    "revenue_less_expenses_cy": -4615994,
+    "total_assets_eoy": 21003440,
+    "total_liabilities_eoy": 46346208,
+    "net_assets_eoy": -25342768,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 270756,
+    "unreimbursed_medicaid_net": 2030838,
+    "total_fa_means_tested_net": 2501531,
+    "total_community_benefit_net": 3298506,
+    "total_community_benefit_pct": 0.1189,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 0,
+    "medicare_revenue": 5247069,
+    "medicare_cost": 6235197,
+    "medicare_surplus_shortfall": -988128,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO REVEAL AND EMBODY CHRIST'S HEALING LOVE FOR ALL PEOPLE THROUGH OUR HIGH QUALITY FRANCISCAN HEALTH CARE MINISTRY.",
+    "mission_statement": "TO REVEAL AND EMBODY CHRIST'S HEALING LOVE FOR ALL PEOPLE THROUGH OUR HIGH QUALITY FRANCISCAN HEALTH CARE MINISTRY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11571,
+    "output_tokens": 789,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005444
+  },
+  "latency_s": 7.83,
+  "llm_latency_s": 6.221
+}

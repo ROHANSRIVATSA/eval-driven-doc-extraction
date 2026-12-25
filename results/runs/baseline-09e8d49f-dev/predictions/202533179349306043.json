@@ -1,0 +1,62 @@
+{
+  "filing_id": "202533179349306043",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 31,
+    "sch_h_p2": 32,
+    "sch_h_p3": 33
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 59.66,
+  "values": {
+    "ein": "841337350",
+    "org_name": "SOUTHWEST HEALTH SYSTEM INC",
+    "state": "CO",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 84639312,
+    "voting_members": 6,
+    "employee_count": 552,
+    "program_service_revenue_cy": 74269047,
+    "total_revenue_py": 79603589,
+    "total_revenue_cy": 75855618,
+    "salaries_cy": 45317934,
+    "total_expenses_cy": 70535028,
+    "revenue_less_expenses_cy": 5320590,
+    "total_assets_eoy": 62590386,
+    "total_liabilities_eoy": 38846937,
+    "net_assets_eoy": 23743449,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 3268878,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 3268878,
+    "total_community_benefit_net": 4197256,
+    "total_community_benefit_pct": 0.0594,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 5538209,
+    "medicare_revenue": 11912329,
+    "medicare_cost": 13068489,
+    "medicare_surplus_shortfall": -1156160,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE THE HIGHEST QUALITY HEALTH CARE TO OUR COMMUNITY BY BRINGING EXCELLENCE, VALUE AND SERVICE TOGETHER TO PROMOTE, IMPROVE AND RESTORE HEALTH",
+    "mission_statement": "TO PROVIDE THE HIGHEST QUALITY HEALTH CARE TO OUR COMMUNITY BY BRINGING EXCELLENCE, VALUE AND SERVICE TOGETHER TO PROMOTE, IMPROVE AND RESTORE HEALTH"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11442,
+    "output_tokens": 607,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00495
+  },
+  "latency_s": 6.98,
+  "llm_latency_s": 4.761
+}

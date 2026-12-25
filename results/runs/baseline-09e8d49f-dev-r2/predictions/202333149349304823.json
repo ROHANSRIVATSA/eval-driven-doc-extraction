@@ -1,0 +1,63 @@
+{
+  "filing_id": "202333149349304823",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.66,
+  "values": {
+    "ein": "571067254",
+    "org_name": "Bon Secours-St Francis Xavier Hospital Inc",
+    "state": "SC",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 309506381,
+    "voting_members": 12,
+    "employee_count": 1243,
+    "program_service_revenue_cy": 305114321,
+    "total_revenue_py": 277665549,
+    "total_revenue_cy": 309301173,
+    "salaries_cy": 83487980,
+    "total_expenses_cy": 267859029,
+    "revenue_less_expenses_cy": 41442144,
+    "total_assets_eoy": 470647138,
+    "total_liabilities_eoy": 148636450,
+    "net_assets_eoy": 322010688,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 10069882,
+    "unreimbursed_medicaid_net": 2567252,
+    "total_fa_means_tested_net": 12637134,
+    "total_community_benefit_net": 12849488,
+    "total_community_benefit_pct": 0.048,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 36451397,
+    "medicare_revenue": 61838967,
+    "medicare_cost": 60440408,
+    "medicare_surplus_shortfall": 1398559,
+    "hospital_facilities_count": 1,
+    "mission_brief": "Operation of nonprofit hospital facility in Charleston, SC.",
+    "mission_statement": "Healing all people with compassion, faith, and excellence."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 10824,
+    "output_tokens": 580,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004697
+  },
+  "latency_s": 4.68,
+  "llm_latency_s": 3.324
+}

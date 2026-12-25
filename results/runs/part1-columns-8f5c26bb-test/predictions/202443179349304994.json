@@ -1,0 +1,62 @@
+{
+  "filing_id": "202443179349304994",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 65.43,
+  "values": {
+    "ein": "510216589",
+    "org_name": "PROVIDENCE HEALTH SYSTEM - SO",
+    "state": "CA",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 2190739358,
+    "voting_members": 11,
+    "employee_count": 13194,
+    "program_service_revenue_cy": 1890412941,
+    "total_revenue_py": 1975288247,
+    "total_revenue_cy": 2169773355,
+    "salaries_cy": 801674661,
+    "total_expenses_cy": 2296779421,
+    "revenue_less_expenses_cy": -127006066,
+    "total_assets_eoy": 2506012773,
+    "total_liabilities_eoy": 3835592397,
+    "net_assets_eoy": -1329579624,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 12717333,
+    "unreimbursed_medicaid_net": 149226580,
+    "total_fa_means_tested_net": 161943913,
+    "total_community_benefit_net": 198298032,
+    "total_community_benefit_pct": 0.0863,
+    "bad_debt_reported": false,
+    "bad_debt_expense": null,
+    "medicare_revenue": 715815850,
+    "medicare_cost": 897732234,
+    "medicare_surplus_shortfall": -181916384,
+    "hospital_facilities_count": 4,
+    "mission_brief": "SEE SCHEDULE O AS EXPRESSIONS OF GOD'S HEALING LOVE, WITNESSED THROUGH THE MINISTRY OF JESUS, WE ARE STEADFAST IN SERVING ALL, ESPECIALLY THOSE WHO ARE POOR AND VULNERABLE.",
+    "mission_statement": "AS EXPRESSIONS OF GOD'S HEALING LOVE, WITNESSED THROUGH THE MINISTRY OF JESUS, WE ARE STEADFAST IN SERVING ALL, ESPECIALLY THOSE WHO ARE POOR AND VULNERABLE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11384,
+    "output_tokens": 928,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005735
+  },
+  "latency_s": 8.14,
+  "llm_latency_s": 6.215
+}

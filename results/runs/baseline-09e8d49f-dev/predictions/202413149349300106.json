@@ -1,0 +1,62 @@
+{
+  "filing_id": "202413149349300106",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.08,
+  "values": {
+    "ein": "550359755",
+    "org_name": "Jefferson Memorial Hospital",
+    "state": "WV",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 96771274,
+    "voting_members": 14,
+    "employee_count": 428,
+    "program_service_revenue_cy": 94794009,
+    "total_revenue_py": 90580743,
+    "total_revenue_cy": 96771274,
+    "salaries_cy": 25846049,
+    "total_expenses_cy": 85734351,
+    "revenue_less_expenses_cy": 11036923,
+    "total_assets_eoy": 113773206,
+    "total_liabilities_eoy": 17148546,
+    "net_assets_eoy": 96624660,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 515536,
+    "unreimbursed_medicaid_net": 18497759,
+    "total_fa_means_tested_net": 559419,
+    "total_community_benefit_net": 2418366,
+    "total_community_benefit_pct": 0.0299,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 1954965,
+    "medicare_revenue": 28225207,
+    "medicare_cost": 12625476,
+    "medicare_surplus_shortfall": 15599731,
+    "hospital_facilities_count": 1,
+    "mission_brief": "Jefferson Memorial Hospital is a non-profit, critical access hospital serving the residents of the Eastern Panhandle of WV.",
+    "mission_statement": "Jefferson Memorial Hospital is a non-profit critical access hospital serving the residents in the Eastern Panhandle of WV. It operates a 24/7 emergency room. Jefferson Memorial Hospital is organized to provide quality hospital patient care services to the Eastern Panhandle of WV regardless of the patients ability to pay."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11380,
+    "output_tokens": 624,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004974
+  },
+  "latency_s": 9.45,
+  "llm_latency_s": 8.059
+}

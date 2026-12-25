@@ -1,0 +1,62 @@
+{
+  "filing_id": "202503219349315465",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 35,
+    "sch_h_p2": 36,
+    "sch_h_p3": 37
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 66.4,
+  "values": {
+    "ein": "061562701",
+    "org_name": "ST CATHERINE OF SIENA MEDICAL CENTER",
+    "state": "NY",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 280960159,
+    "voting_members": 20,
+    "employee_count": 2376,
+    "program_service_revenue_cy": 264600588,
+    "total_revenue_py": 275582935,
+    "total_revenue_cy": 267163950,
+    "salaries_cy": 163975465,
+    "total_expenses_cy": 311102450,
+    "revenue_less_expenses_cy": -43938500,
+    "total_assets_eoy": 214112376,
+    "total_liabilities_eoy": 284089146,
+    "net_assets_eoy": -69976770,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 4328627,
+    "unreimbursed_medicaid_net": 19018261,
+    "total_fa_means_tested_net": 23614757,
+    "total_community_benefit_net": 36213511,
+    "total_community_benefit_pct": 0.1163,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 12381615,
+    "medicare_revenue": 77315600,
+    "medicare_cost": 92428160,
+    "medicare_surplus_shortfall": -15112560,
+    "hospital_facilities_count": 1,
+    "mission_brief": "WE, AT CH, HUMBLY JOIN TOGETHER TO BRING CHRIST'S HEALING MISSION AND THE MISSION OF MERCY OF THE CATHOLIC CHURCH EXPRESSED IN CATHOLIC HEALTH CARE TO OUR COMMUNITIES.",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11226,
+    "output_tokens": 869,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00554
+  },
+  "latency_s": 6.09,
+  "llm_latency_s": 4.76
+}

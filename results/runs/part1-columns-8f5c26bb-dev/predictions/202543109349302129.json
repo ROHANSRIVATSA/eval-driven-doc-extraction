@@ -1,0 +1,62 @@
+{
+  "filing_id": "202543109349302129",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 63.72,
+  "values": {
+    "ein": "451502252",
+    "org_name": "Texas Health Harris Methodist Hospital Alliance",
+    "state": "TX",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 213335489,
+    "voting_members": 15,
+    "employee_count": 917,
+    "program_service_revenue_cy": 212545276,
+    "total_revenue_py": 203268319,
+    "total_revenue_cy": 212977465,
+    "salaries_cy": 76626751,
+    "total_expenses_cy": 171245622,
+    "revenue_less_expenses_cy": 41731843,
+    "total_assets_eoy": 155193383,
+    "total_liabilities_eoy": 14138894,
+    "net_assets_eoy": 141054489,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 7775934,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 7778180,
+    "total_community_benefit_net": 9279394,
+    "total_community_benefit_pct": 0.0541,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 25373153,
+    "medicare_revenue": 18573904,
+    "medicare_cost": 22711008,
+    "medicare_surplus_shortfall": -4137104,
+    "hospital_facilities_count": 1,
+    "mission_brief": "A faith-based organization whose mission is to improve the health of the people in the communities it serves regardless of their ability to pay.",
+    "mission_statement": "A FAITH-BASED ORGANIZATION WHOSE MISSION IS TO IMPROVE THE HEALTH OF THE PEOPLE IN THE COMMUNITIES IT SERVES REGARDLESS OF THEIR ABILITY TO PAY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11274,
+    "output_tokens": 862,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005537
+  },
+  "latency_s": 7.26,
+  "llm_latency_s": 5.843
+}

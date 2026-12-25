@@ -1,0 +1,63 @@
+{
+  "filing_id": "202401319349305105",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 64.14,
+  "values": {
+    "ein": "390810545",
+    "org_name": "St Joseph's Hospital of the Hospital Sisters of the Third Order of St Franc",
+    "state": "WI",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 48822976,
+    "voting_members": 8,
+    "employee_count": 330,
+    "program_service_revenue_cy": 44653151,
+    "total_revenue_py": 53356286,
+    "total_revenue_cy": 47539847,
+    "salaries_cy": 21060088,
+    "total_expenses_cy": 48582155,
+    "revenue_less_expenses_cy": 1042308,
+    "total_assets_eoy": 149836923,
+    "total_liabilities_eoy": 17932781,
+    "net_assets_eoy": 131904142,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 81463,
+    "unreimbursed_medicaid_net": 4086475,
+    "total_fa_means_tested_net": 5356573,
+    "total_community_benefit_net": 8626159,
+    "total_community_benefit_pct": 0.1776,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 0,
+    "medicare_revenue": 15252051,
+    "medicare_cost": 21224717,
+    "medicare_surplus_shortfall": -5972666,
+    "hospital_facilities_count": 1,
+    "mission_brief": "ST. JOSEPH'S MISSION IS TO DELIVER COMPASSIONATE HEALTH CARE TO PEOPLE IN NEED AND TO BE THE PREFERRED CHOICE FOR HEALTH CARE IN THE CHIPPEWA VALLEY.",
+    "mission_statement": "THE MISSION OF ST. JOSEPH'S HOSPITAL IS TO REVEAL AND EMBODY CHRIST'S PEOPLE IN NEED. REFLECTING OUR HIGH REGARD FOR ONE ANOTHER AS INSPIRED BY OUR FRANCISCAN TRADITION, ST. JOSEPH'S GOAL IS TO BE THE PREFERRED CHOICE FOR HEALTH CARE IN THE CHIPPEWA VALLEY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11307,
+    "output_tokens": 654,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005027
+  },
+  "latency_s": 7.92,
+  "llm_latency_s": 6.268
+}

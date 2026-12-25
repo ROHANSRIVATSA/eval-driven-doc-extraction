@@ -1,0 +1,61 @@
+{
+  "filing_id": "202440719349300829",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 41,
+    "sch_h_p2": 42,
+    "sch_h_p3": 43
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 58.8,
+  "values": {
+    "ein": "010211797",
+    "org_name": "Mount Desert Island Hospital",
+    "state": "ME",
+    "tax_period_end": "2023-04-30",
+    "tax_year": 2022,
+    "gross_receipts": 86353956,
+    "voting_members": 20,
+    "employee_count": 547,
+    "program_service_revenue_cy": 81771454,
+    "total_revenue_py": 94579483,
+    "total_revenue_cy": 85474752,
+    "salaries_cy": 50706849,
+    "total_expenses_cy": 88439225,
+    "revenue_less_expenses_cy": -2964473,
+    "total_assets_eoy": 80033646,
+    "total_liabilities_eoy": 30469070,
+    "net_assets_eoy": 49564576,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 205152,
+    "unreimbursed_medicaid_net": 777007,
+    "total_fa_means_tested_net": 982159,
+    "total_community_benefit_net": 5466982,
+    "total_community_benefit_pct": 0.0657,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 3345291,
+    "medicare_revenue": 14133345,
+    "medicare_cost": 18002114,
+    "medicare_surplus_shortfall": -3868769,
+    "hospital_facilities_count": 1,
+    "mission_brief": "Critical access hospital, providing medical & healthcare services located in Bar Harbor, ME.",
+    "mission_statement": "Mount Desert Island Hospital's mission is to provide compassionate care and strengthen the health of our community by embracing tomorrow's methods and respecting time-honored values."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11480,
+    "output_tokens": 840,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005544
+  },
+  "latency_s": 6.47,
+  "llm_latency_s": 5.081
+}

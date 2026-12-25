@@ -1,0 +1,62 @@
+{
+  "filing_id": "202331339349302353",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.99,
+  "values": {
+    "ein": "261861676",
+    "org_name": "Humphreys County Community Health Services Inc",
+    "state": "MO",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 3444483,
+    "voting_members": 3,
+    "employee_count": 0,
+    "program_service_revenue_cy": 3403260,
+    "total_revenue_py": 11203849,
+    "total_revenue_cy": 3444483,
+    "salaries_cy": 2941214,
+    "total_expenses_cy": 7757729,
+    "revenue_less_expenses_cy": -4313246,
+    "total_assets_eoy": 6875976,
+    "total_liabilities_eoy": 9989074,
+    "net_assets_eoy": -3113098,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 0,
+    "unreimbursed_medicaid_net": 118013,
+    "total_fa_means_tested_net": 118013,
+    "total_community_benefit_net": 176219,
+    "total_community_benefit_pct": 0.0227,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 48020,
+    "medicare_revenue": 702396,
+    "medicare_cost": 899829,
+    "medicare_surplus_shortfall": -197433,
+    "hospital_facilities_count": 1,
+    "mission_brief": "To improve the health and well-being of all people in the communities we serve.",
+    "mission_statement": "ROOTED IN THE LOVING MINISTRY OF JESUS AS HEALER, WE COMMIT OURSELVES TO SERVING ALL PERSONS WITH SPECIAL ATTENTION TO THOSE WHO ARE POOR AND VULNERABLE. OUR CATHOLIC HEALTH MINISTRY IS DEDICATED TO SPIRITUALLY-CENTERED, HOLISTIC CARE WHICH SUSTAINS AND IMPROVES THE HEALTH OF INDIVIDUALS AND COMMUNITIES. WE ARE ADVOCATES FOR A COMPASSIONATE AND JUST SOCIETY THROUGH OUR ACTIONS AND OUR WORDS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11335,
+    "output_tokens": 637,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004993
+  },
+  "latency_s": 8.57,
+  "llm_latency_s": 7.002
+}

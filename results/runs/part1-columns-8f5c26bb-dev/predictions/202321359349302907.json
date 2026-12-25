@@ -1,0 +1,62 @@
+{
+  "filing_id": "202321359349302907",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.29,
+  "values": {
+    "ein": "141338386",
+    "org_name": "SUNNYVIEW HOSPITAL AND REHABILITATION CENTER",
+    "state": "NY",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 59341739,
+    "voting_members": 12,
+    "employee_count": 945,
+    "program_service_revenue_cy": 53000848,
+    "total_revenue_py": 63251505,
+    "total_revenue_cy": 59333804,
+    "salaries_cy": 42843230,
+    "total_expenses_cy": 63474402,
+    "revenue_less_expenses_cy": -4140598,
+    "total_assets_eoy": 48764967,
+    "total_liabilities_eoy": 15283851,
+    "net_assets_eoy": 33481116,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 20435,
+    "unreimbursed_medicaid_net": 4597221,
+    "total_fa_means_tested_net": 4617656,
+    "total_community_benefit_net": 4787824,
+    "total_community_benefit_pct": 0.0767,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 1071049,
+    "medicare_revenue": 16170063,
+    "medicare_cost": 16297538,
+    "medicare_surplus_shortfall": -127475,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE HEALTH CARE AND HOSPITAL SERVICES",
+    "mission_statement": "WE, ST. PETER'S HEALTH PARTNERS AND TRINITY HEALTH, SERVE TOGETHER IN THE SPIRIT OF THE GOSPEL AS A COMPASSIONATE AND TRANSFORMING HEALING PRESENCE WITHIN OUR COMMUNITIES. FOUNDED IN COMMUNITY-BASED LEGACIES OF COMPASSIONATE HEALING, WE PROVIDE THE HIGHEST QUALITY COMPREHENSIVE CONTINUUM OF INTEGRATED HEALTH CARE, SUPPORTIVE HOUSING AND COMMUNITY SERVICES, ESPECIALLY FOR THE NEEDY AND VULNERABLE. SUNNYVIEW REHABILITATION HOSPITAL IS A MEMBER OF ST. PETER'S HEALTH PARTNERS AND TRINITY HEALTH."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11177,
+    "output_tokens": 938,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005698
+  },
+  "latency_s": 7.36,
+  "llm_latency_s": 5.892
+}

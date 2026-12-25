@@ -1,0 +1,62 @@
+{
+  "filing_id": "202511339349303051",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 29,
+    "sch_h_p2": 30,
+    "sch_h_p3": 31
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.46,
+  "values": {
+    "ein": "473752176",
+    "org_name": "ST MARY'S SACRED HEART HOSPITAL INC",
+    "state": "GA",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 45186419,
+    "voting_members": 12,
+    "employee_count": 466,
+    "program_service_revenue_cy": 43248355,
+    "total_revenue_py": 50832211,
+    "total_revenue_cy": 45020276,
+    "salaries_cy": 23647551,
+    "total_expenses_cy": 47064441,
+    "revenue_less_expenses_cy": -2044165,
+    "total_assets_eoy": 18297084,
+    "total_liabilities_eoy": 17837463,
+    "net_assets_eoy": 459621,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 3267554,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 3267554,
+    "total_community_benefit_net": 4979164,
+    "total_community_benefit_pct": 0.1111,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 2235720,
+    "medicare_revenue": 6440282,
+    "medicare_cost": 7735293,
+    "medicare_surplus_shortfall": -1295011,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE HEALTH CARE AND HOSPITAL SERVICES",
+    "mission_statement": "WE, TRINITY HEALTH GEORGIA AND TRINITY HEALTH, SERVE TOGETHER IN THE SPIRIT OF THE GOSPEL AS A COMPASSIONATE AND TRANSFORMING HEALING PRESENCE WITHIN OUR COMMUNITIES. ST. MARY'S SACRED HEART HOSPITAL IS A MEMBER OF TRINITY HEALTH GEORGIA AND TRINITY HEALTH."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11397,
+    "output_tokens": 823,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005477
+  },
+  "latency_s": 8.4,
+  "llm_latency_s": 6.655
+}

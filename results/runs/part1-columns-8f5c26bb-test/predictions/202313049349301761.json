@@ -1,0 +1,62 @@
+{
+  "filing_id": "202313049349301761",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.05,
+  "values": {
+    "ein": "810231792",
+    "org_name": "HOLY ROSARY HEALTHCARE",
+    "state": "MT",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 73286640,
+    "voting_members": 16,
+    "employee_count": 389,
+    "program_service_revenue_cy": 72354598,
+    "total_revenue_py": 75023431,
+    "total_revenue_cy": 73240539,
+    "salaries_cy": 25920618,
+    "total_expenses_cy": 67693600,
+    "revenue_less_expenses_cy": 5546939,
+    "total_assets_eoy": 88354527,
+    "total_liabilities_eoy": 7501073,
+    "net_assets_eoy": 80853454,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 1327048,
+    "unreimbursed_medicaid_net": 640654,
+    "total_fa_means_tested_net": 2021517,
+    "total_community_benefit_net": 6139085,
+    "total_community_benefit_pct": 0.0921,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 1033524,
+    "medicare_revenue": 20363527,
+    "medicare_cost": 22980333,
+    "medicare_surplus_shortfall": -2616806,
+    "hospital_facilities_count": 1,
+    "mission_brief": "WE REVEAL AND FOSTER GOD'S HEALING LOVE BY IMPROVING THE HEALTH OF THEPEOPLE AND COMMUNITIES WE SERVE, ESPECIALLY THOSE WHO ARE POOR ANDVULNERABLE.",
+    "mission_statement": "WE REVEAL AND FOSTER GOD'S HEALING LOVE BY IMPROVING THE HEALTH OFTHE PEOPLE AND COMMUNITIES WE SERVE, ESPECIALLY THOSE WHO ARE POORAND VULNERABLE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11602,
+    "output_tokens": 878,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005676
+  },
+  "latency_s": 9.31,
+  "llm_latency_s": 7.833
+}

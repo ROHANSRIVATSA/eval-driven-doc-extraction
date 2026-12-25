@@ -1,0 +1,61 @@
+{
+  "filing_id": "202440749349300214",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 27,
+    "sch_h_p2": 28,
+    "sch_h_p3": 29
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 59.71,
+  "values": {
+    "ein": "582513901",
+    "org_name": "CHATUGE REGIONAL HOSPITAL INC",
+    "state": "GA",
+    "tax_period_end": "2023-04-30",
+    "tax_year": 2022,
+    "gross_receipts": 33534824,
+    "voting_members": 6,
+    "employee_count": 376,
+    "program_service_revenue_cy": 30371228,
+    "total_revenue_py": 37180775,
+    "total_revenue_cy": 33534530,
+    "salaries_cy": 18406440,
+    "total_expenses_cy": 30210391,
+    "revenue_less_expenses_cy": 3324139,
+    "total_assets_eoy": 15407644,
+    "total_liabilities_eoy": 3574734,
+    "net_assets_eoy": 11832910,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 51686,
+    "unreimbursed_medicaid_net": null,
+    "total_fa_means_tested_net": 51686,
+    "total_community_benefit_net": 55685,
+    "total_community_benefit_pct": 0.0018,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 1972740,
+    "medicare_revenue": 8979581,
+    "medicare_cost": 8923262,
+    "medicare_surplus_shortfall": 56319,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE HIGH QUALITY, COST EFFECTIVE HEALTH CARE AND TO PROMOTE WELLNESS THROUGHOUT OUR COMMUNITY.",
+    "mission_statement": "TO PROVIDE HIGH QUALITY, COST EFFECTIVE HEALTH CARE AND TO PROMOTE WELLNESS THROUGHOUT OUR COMMUNITY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11277,
+    "output_tokens": 775,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005321
+  },
+  "latency_s": 6.13,
+  "llm_latency_s": 4.484
+}

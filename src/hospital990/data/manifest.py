@@ -104,14 +104,18 @@ def fetch_manifest(
     *,
     http_get: Callable[[str], bytes] = _http_get,
     log: Callable[[str], None] = print,
+    kinds: tuple[str, ...] = ("xml", "pdf"),
 ) -> dict[str, int]:
-    """Download every file in the manifest into raw/, skipping files already verified."""
-    stats = {"xml_ok": 0, "xml_fetched": 0, "pdf_ok": 0, "pdf_fetched": 0}
+    """Download every file in the manifest into raw/, skipping files already verified.
+    kinds=("xml",) fetches only the labels, enough to re-score committed predictions."""
+    stats = {f"{k}_{s}": 0 for k in kinds for s in ("ok", "fetched")}
     for e in entries:
         for kind, path, url, sha in (
             ("xml", e.xml_path(raw), e.xml_url, e.xml_sha256),
             ("pdf", e.pdf_path(raw), e.pdf_url, e.pdf_sha256),
         ):
+            if kind not in kinds:
+                continue
             if path.exists() and sha256_file(path) == sha:
                 stats[f"{kind}_ok"] += 1
                 continue

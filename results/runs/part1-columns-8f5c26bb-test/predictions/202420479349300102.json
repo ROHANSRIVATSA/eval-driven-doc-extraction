@@ -1,0 +1,63 @@
+{
+  "filing_id": "202420479349300102",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 26,
+    "sch_h_p2": 27,
+    "sch_h_p3": 28
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 1 title not read; used the page before page 2"
+  ],
+  "ocr_conf": 65.54,
+  "values": {
+    "ein": "361703630",
+    "org_name": "ROSELAND COMMUNITY HOSPITAL ASSOCIATION",
+    "state": "IL",
+    "tax_period_end": "2023-03-31",
+    "tax_year": 2022,
+    "gross_receipts": 64551122,
+    "voting_members": 10,
+    "employee_count": 650,
+    "program_service_revenue_cy": 54510690,
+    "total_revenue_py": 71353034,
+    "total_revenue_cy": 64551122,
+    "salaries_cy": 33096700,
+    "total_expenses_cy": 76886847,
+    "revenue_less_expenses_cy": -12335725,
+    "total_assets_eoy": 13077320,
+    "total_liabilities_eoy": 38346231,
+    "net_assets_eoy": -25268911,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 0,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 0,
+    "total_community_benefit_net": 0,
+    "total_community_benefit_pct": 0.0,
+    "bad_debt_reported": true,
+    "bad_debt_expense": null,
+    "medicare_revenue": null,
+    "medicare_cost": null,
+    "medicare_surplus_shortfall": null,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE NEW ROSELAND COMMUNITY HOSPITAL IS THE COMMUNITY'S INTEGRATED AND COORDINATED HEALTHCARE CHOICE, WHERE PROFESSIONAL CAREGIVERS PROVIDE QUALITY SERVICES ON THE PATH TO RECOVERY AND OVERALL WELLNESS.",
+    "mission_statement": "THE NEW ROSELAND COMMUNITY HOSPITAL IS THE COMMUNITY'S INTEGRATED AND COORDINATED HEALTHCARE CHOICE, WHERE PROFESSIONAL CAREGIVERS PROVIDE QUALITY SERVICES ON THE PATH TO RECOVERY AND OVERALL WELLNESS."
+  },
+  "usage": {
+    "requests": 3,
+    "input_tokens": 10866,
+    "output_tokens": 822,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005315
+  },
+  "latency_s": 16.24,
+  "llm_latency_s": 14.33
+}
