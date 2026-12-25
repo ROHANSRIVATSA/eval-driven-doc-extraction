@@ -58,7 +58,7 @@ Compared with `hospital990 compare`. It averages each filing-field over each sid
 
 [results/eval/compare_baseline_vs_part1-columns-dev.md](../results/eval/compare_baseline_vs_part1-columns-dev.md)
 
-The other 8 targeted fields improved by 2.3 to 7.0 points, but program_service_revenue_cy fell from 95.0% to 80.7%. On 29 filings the predicted value was line 8 (contributions and grants), checked against `CYContributionsGrantsAmt` in the XML. The schema started at line 9, so the model put the first revenue line it saw into the first revenue slot. Overall change: +0.7 points (95% CI -0.2 to +1.7).
+The other 8 targeted fields improved by 3.0 to 7.0 points, but program_service_revenue_cy fell from 95.0% to 80.7%. On 29 filings the predicted value was line 8 (contributions and grants), checked against `CYContributionsGrantsAmt` in the XML. The schema started at line 9, so the model put the first revenue line it saw into the first revenue slot. Overall change: +0.7 points (95% CI -0.2 to +1.7).
 
 ### Second version: line 8 gets its own slot
 
