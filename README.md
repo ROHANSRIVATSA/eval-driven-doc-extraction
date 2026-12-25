@@ -48,7 +48,7 @@ uv run hospital990 data fetch --xml-only
 uv run hospital990 eval --runs part1-columns-8f5c26bb-test --name final-test --final
 uv run hospital990 eval --runs baseline-09e8d49f-dev baseline-09e8d49f-dev-r2 --name baseline-dev
 uv run hospital990 eval --runs part1-columns-8f5c26bb-dev --name part1-columns-v2-dev
-uv run hospital990 compare baseline-dev part1-columns-v2-dev
+uv run hospital990 compare baseline-dev part1-columns-v2-dev --name compare_baseline_vs_part1-columns-v2-dev
 ```
 
 This rewrites the files in `results/eval/` with the same numbers (only the `created_at` lines change). Running eval or extract on the test split appends a line to `results/final_runs.jsonl`.

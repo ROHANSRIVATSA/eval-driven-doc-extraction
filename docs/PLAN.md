@@ -64,6 +64,12 @@ See [DATASET.md](DATASET.md).
 - **Annotation.** Rohan asked Claude to annotate the dev failures instead of doing it by hand. The annotated file has an annotator column, and docs/ERROR_ANALYSIS.md says who assigned the categories and how.
 - **Fix.** The largest category was the model taking the wrong column of Form 990 Part I (61 of 258 failures). Fix: `configs/part1-columns.toml` asks for both columns of each Part I line in printed order and picks the column in code.
 
+### 2026-12-24: release
+
+- **Final run.** One run of `configs/part1-columns.toml` (config hash 8f5c26bb, chosen on dev) on the 100 test filings, at commit 68efbc6, approved by Rohan with `--allow-over-half` (340 of 500 Flash-Lite requests that day). Accuracy 96.9% (95% CI 96.1 to 97.5). Every use of the test split is logged in `results/final_runs.jsonl`.
+- **Predictions are committed** (about 4 KB per filing) so the results tables can be re-scored from the XML labels alone with `data fetch --xml-only`. Checked in a clean clone: all evals reproduced exactly.
+- **Not done from the original Phase 10:** Dockerfile (dropped with the scope trim), accuracy-coverage chart and cascade comparison (their phases were dropped).
+
 ---
 
 ## Original prompt (2026-12-17)
