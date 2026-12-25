@@ -39,7 +39,7 @@ from hospital990.pages import (
     strip_text,
 )
 from hospital990.scans import NoiseConfig
-from hospital990.schema import PROMPT, Extraction, json_schema, to_label_values
+from hospital990.schema import schema_for
 from hospital990.trace import Tracer
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # free-tier daily quotas reset at midnight Pacific
@@ -251,9 +251,12 @@ def choose_route(text_layer_chars: int, ocr_conf: float, cfg: RunConfig) -> tupl
 
 
 def build_parts(
-    page_map: PageMap, texts: dict[str, str], images: dict[str, bytes] | None
+    page_map: PageMap,
+    texts: dict[str, str],
+    images: dict[str, bytes] | None,
+    prompt: str | None = None,
 ) -> list[Part]:
-    parts: list[Part] = [PROMPT]
+    parts: list[Part] = [prompt if prompt is not None else schema_for(False)[0]]
     for key in PAGE_KEYS:
         idx = page_map.pages.get(key)
         if idx is None:
@@ -340,7 +343,8 @@ def process(
         finally:
             doc.close()
 
-        parts = build_parts(pm, texts, images)
+        prompt, model_cls, schema, convert = schema_for(cfg.schema_.part1_both_columns)
+        parts = build_parts(pm, texts, images, prompt)
         with tr.span(
             "extract",
             model=model,
@@ -356,7 +360,7 @@ def process(
                 resp = client.generate(
                     model=model,
                     parts=parts,
-                    json_schema=json_schema(),
+                    json_schema=schema,
                     thinking_level=cfg.thinking_level(tier),
                     max_output_tokens=cfg.llm.max_output_tokens,
                 )
@@ -382,8 +386,8 @@ def process(
                 llm_latency_s=round(resp.latency_s, 3),
             )
         with tr.span("postprocess") as s:
-            ext = Extraction.model_validate_json(resp.text)
-            values = to_label_values(ext)
+            ext = model_cls.model_validate_json(resp.text)
+            values = convert(ext)
             s.set(output={"non_null": sum(v is not None for v in values.values())})
 
         record = {

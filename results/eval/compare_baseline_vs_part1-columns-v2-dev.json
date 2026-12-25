@@ -1,0 +1,427 @@
+{
+  "created_at": "2026-12-25T01:55:48+00:00",
+  "split": "dev",
+  "split_sha256": "da9fcdbbf4e0594d5d4753567d17f342a4e81247d627a7435719c3e414af203c",
+  "base": {
+    "name": "baseline-dev",
+    "runs": [
+      "baseline-09e8d49f-dev",
+      "baseline-09e8d49f-dev-r2"
+    ],
+    "config_hash": "09e8d49fa629c369faa75776dc0f0471006abad408ebe8aac87ebbad4be12015",
+    "models": {
+      "cheap": "gemini-3.5-flash-lite",
+      "strong": "gemini-3.8-flash"
+    },
+    "accuracy": 0.9501,
+    "hallucination_rate": 0.3824
+  },
+  "new": {
+    "name": "part1-columns-v2-dev",
+    "runs": [
+      "part1-columns-8f5c26bb-dev"
+    ],
+    "config_hash": "8f5c26bbb4e3207a62b30c5bdd59d985f27a7f8d99d84c66c28fc8555f2afa79",
+    "models": {
+      "cheap": "gemini-3.5-flash-lite",
+      "strong": "gemini-3.8-flash"
+    },
+    "accuracy": 0.9613,
+    "hallucination_rate": 0.4118
+  },
+  "documents": 150,
+  "base_accuracy": 0.9501,
+  "new_accuracy": 0.9613,
+  "delta": 0.0112,
+  "delta_ci95": [
+    0.0028,
+    0.0206
+  ],
+  "hallucination_delta": 0.0294,
+  "hallucination_delta_ci95": [
+    -0.0334,
+    0.0897
+  ],
+  "improved": 103,
+  "worse": 37,
+  "per_field": [
+    {
+      "field": "ein",
+      "base_accuracy": 1.0,
+      "new_accuracy": 1.0,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "org_name",
+      "base_accuracy": 0.8967,
+      "new_accuracy": 0.9,
+      "delta": 0.0033,
+      "delta_ci95": [
+        -0.03,
+        0.0367
+      ],
+      "improved": 6,
+      "worse": 5
+    },
+    {
+      "field": "state",
+      "base_accuracy": 0.9367,
+      "new_accuracy": 0.9267,
+      "delta": -0.01,
+      "delta_ci95": [
+        -0.0267,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 2
+    },
+    {
+      "field": "tax_period_end",
+      "base_accuracy": 1.0,
+      "new_accuracy": 1.0,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "tax_year",
+      "base_accuracy": 1.0,
+      "new_accuracy": 1.0,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "gross_receipts",
+      "base_accuracy": 0.9933,
+      "new_accuracy": 0.9933,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "voting_members",
+      "base_accuracy": 1.0,
+      "new_accuracy": 0.98,
+      "delta": -0.02,
+      "delta_ci95": [
+        -0.0467,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 3
+    },
+    {
+      "field": "employee_count",
+      "base_accuracy": 0.9633,
+      "new_accuracy": 0.9467,
+      "delta": -0.0167,
+      "delta_ci95": [
+        -0.04,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 3
+    },
+    {
+      "field": "program_service_revenue_cy",
+      "base_accuracy": 0.95,
+      "new_accuracy": 1.0,
+      "delta": 0.05,
+      "delta_ci95": [
+        0.02,
+        0.0833
+      ],
+      "improved": 10,
+      "worse": 0
+    },
+    {
+      "field": "total_revenue_py",
+      "base_accuracy": 0.9633,
+      "new_accuracy": 0.9933,
+      "delta": 0.03,
+      "delta_ci95": [
+        0.0067,
+        0.0567
+      ],
+      "improved": 6,
+      "worse": 0
+    },
+    {
+      "field": "total_revenue_cy",
+      "base_accuracy": 0.97,
+      "new_accuracy": 1.0,
+      "delta": 0.03,
+      "delta_ci95": [
+        0.0067,
+        0.0567
+      ],
+      "improved": 6,
+      "worse": 0
+    },
+    {
+      "field": "salaries_cy",
+      "base_accuracy": 0.9233,
+      "new_accuracy": 0.9933,
+      "delta": 0.07,
+      "delta_ci95": [
+        0.0333,
+        0.1133
+      ],
+      "improved": 12,
+      "worse": 0
+    },
+    {
+      "field": "total_expenses_cy",
+      "base_accuracy": 0.96,
+      "new_accuracy": 1.0,
+      "delta": 0.04,
+      "delta_ci95": [
+        0.0133,
+        0.0733
+      ],
+      "improved": 7,
+      "worse": 0
+    },
+    {
+      "field": "revenue_less_expenses_cy",
+      "base_accuracy": 0.9467,
+      "new_accuracy": 0.9933,
+      "delta": 0.0467,
+      "delta_ci95": [
+        0.0167,
+        0.08
+      ],
+      "improved": 8,
+      "worse": 0
+    },
+    {
+      "field": "total_assets_eoy",
+      "base_accuracy": 0.9667,
+      "new_accuracy": 0.9933,
+      "delta": 0.0267,
+      "delta_ci95": [
+        -0.0033,
+        0.06
+      ],
+      "improved": 6,
+      "worse": 1
+    },
+    {
+      "field": "total_liabilities_eoy",
+      "base_accuracy": 0.96,
+      "new_accuracy": 0.9933,
+      "delta": 0.0333,
+      "delta_ci95": [
+        0.01,
+        0.0633
+      ],
+      "improved": 6,
+      "worse": 0
+    },
+    {
+      "field": "net_assets_eoy",
+      "base_accuracy": 0.9667,
+      "new_accuracy": 1.0,
+      "delta": 0.0333,
+      "delta_ci95": [
+        0.01,
+        0.0633
+      ],
+      "improved": 6,
+      "worse": 0
+    },
+    {
+      "field": "fa_policy",
+      "base_accuracy": 1.0,
+      "new_accuracy": 1.0,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "fa_written_policy",
+      "base_accuracy": 1.0,
+      "new_accuracy": 0.9933,
+      "delta": -0.0067,
+      "delta_ci95": [
+        -0.02,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 1
+    },
+    {
+      "field": "community_benefit_report",
+      "base_accuracy": 0.98,
+      "new_accuracy": 0.98,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "fa_at_cost_net",
+      "base_accuracy": 0.95,
+      "new_accuracy": 0.96,
+      "delta": 0.01,
+      "delta_ci95": [
+        -0.0067,
+        0.0333
+      ],
+      "improved": 2,
+      "worse": 1
+    },
+    {
+      "field": "unreimbursed_medicaid_net",
+      "base_accuracy": 0.9,
+      "new_accuracy": 0.9,
+      "delta": 0.0,
+      "delta_ci95": [
+        -0.0267,
+        0.03
+      ],
+      "improved": 3,
+      "worse": 3
+    },
+    {
+      "field": "total_fa_means_tested_net",
+      "base_accuracy": 0.9333,
+      "new_accuracy": 0.9467,
+      "delta": 0.0133,
+      "delta_ci95": [
+        -0.01,
+        0.04
+      ],
+      "improved": 4,
+      "worse": 1
+    },
+    {
+      "field": "total_community_benefit_net",
+      "base_accuracy": 0.6,
+      "new_accuracy": 0.64,
+      "delta": 0.04,
+      "delta_ci95": [
+        0.01,
+        0.0767
+      ],
+      "improved": 9,
+      "worse": 2
+    },
+    {
+      "field": "total_community_benefit_pct",
+      "base_accuracy": 0.9133,
+      "new_accuracy": 0.9333,
+      "delta": 0.02,
+      "delta_ci95": [
+        -0.0133,
+        0.0533
+      ],
+      "improved": 5,
+      "worse": 2
+    },
+    {
+      "field": "bad_debt_reported",
+      "base_accuracy": 0.93,
+      "new_accuracy": 0.9067,
+      "delta": -0.0233,
+      "delta_ci95": [
+        -0.06,
+        0.01
+      ],
+      "improved": 4,
+      "worse": 7
+    },
+    {
+      "field": "bad_debt_expense",
+      "base_accuracy": 0.9633,
+      "new_accuracy": 0.9667,
+      "delta": 0.0033,
+      "delta_ci95": [
+        0.0,
+        0.01
+      ],
+      "improved": 1,
+      "worse": 0
+    },
+    {
+      "field": "medicare_revenue",
+      "base_accuracy": 0.99,
+      "new_accuracy": 0.98,
+      "delta": -0.01,
+      "delta_ci95": [
+        -0.0267,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 2
+    },
+    {
+      "field": "medicare_cost",
+      "base_accuracy": 0.9967,
+      "new_accuracy": 0.9933,
+      "delta": -0.0033,
+      "delta_ci95": [
+        -0.02,
+        0.01
+      ],
+      "improved": 1,
+      "worse": 1
+    },
+    {
+      "field": "medicare_surplus_shortfall",
+      "base_accuracy": 0.98,
+      "new_accuracy": 0.98,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "improved": 0,
+      "worse": 0
+    },
+    {
+      "field": "hospital_facilities_count",
+      "base_accuracy": 0.92,
+      "new_accuracy": 0.9067,
+      "delta": -0.0133,
+      "delta_ci95": [
+        -0.0367,
+        0.0033
+      ],
+      "improved": 1,
+      "worse": 3
+    }
+  ],
+  "bootstrap": {
+    "iterations": 2000,
+    "seed": 20261222,
+    "unit": "document",
+    "paired": true
+  }
+}

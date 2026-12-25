@@ -58,6 +58,12 @@ See [DATASET.md](DATASET.md).
 - **Labels:** organization names that continue on a second XML line (43 of 330 filings) are joined, as the form prints them.
 - **Repeats:** 3 runs of the same config. Per document and field, outcomes are averaged over runs before the bootstrap; the per-run accuracies give the spread.
 
+### 2026-12-22: scope trimmed; Phase 4 annotation by Claude
+
+- **Scope.** Rohan judged the full plan larger than a portfolio project needs. Remaining work: finish Phase 4 (error categories, one fix, before and after on dev), then Phase 10 (one locked test-split run with `--final`, README with the numbers). Phase 8 shrinks to an optional CI regression gate. Dropped: Phase 5 (evidence check), Phase 6 (calibrated confidence), Phase 7 (cost cascade), Phase 9 (narrative judge and prompt injection set), Phase 11 (local model), Langfuse and the Dockerfile.
+- **Annotation.** Rohan asked Claude to annotate the dev failures instead of doing it by hand. The annotated file has an annotator column, and docs/ERROR_ANALYSIS.md says who assigned the categories and how.
+- **Fix.** The largest category was the model taking the wrong column of Form 990 Part I (61 of 258 failures). Fix: `configs/part1-columns.toml` asks for both columns of each Part I line in printed order and picks the column in code.
+
 ---
 
 ## Original prompt (2026-12-17)

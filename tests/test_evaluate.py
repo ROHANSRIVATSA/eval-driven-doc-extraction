@@ -148,3 +148,33 @@ def test_doc_matrix_marks_null_truth():
     m = doc_matrix(rows, ["a"], ["f1", "f2"])
     assert m["null_truth"].tolist() == [[1.0, 1.0]]
     assert m["halluc"].tolist() == [[0.0, 1.0]]
+
+
+def test_compare_is_paired_and_counts_changes(tmp_path):
+    from hospital990.evaluate import compare, compare_markdown
+
+    docs = ["a", "b", "c", "d"]
+    labels = {d: _labels(d) for d in docs}
+    base_preds = {d: _labels(d, total_revenue_cy=999) for d in docs}  # revenue wrong everywhere
+    new_preds = {d: _labels(d) for d in docs}
+    new_preds["d"] = _labels("d", fa_policy=False)  # new breaks one other field
+    base = score_run(_write_run(tmp_path, "b1", base_preds, docs), labels, docs)
+    new = score_run(_write_run(tmp_path, "n1", new_preds, docs, "c2"), labels, docs)
+    res = compare(base, new, docs, iters=500)
+    assert res["improved"] == 4 and res["worse"] == 1
+    n = len(SCORED)
+    assert res["delta"] == round(3 / (4 * n), 4)
+    rev = next(f for f in res["per_field"] if f["field"] == "total_revenue_cy")
+    assert rev["delta"] == 1.0 and rev["delta_ci95"] == [1.0, 1.0]  # paired: no resample noise
+    fa = next(f for f in res["per_field"] if f["field"] == "fa_policy")
+    assert fa["delta"] == -0.25 and fa["worse"] == 1
+    res |= {
+        "created_at": "t",
+        "split": "dev",
+        "split_sha256": "s" * 64,
+        "base": {"name": "b", "runs": ["b1"], "config_hash": "c1", "hallucination_rate": 0.0},
+        "new": {"name": "n", "runs": ["n1"], "config_hash": "c2", "hallucination_rate": 0.0},
+    }
+    md = compare_markdown(res)
+    assert "| total_revenue_cy | 0.0% | 100.0% | +100.0 |" in md
+    assert "| ein |" not in md  # unchanged fields are left out

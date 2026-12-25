@@ -60,3 +60,56 @@ def test_to_label_values_converts_to_label_types():
 def test_bad_date_becomes_none():
     v = to_label_values(Extraction.model_validate(_answer(tax_period_end="June 2023")))
     assert v["tax_period_end"] is None
+
+
+def test_two_column_schema_asks_for_both_part1_columns():
+    from hospital990.schema import ExtractionTwoColumn
+
+    s = ExtractionTwoColumn.model_json_schema()
+    assert "part1_line12" in s["required"] and "total_revenue_cy" not in s["properties"]
+    assert "ein" in s["properties"]
+
+
+def test_two_column_answer_maps_columns_to_fields():
+    from hospital990.schema import (
+        PART1_LINES,
+        ExtractionTwoColumn,
+        two_column_to_label_values,
+    )
+
+    ans = {k: v for k, v in _answer().items()}
+    for key, _, cols, mapping in PART1_LINES:
+        for f in mapping:
+            ans.pop(f, None)
+        ans[key] = {cols[0]: 100, cols[1]: 200}
+    ans["part1_line12"] = {"prior_year": 133533110, "current_year": 123990683}
+    ans["part1_line19"] = {"prior_year": 5524008, "current_year": -6612919}
+    v = two_column_to_label_values(ExtractionTwoColumn.model_validate(ans))
+    assert v["total_revenue_py"] == 133533110 and v["total_revenue_cy"] == 123990683
+    assert v["revenue_less_expenses_cy"] == -6612919
+    assert v["total_assets_eoy"] == 200 and v["program_service_revenue_cy"] == 200
+    assert len(v) == len(FIELDS)
+
+
+def test_two_column_schema_has_a_slot_for_line8_that_maps_to_no_field():
+    from hospital990.schema import PART1_LINES, ExtractionTwoColumn
+
+    s = ExtractionTwoColumn.model_json_schema()
+    assert "part1_line8" in s["required"]
+    line8 = next(m for k, _, _, m in PART1_LINES if k == "part1_line8")
+    assert line8 == {}
+
+
+def test_config_hash_covers_the_prompt_only_for_the_non_default_schema(monkeypatch):
+    from pathlib import Path
+
+    import hospital990.schema as schema
+    from hospital990.config import RunConfig
+
+    base = RunConfig.load(Path("configs/baseline.toml"))
+    fix = RunConfig.load(Path("configs/part1-columns.toml"))
+    assert base.config_hash().startswith("09e8d49f")  # unchanged since the baseline runs
+    before = fix.config_hash()
+    monkeypatch.setattr(schema, "PROMPT_TWO_COLUMN", schema.PROMPT_TWO_COLUMN + "- extra\n")
+    assert fix.config_hash() != before
+    assert base.config_hash().startswith("09e8d49f")
