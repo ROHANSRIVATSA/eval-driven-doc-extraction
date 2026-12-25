@@ -78,3 +78,17 @@ def test_test_split_is_locked_and_hashes_checked(tmp_path: Path) -> None:
     (tmp_path / "dev.tsv").write_text("tampered\tclean\n")
     with pytest.raises(ValueError, match="sha256"):
         load_split("dev", tmp_path)
+
+
+def test_log_final_use_appends_one_line_per_use(tmp_path: Path) -> None:
+    import json
+
+    from hospital990.splits import FINAL_LOG, log_final_use
+
+    log_final_use(tmp_path, "extract", run_id="r-test", config_hash="abc")
+    log_final_use(tmp_path, "eval", runs=["r-test"], accuracy=0.9)
+    lines = (tmp_path / FINAL_LOG).read_text().splitlines()
+    assert len(lines) == 2
+    first, second = (json.loads(x) for x in lines)
+    assert first["command"] == "extract" and first["config_hash"] == "abc"
+    assert second["command"] == "eval" and "logged_at" in second

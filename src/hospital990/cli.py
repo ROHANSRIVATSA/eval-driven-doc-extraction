@@ -188,6 +188,30 @@ def cmd_extract(args: argparse.Namespace) -> int:
         for msg in problems:
             print("  BLOCKED: " + msg)
         return 2
+    if args.split == "test":
+        import subprocess
+
+        from hospital990.splits import log_final_use
+
+        changed = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if changed:
+            print("  BLOCKED: uncommitted changes to tracked files; commit before a final run")
+            return 2
+        log_final_use(
+            root,
+            "extract",
+            run_id=rid,
+            config_path=args.config,
+            config_hash=cfg.config_hash(),
+            git=git_state(root),
+            filings=len(jobs),
+            to_do=len(todo),
+        )
 
     from dotenv import load_dotenv
 
@@ -279,6 +303,18 @@ def cmd_eval(args: argparse.Namespace) -> int:
         fid: parse_labels(entries[fid].xml_path(p["raw"]).read_bytes()) for fid in first["filings"]
     }
     result, rows = evaluate(runs, labels, iters=args.iterations)
+    if first["split"] == "test":
+        from hospital990.extract import git_state
+        from hospital990.splits import log_final_use
+
+        log_final_use(
+            root,
+            "eval",
+            runs=args.runs,
+            config_hash=result["config_hash"],
+            git=git_state(root),
+            accuracy=result["overall"]["accuracy"],
+        )
     name = args.name or args.runs[0]
     out = root / "results" / "eval"
     out.mkdir(parents=True, exist_ok=True)

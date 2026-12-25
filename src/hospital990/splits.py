@@ -123,3 +123,23 @@ def load_split(name: str, split_dir: Path, *, final: bool = False) -> list[tuple
     if hashlib.sha256(text.encode()).hexdigest() != meta["splits"][name]["sha256"]:
         raise ValueError(f"{name}.tsv does not match its recorded sha256")
     return [tuple(line.split("\t")) for line in text.splitlines()]  # type: ignore[misc]
+
+
+FINAL_LOG = Path("results") / "final_runs.jsonl"
+
+
+def log_final_use(root: Path, command: str, **fields: object) -> dict:
+    """Append one line to results/final_runs.jsonl each time a command touches the test
+    split. The file is committed, so every use of the locked split is on record."""
+    import datetime as dt
+
+    rec = {
+        "logged_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "command": command,
+        **fields,
+    }
+    path = root / FINAL_LOG
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        f.write(json.dumps(rec, sort_keys=True, default=str) + "\n")
+    return rec
