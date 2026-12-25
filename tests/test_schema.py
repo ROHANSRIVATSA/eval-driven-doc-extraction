@@ -89,3 +89,27 @@ def test_two_column_answer_maps_columns_to_fields():
     assert v["revenue_less_expenses_cy"] == -6612919
     assert v["total_assets_eoy"] == 200 and v["program_service_revenue_cy"] == 200
     assert len(v) == len(FIELDS)
+
+
+def test_two_column_schema_has_a_slot_for_line8_that_maps_to_no_field():
+    from hospital990.schema import PART1_LINES, ExtractionTwoColumn
+
+    s = ExtractionTwoColumn.model_json_schema()
+    assert "part1_line8" in s["required"]
+    line8 = next(m for k, _, _, m in PART1_LINES if k == "part1_line8")
+    assert line8 == {}
+
+
+def test_config_hash_covers_the_prompt_only_for_the_non_default_schema(monkeypatch):
+    from pathlib import Path
+
+    import hospital990.schema as schema
+    from hospital990.config import RunConfig
+
+    base = RunConfig.load(Path("configs/baseline.toml"))
+    fix = RunConfig.load(Path("configs/part1-columns.toml"))
+    assert base.config_hash().startswith("09e8d49f")  # unchanged since the baseline runs
+    before = fix.config_hash()
+    monkeypatch.setattr(schema, "PROMPT_TWO_COLUMN", schema.PROMPT_TWO_COLUMN + "- extra\n")
+    assert fix.config_hash() != before
+    assert base.config_hash().startswith("09e8d49f")

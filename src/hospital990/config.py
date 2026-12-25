@@ -91,6 +91,15 @@ class RunConfig(BaseModel):
         data = self.model_dump(mode="json")
         if self.schema_ == SchemaSettings():
             data.pop("schema_")  # default settings keep the hash of configs written before them
+        else:
+            # A non-default schema also hashes its prompt and JSON schema, so editing them
+            # gives a new run ID instead of resuming an older run with stale predictions.
+            from hospital990.schema import schema_for
+
+            prompt, _, js, _ = schema_for(self.schema_.part1_both_columns)
+            data["schema_fingerprint"] = hashlib.sha256(
+                json.dumps([prompt, js], sort_keys=True).encode()
+            ).hexdigest()
         canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canonical.encode()).hexdigest()
 

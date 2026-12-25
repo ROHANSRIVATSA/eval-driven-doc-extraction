@@ -112,9 +112,17 @@ Fill every field in the JSON schema with the value printed on these pages.
 # this schema the model copies both, in printed order, and code picks the column.
 
 PART1_LINES: tuple[tuple[str, str, tuple[str, str], dict[str, int]], ...] = (
+    # Line 8 maps to no field. Without a slot for it, the model put line 8 into the line 9
+    # slot on 29 of 150 dev filings (the first revenue line it saw).
+    (
+        "part1_line8",
+        "Part I line 8, contributions and grants",
+        ("prior_year", "current_year"),
+        {},
+    ),
     (
         "part1_line9",
-        "Part I line 9, program service revenue",
+        "Part I line 9, program service revenue (the line after contributions and grants)",
         ("prior_year", "current_year"),
         {"program_service_revenue_cy": 1},
     ),
