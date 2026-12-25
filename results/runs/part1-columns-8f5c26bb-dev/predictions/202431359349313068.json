@@ -1,0 +1,61 @@
+{
+  "filing_id": "202431359349313068",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 30,
+    "sch_h_p2": 31,
+    "sch_h_p3": 32
+  },
+  "page_notes": [
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 62.08,
+  "values": {
+    "ein": "810226578",
+    "org_name": "NORTHEAST MONTANA HEALTH SERVICES",
+    "state": "MT",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 39283378,
+    "voting_members": 7,
+    "employee_count": 424,
+    "program_service_revenue_cy": 38367144,
+    "total_revenue_py": 37117121,
+    "total_revenue_cy": 39283378,
+    "salaries_cy": 17429158,
+    "total_expenses_cy": 34916768,
+    "revenue_less_expenses_cy": 4366610,
+    "total_assets_eoy": 65425409,
+    "total_liabilities_eoy": 12997522,
+    "net_assets_eoy": 52427887,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 9055,
+    "unreimbursed_medicaid_net": null,
+    "total_fa_means_tested_net": 9055,
+    "total_community_benefit_net": 417227,
+    "total_community_benefit_pct": 0.0119,
+    "bad_debt_reported": true,
+    "bad_debt_expense": null,
+    "medicare_revenue": 5354529,
+    "medicare_cost": 5291026,
+    "medicare_surplus_shortfall": 63503,
+    "hospital_facilities_count": 2,
+    "mission_brief": "TO DELIVER QUALITY, COST-EFFECTIVE HEALTH CARE TO THE COMMUNITIES THAT WE SERVE FOR IMPROVEMENT OF HUMAN LIFE.",
+    "mission_statement": "TO DELIVER QUALITY, COST-EFFECTIVE HEALTH CARE TO THE COMMUNITIES THAT WE SERVE FOR IMPROVEMENT OF HUMAN LIFE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11024,
+    "output_tokens": 819,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005355
+  },
+  "latency_s": 7.42,
+  "llm_latency_s": 6.012
+}

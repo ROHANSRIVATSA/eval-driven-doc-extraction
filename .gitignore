@@ -28,5 +28,4 @@ results/runs/*.jsonl
 
 # Run outputs: predictions and traces stay local; summaries are committed deliberately
 results/runs/*/traces/
-results/runs/*/predictions/
 results/eval/*.rows.jsonl

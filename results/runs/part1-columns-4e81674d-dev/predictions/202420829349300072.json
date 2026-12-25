@@ -1,0 +1,61 @@
+{
+  "filing_id": "202420829349300072",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 27,
+    "sch_h_p2": 28,
+    "sch_h_p3": 29
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 64.93,
+  "values": {
+    "ein": "853033915",
+    "org_name": "Owensboro Health Twin Lakes Regional Medical Center Inc",
+    "state": "KY",
+    "tax_period_end": "2023-05-31",
+    "tax_year": 2022,
+    "gross_receipts": 63065522,
+    "voting_members": 9,
+    "employee_count": 470,
+    "program_service_revenue_cy": 58857610,
+    "total_revenue_py": 56278932,
+    "total_revenue_cy": 63065522,
+    "salaries_cy": 23174557,
+    "total_expenses_cy": 50312873,
+    "revenue_less_expenses_cy": 12752649,
+    "total_assets_eoy": 83782092,
+    "total_liabilities_eoy": 62617995,
+    "net_assets_eoy": 20964097,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 164708,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 164708,
+    "total_community_benefit_net": 351539,
+    "total_community_benefit_pct": 0.0075,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 3243764,
+    "medicare_revenue": 8351882,
+    "medicare_cost": 8772654,
+    "medicare_surplus_shortfall": -420772,
+    "hospital_facilities_count": 1,
+    "mission_brief": "OWENSBORO HEALTH TWIN LAKES MEDICAL CENTER EXISTS TO HEAL THE SICK AND TO IMPROVE THE HEALTH OF THE COMMUNITIES WE SERVE.",
+    "mission_statement": "OWENSBORO HEALTH TWIN LAKES MEDICAL CENTER EXISTS TO HEAL THE SICK AND TO IMPROVE THE HEALTH OF THE COMMUNITIES WE SERVE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 10824,
+    "output_tokens": 804,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005257
+  },
+  "latency_s": 6.13,
+  "llm_latency_s": 4.579
+}

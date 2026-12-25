@@ -1,0 +1,61 @@
+{
+  "filing_id": "202343199349320789",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 37,
+    "sch_h_p2": 38,
+    "sch_h_p3": 39
+  },
+  "page_notes": [
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 66.23,
+  "values": {
+    "ein": "940760193",
+    "org_name": "COMMUNITY HOSPITAL OF THE MONTEREY PENINSULA",
+    "state": "CA",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 828453411,
+    "voting_members": 16,
+    "employee_count": 2948,
+    "program_service_revenue_cy": 811747713,
+    "total_revenue_py": 751935985,
+    "total_revenue_cy": 828432615,
+    "salaries_cy": 415282802,
+    "total_expenses_cy": 1017201411,
+    "revenue_less_expenses_cy": -188768796,
+    "total_assets_eoy": 679719353,
+    "total_liabilities_eoy": 462152442,
+    "net_assets_eoy": 217566911,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 2322856,
+    "unreimbursed_medicaid_net": 64223715,
+    "total_fa_means_tested_net": 77405459,
+    "total_community_benefit_net": 118379046,
+    "total_community_benefit_pct": 0.1164,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 15386842,
+    "medicare_revenue": 264310865,
+    "medicare_cost": 371256544,
+    "medicare_surplus_shortfall": -106945679,
+    "hospital_facilities_count": 1,
+    "mission_brief": "IMPROVING LIVES BY DELIVERING EXCEPTIONAL CARE AND INSPIRING THE PURSUIT OF OPTIMAL HEALTH.",
+    "mission_statement": "COMMUNITY HOSPITAL OF THE MONTEREY PENINSULA IS DEDICATED TO IDENTIFYING AND MEETING THE CHANGING HEALTHCARE NEEDS OF THE PEOPLE OF THE MONTEREY PENINSULA AND SURROUNDING COMMUNITIES.WE ARE COMMITTED TO PROVIDING HIGH-QUALITY SERVICES AT A COMPETITIVE COST AND WITHIN A SAFE ENVIRONMENT.WE PROVIDE EDUCATIONAL AND PUBLIC-SERVICE PROGRAMS TO ENHANCE THE HEALTH OF OUR COMMUNITY AND THE COMPETENCE OF THOSE WHO PROVIDE THE SERVICE.WE CARE FOR ALL WHO COME THROUGH OUR DOORS, REGARDLESS OF ABILITY TO PAY, TO THE FULLEST EXTENT ALLOWED BY LAW AND AVAILABLE RESOURCES.THE HOSPITAL'S GUIDING PRINCIPLES ALSO EMPHASIZE COMMITMENT TO COMMUNITY SERVICE BY STRESSING COMMUNITY COLLABORATION, HOSPITAL LEADERSHIP, AND QUALITY HEALTHCARE SERVICES..OUR MISSION AND GUIDING PRINCIPLES ARE THE BASIS FOR ALL OUR COMMUNITY BENEFIT PROGRAM DECISIONS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11576,
+    "output_tokens": 790,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005448
+  },
+  "latency_s": 6.68,
+  "llm_latency_s": 5.083
+}

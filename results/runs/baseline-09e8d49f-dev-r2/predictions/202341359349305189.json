@@ -1,0 +1,62 @@
+{
+  "filing_id": "202341359349305189",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 26,
+    "sch_h_p2": 27,
+    "sch_h_p3": 28
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.17,
+  "values": {
+    "ein": "710772959",
+    "org_name": "SALINE COUNTY MEDICAL CENTER",
+    "state": "AR",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 2720590,
+    "voting_members": 6,
+    "employee_count": 1,
+    "program_service_revenue_cy": 0,
+    "total_revenue_py": 633494,
+    "total_revenue_cy": 1031953,
+    "salaries_cy": 0,
+    "total_expenses_cy": 126795,
+    "revenue_less_expenses_cy": 905158,
+    "total_assets_eoy": 33032406,
+    "total_liabilities_eoy": 120580,
+    "net_assets_eoy": 32911826,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 54245,
+    "unreimbursed_medicaid_net": 850940,
+    "total_fa_means_tested_net": 905185,
+    "total_community_benefit_net": 905185,
+    "total_community_benefit_pct": 0.018,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 4397840,
+    "medicare_revenue": 11681677,
+    "medicare_cost": 11257575,
+    "medicare_surplus_shortfall": 424102,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SALINE MEMORIAL HOSPITAL PROVIDES COMPREHENSIVE HEALTHCARE SERVICES TO INDIVIDUALS REGARDLESS OF RACE, COLOR, CREED, SEX, NATIONAL ORIGIN, HANDICAP, AGE OR ABILITY TO PAY.",
+    "mission_statement": "SALINE MEMORIAL HOSPITAL PROVIDES COMPREHENSIVE HEALTHCARE SERVICES TO INDIVIDUALS REGARDLESS OF RACE, COLOR, CREED, SEX, NATIONAL ORIGIN, HANDICAP, AGE OR ABILITY TO PAY. FOR DETAILS, SEE SCH. O."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 10791,
+    "output_tokens": 607,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004755
+  },
+  "latency_s": 8.77,
+  "llm_latency_s": 7.155
+}

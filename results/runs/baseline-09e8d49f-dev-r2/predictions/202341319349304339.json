@@ -1,0 +1,62 @@
+{
+  "filing_id": "202341319349304339",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.34,
+  "values": {
+    "ein": "250965274",
+    "org_name": "BUTLER HEALTHCARE PROVIDERS",
+    "state": "PA",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 346015872,
+    "voting_members": 12,
+    "employee_count": 2274,
+    "program_service_revenue_cy": 319831317,
+    "total_revenue_py": 313838849,
+    "total_revenue_cy": 346015872,
+    "salaries_cy": 153045452,
+    "total_expenses_cy": 349991725,
+    "revenue_less_expenses_cy": -3975853,
+    "total_assets_eoy": 410605787,
+    "total_liabilities_eoy": 195637795,
+    "net_assets_eoy": 214967992,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 2304807,
+    "unreimbursed_medicaid_net": 11569141,
+    "total_fa_means_tested_net": 13954362,
+    "total_community_benefit_net": 16478564,
+    "total_community_benefit_pct": 0.0482,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 8531405,
+    "medicare_revenue": 38455551,
+    "medicare_cost": 41382440,
+    "medicare_surplus_shortfall": -2926889,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE MISSION OF BUTLER HEALTHCARE PROVIDERS D/B/A BUTLER MEMORIAL HOSPITAL IS TO BE A HEALING PRESENCE IN THE COMMUNITIES WE SERVE.",
+    "mission_statement": "THE MISSION OF BUTLER HEALTHCARE PROVIDERS D/B/A BUTLER MEMORIAL HOSPITAL IS TO BE A HEALING PRESENCE IN THE COMMUNITIES WE SERVE. BUTLER MEMORIAL HOSPITAL AND BUTLER HEALTH SYSTEM EXIST TO MAKE A POSITIVE DIFFERENCE IN THE LIVES OF PEOPLE BY PROVIDING COMPASSIONATE, HIGH QUALITY CARE AND COMFORT, AND INSPIRING HEALTH AND WELL-BEING."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11356,
+    "output_tokens": 675,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005094
+  },
+  "latency_s": 10.19,
+  "llm_latency_s": 8.847
+}

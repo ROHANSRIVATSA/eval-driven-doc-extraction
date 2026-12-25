@@ -1,0 +1,62 @@
+{
+  "filing_id": "202442569349301614",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 28,
+    "sch_h_p2": 29,
+    "sch_h_p3": 30
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 59.77,
+  "values": {
+    "ein": "720491106",
+    "org_name": "West Louisiana Health Services Inc",
+    "state": "LA",
+    "tax_period_end": "2023-10-31",
+    "tax_year": 2022,
+    "gross_receipts": 67696632,
+    "voting_members": 10,
+    "employee_count": 634,
+    "program_service_revenue_cy": 67150127,
+    "total_revenue_py": 67678077,
+    "total_revenue_cy": 67652703,
+    "salaries_cy": 0,
+    "total_expenses_cy": 67221084,
+    "revenue_less_expenses_cy": 431619,
+    "total_assets_eoy": 14919171,
+    "total_liabilities_eoy": 4767238,
+    "net_assets_eoy": 10151933,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 3081740,
+    "unreimbursed_medicaid_net": null,
+    "total_fa_means_tested_net": 17529542,
+    "total_community_benefit_net": 3342298,
+    "total_community_benefit_pct": 0.0497,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 5178436,
+    "medicare_revenue": 9041868,
+    "medicare_cost": 9843276,
+    "medicare_surplus_shortfall": -801408,
+    "hospital_facilities_count": 1,
+    "mission_brief": "To provide medical are and health programs by operating a 49 bed facility and 4 Rural Health Clinics (RHC) for Hospital Service District 2 of Beauregard Parish and 5 physician clinics; recruit and employ physicians in HPSA.",
+    "mission_statement": "To provide medical are and health programs by operating a 49 bed facility and 4 Rural Health Clinics (RHC) for Hospital Service District 2 of Beauregard Parish and 5 physician clinics; recruit and employ physicians in HPSA."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11176,
+    "output_tokens": 820,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005403
+  },
+  "latency_s": 6.49,
+  "llm_latency_s": 5.141
+}

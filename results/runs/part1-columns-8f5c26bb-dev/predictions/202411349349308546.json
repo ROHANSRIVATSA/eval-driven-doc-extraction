@@ -1,0 +1,62 @@
+{
+  "filing_id": "202411349349308546",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 27,
+    "sch_h_p2": 28,
+    "sch_h_p3": 29
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 60.87,
+  "values": {
+    "ein": "364251846",
+    "org_name": "ST ALEXIUS MEDICAL CENTER",
+    "state": "IL",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 384206229,
+    "voting_members": 9,
+    "employee_count": 169,
+    "program_service_revenue_cy": 380393111,
+    "total_revenue_py": 357690166,
+    "total_revenue_cy": 383355883,
+    "salaries_cy": 0,
+    "total_expenses_cy": 386330917,
+    "revenue_less_expenses_cy": -2975034,
+    "total_assets_eoy": 340409372,
+    "total_liabilities_eoy": 106862355,
+    "net_assets_eoy": 233547017,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 7808305,
+    "unreimbursed_medicaid_net": 5179077,
+    "total_fa_means_tested_net": 12987382,
+    "total_community_benefit_net": 18408399,
+    "total_community_benefit_pct": 0.0476,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 671510,
+    "medicare_revenue": 104879379,
+    "medicare_cost": 143792597,
+    "medicare_surplus_shortfall": -38913218,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO IMPROVE THE HEALTH AND WELL-BEING OF ALL PEOPLE IN THE COMMUNITIES WE SERVE.",
+    "mission_statement": "Rooted in the loving ministry of Jesus as healer, we commit ourselves to serving all persons with special attention to those who are poor and vulnerable. Our Catholic health ministry is dedicated to spiritually-centered, holistic care which sustains and improves the health of individuals and communities. We are advocates for a compassionate and just society through our actions and our words."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11184,
+    "output_tokens": 883,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005563
+  },
+  "latency_s": 5.82,
+  "llm_latency_s": 4.466
+}

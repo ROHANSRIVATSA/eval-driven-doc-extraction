@@ -1,0 +1,62 @@
+{
+  "filing_id": "202300759349300330",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 29,
+    "sch_h_p2": 30,
+    "sch_h_p3": 31
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 56.76,
+  "values": {
+    "ein": "860334996",
+    "org_name": "BISBEE HOSPITAL ASSOCIATION INC",
+    "state": "AZ",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 66227471,
+    "voting_members": 12,
+    "employee_count": 468,
+    "program_service_revenue_cy": 64302475,
+    "total_revenue_py": 59849517,
+    "total_revenue_cy": 66073485,
+    "salaries_cy": 28566546,
+    "total_expenses_cy": 59285224,
+    "revenue_less_expenses_cy": 6788261,
+    "total_assets_eoy": 83487894,
+    "total_liabilities_eoy": 13948268,
+    "net_assets_eoy": 69539626,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 295062,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 295062,
+    "total_community_benefit_net": 4108559,
+    "total_community_benefit_pct": 0.0765,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 1383544,
+    "medicare_revenue": 6216236,
+    "medicare_cost": 6382371,
+    "medicare_surplus_shortfall": -166135,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO MAINTAIN AND SUPPORT ACCESS TO PRIMARY HEALTHCARE THROUGHOUT SOUTHERN COCHISE COUNTY.",
+    "mission_statement": "THE MISSION OF BISBEE HOSPITAL ASSOCIATION INC D/B/A COPPER QUEEN COMMUNITY HOSPITAL (\"CQCH\") IS TO MAINTAIN AND SUPPORT ACCESS TO PRIMARY HEALTHCARE THROUGHOUT SOUTHERN COCHISE COUNTY BY PROVIDING LEADERSHIP AND VISION TO ADDRESS OPPORTUNITIES AND CHALLENGES."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11478,
+    "output_tokens": 864,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005603
+  },
+  "latency_s": 8.82,
+  "llm_latency_s": 6.853
+}

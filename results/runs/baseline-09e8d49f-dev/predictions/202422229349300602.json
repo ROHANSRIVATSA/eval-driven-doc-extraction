@@ -1,0 +1,62 @@
+{
+  "filing_id": "202422229349300602",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 37,
+    "sch_h_p2": 38,
+    "sch_h_p3": 39
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 58.36,
+  "values": {
+    "ein": "362604009",
+    "org_name": "Ottawa Regional Hospital & Healthcare Center",
+    "state": "IL",
+    "tax_period_end": "2023-09-30",
+    "tax_year": 2022,
+    "gross_receipts": 197815421,
+    "voting_members": 11,
+    "employee_count": 688,
+    "program_service_revenue_cy": 190718974,
+    "total_revenue_py": 155731638,
+    "total_revenue_cy": 195166853,
+    "salaries_cy": 67410378,
+    "total_expenses_cy": 137922102,
+    "revenue_less_expenses_cy": 57244751,
+    "total_assets_eoy": 145804452,
+    "total_liabilities_eoy": 14040848,
+    "net_assets_eoy": 131763604,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 1288948,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 1288948,
+    "total_community_benefit_net": 5605460,
+    "total_community_benefit_pct": 0.0406,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 614752,
+    "medicare_revenue": 31150335,
+    "medicare_cost": 37048415,
+    "medicare_surplus_shortfall": -5898080,
+    "hospital_facilities_count": 1,
+    "mission_brief": "In the spirit of Christ and the example of Francis of Assisi, the Mission of OSF Healthcare is to serve persons with the greatest care and love in a community that celebrates the gift of life.",
+    "mission_statement": "THE MISSION OF OTTAWA REGIONAL HOSPITAL & HEALTHCARE CENTER IS TO MAINTAIN A LEADERSHIP POSITION IN THE PROVISION OF EFFICIENT AND QUALITY HEALTHCARE SERVICES CONSISTENT WITH THE NEEDS OF THE COMMUNITY AND THE RESOURCES OF THE HOSPITAL. OUR HEALTHCARE ORGANIZATION WILL PROVIDE SERVICES FOR ALL MEMBERS OF THE COMMUNITY, REGARDLESS OF ABILITY TO PAY."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11490,
+    "output_tokens": 656,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005087
+  },
+  "latency_s": 11.09,
+  "llm_latency_s": 6.821
+}

@@ -1,0 +1,61 @@
+{
+  "filing_id": "202323179349304097",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 36,
+    "sch_h_p2": 37,
+    "sch_h_p3": 38
+  },
+  "page_notes": [
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 62.41,
+  "values": {
+    "ein": "141364536",
+    "org_name": "Garnet Health Medical Center",
+    "state": "NY",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 650653527,
+    "voting_members": 4,
+    "employee_count": 3735,
+    "program_service_revenue_cy": 577461939,
+    "total_revenue_py": 586339514,
+    "total_revenue_cy": 615559035,
+    "salaries_cy": 322845324,
+    "total_expenses_cy": 616001316,
+    "revenue_less_expenses_cy": -442281,
+    "total_assets_eoy": 596500971,
+    "total_liabilities_eoy": 438348864,
+    "net_assets_eoy": 158152107,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 6092196,
+    "unreimbursed_medicaid_net": 31955428,
+    "total_fa_means_tested_net": 38047624,
+    "total_community_benefit_net": 75121733,
+    "total_community_benefit_pct": 0.122,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 0,
+    "medicare_revenue": 148588478,
+    "medicare_cost": 173351777,
+    "medicare_surplus_shortfall": -24763299,
+    "hospital_facilities_count": 1,
+    "mission_brief": "THE MISSION OF GARNET HEALTH MEDICAL CENTER IS TO IMPROVE THE HEALTH OF THE COMMUNITY BY PROVIDING EXCEPTIONAL HEALTH CARE OVER A BROAD RANGE OF QUALITY HEALTHCARE SERVICES.",
+    "mission_statement": "GARNET HEALTH MEDICAL CENTER WILL IMPROVE THE HEALTH OF OUR COMMUNITY BY PROVIDING EXCEPTIONAL HEALTHCARE OVER A BROAD RANGE OF QUALITY HEALTHCARE SERVICES. WE WILL PURSUE EXCELLENCE IN ALL WE DO WITH A GOAL OF BECOMING THE PROVIDER OF CHOICE FOR OUR COMMUNITY, THE EMPLOYER OF CHOICE FOR OUR STAFF, AND THE WORKPLACE OF CHOICE FOR OUR DOCTORS. GARNET HEALTH MEDICAL CENTER BELIEVES STRONGLY THAT THE FEAR OF NOT BEING ABLE TO PAY FOR HEALTHCARE SHOULD NOT BE A DETERRENT IN SEEKING HEALTHCARE SERVICES. THEREFORE, WE WORK HARD TO ENSURE THAT HEALTHCARE REMAINS ACCESSIBLE AND AVAILABLE FOR ANY MEMBER OF THE COMMUNITY IN NEED."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11717,
+    "output_tokens": 991,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005993
+  },
+  "latency_s": 7.33,
+  "llm_latency_s": 5.834
+}

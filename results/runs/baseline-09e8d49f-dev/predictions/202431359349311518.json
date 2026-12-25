@@ -1,0 +1,63 @@
+{
+  "filing_id": "202431359349311518",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 64.96,
+  "values": {
+    "ein": "810224734",
+    "org_name": "MEMORIAL HOSPITAL ASSOCIATION",
+    "state": "MT",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 26455289,
+    "voting_members": 12,
+    "employee_count": 181,
+    "program_service_revenue_cy": 19629855,
+    "total_revenue_py": 17596244,
+    "total_revenue_cy": 21678257,
+    "salaries_cy": 8688878,
+    "total_expenses_cy": 20053755,
+    "revenue_less_expenses_cy": 1624502,
+    "total_assets_eoy": 29711269,
+    "total_liabilities_eoy": 16054326,
+    "net_assets_eoy": 13656943,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 286238,
+    "unreimbursed_medicaid_net": 53102,
+    "total_fa_means_tested_net": 339340,
+    "total_community_benefit_net": 581951,
+    "total_community_benefit_pct": 0.0299,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 571397,
+    "medicare_revenue": 4530595,
+    "medicare_cost": 5868591,
+    "medicare_surplus_shortfall": -1337996,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO SAVE LIVES AND PROMOTE HEALTHY LIVING.",
+    "mission_statement": "THE MISSION OF THE ORGANIZATION IS TO SAVE LIVES AND PROMOTE HEALTHY LIVING. THE ORGANIZATIONAL VALUES INCLUDE ACCOUNTABILITY, COMPASSION, PASSION FOR EXCELLENCE, LOVE AND INNOVATION."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11118,
+    "output_tokens": 583,
+    "thinking_tokens": 0,
+    "cost_usd": 0.004793
+  },
+  "latency_s": 7.13,
+  "llm_latency_s": 4.28
+}

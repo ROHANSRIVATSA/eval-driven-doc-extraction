@@ -1,0 +1,62 @@
+{
+  "filing_id": "202313199349318301",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 59.47,
+  "values": {
+    "ein": "550379108",
+    "org_name": "BROADDUS HOSPITAL ASSOCIATION INC",
+    "state": "WV",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 24382008,
+    "voting_members": 8,
+    "employee_count": 268,
+    "program_service_revenue_cy": 23760895,
+    "total_revenue_py": 24297710,
+    "total_revenue_cy": 24269015,
+    "salaries_cy": 12238960,
+    "total_expenses_cy": 21868214,
+    "revenue_less_expenses_cy": -2400801,
+    "total_assets_eoy": 12404769,
+    "total_liabilities_eoy": 3838758,
+    "net_assets_eoy": 8566011,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 0,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 0,
+    "total_community_benefit_net": 5669,
+    "total_community_benefit_pct": 0.0003,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 276642,
+    "medicare_revenue": 4013885,
+    "medicare_cost": 4013885,
+    "medicare_surplus_shortfall": 0,
+    "hospital_facilities_count": 1,
+    "mission_brief": "BROADDUS HOSPITAL IS THE PRIMARY PROVIDER OF HEALTH CARE SERVICES IN BARBOUR COUNTY. IN 2022, THE HOSPITAL PROVIDED 124 ACUTE INPATIENT DAYS; 1,904 SWING BED INPATIENT DAYS; 16,315 LONG-TERM CARE PATIENT DAYS AND 6,227 EMERGENCY ROOM VISITS.",
+    "mission_statement": "BROADDUS HOSPITAL ASSOCIATION IS COMMITTED TO PROVIDING PATIENT-FRIENDLY, QUALITY HEALTH CARE TO ITS COMMUNITIES."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11395,
+    "output_tokens": 862,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005574
+  },
+  "latency_s": 7.36,
+  "llm_latency_s": 5.807
+}

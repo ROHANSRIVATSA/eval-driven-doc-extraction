@@ -1,0 +1,62 @@
+{
+  "filing_id": "202533109349303188",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 29,
+    "sch_h_p2": 30,
+    "sch_h_p3": 31
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 62.05,
+  "values": {
+    "ein": "541547408",
+    "org_name": "SENTARA HOSPITALS",
+    "state": "VA",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 4426284511,
+    "voting_members": 3,
+    "employee_count": 19046,
+    "program_service_revenue_cy": 4416548598,
+    "total_revenue_py": 3993811707,
+    "total_revenue_cy": 4425929465,
+    "salaries_cy": 1747660374,
+    "total_expenses_cy": 3880864246,
+    "revenue_less_expenses_cy": 545065219,
+    "total_assets_eoy": 2693024945,
+    "total_liabilities_eoy": 556728824,
+    "net_assets_eoy": 2136296121,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 63699280,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 63699280,
+    "total_community_benefit_net": 228486474,
+    "total_community_benefit_pct": 0.0582,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 142667505,
+    "medicare_revenue": 669276094,
+    "medicare_cost": 758264841,
+    "medicare_surplus_shortfall": -88988747,
+    "hospital_facilities_count": 15,
+    "mission_brief": "AS PART OF SENTARA HEALTH'S INTEGRATED HEALTH CARE SYSTEM, WE IMPROVE HEALTH EVERY DAY.",
+    "mission_statement": "SEE SCHEDULE O."
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11803,
+    "output_tokens": 590,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005016
+  },
+  "latency_s": 11.72,
+  "llm_latency_s": 10.276
+}

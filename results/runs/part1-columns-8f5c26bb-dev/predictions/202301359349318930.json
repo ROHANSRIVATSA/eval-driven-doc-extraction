@@ -1,0 +1,62 @@
+{
+  "filing_id": "202301359349318930",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 37,
+    "sch_h_p2": 38,
+    "sch_h_p3": 39
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 64.56,
+  "values": {
+    "ein": "951644042",
+    "org_name": "Torrance Memorial Medical Center",
+    "state": "CA",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 1055239065,
+    "voting_members": 12,
+    "employee_count": 4151,
+    "program_service_revenue_cy": 784305240,
+    "total_revenue_py": 749888639,
+    "total_revenue_cy": 838380177,
+    "salaries_cy": 445352352,
+    "total_expenses_cy": 769359648,
+    "revenue_less_expenses_cy": 69020529,
+    "total_assets_eoy": 1248339939,
+    "total_liabilities_eoy": 559972054,
+    "net_assets_eoy": 688367885,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 5810382,
+    "unreimbursed_medicaid_net": 27145346,
+    "total_fa_means_tested_net": 32955728,
+    "total_community_benefit_net": 40181065,
+    "total_community_benefit_pct": 0.0521,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 8658882,
+    "medicare_revenue": 306002158,
+    "medicare_cost": 400223587,
+    "medicare_surplus_shortfall": -94221429,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE O.",
+    "mission_statement": "SEE SCHEDULE O."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11227,
+    "output_tokens": 829,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005441
+  },
+  "latency_s": 9.11,
+  "llm_latency_s": 7.213
+}
