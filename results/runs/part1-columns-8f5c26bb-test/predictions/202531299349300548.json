@@ -1,0 +1,62 @@
+{
+  "filing_id": "202531299349300548",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 29,
+    "sch_h_p2": 30,
+    "sch_h_p3": 31
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 59.39,
+  "values": {
+    "ein": "522218584",
+    "org_name": "THE MEDSTAR-GEORGETOWN MEDICAL CENTER INC",
+    "state": "DC",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 1675757775,
+    "voting_members": 13,
+    "employee_count": 6792,
+    "program_service_revenue_cy": 1595798069,
+    "total_revenue_py": 1490004412,
+    "total_revenue_cy": 1675757775,
+    "salaries_cy": 732410589,
+    "total_expenses_cy": 1501321190,
+    "revenue_less_expenses_cy": 174436585,
+    "total_assets_eoy": 1522783246,
+    "total_liabilities_eoy": 146709698,
+    "net_assets_eoy": 1376073548,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 9545382,
+    "unreimbursed_medicaid_net": 16108667,
+    "total_fa_means_tested_net": 26430311,
+    "total_community_benefit_net": 103026114,
+    "total_community_benefit_pct": 0.0686,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 26025362,
+    "medicare_revenue": 235132677,
+    "medicare_cost": 280765842,
+    "medicare_surplus_shortfall": -45633165,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE PHYSICAL AND SPIRITUAL COMFORT TO OUR PATIENTS AND THEIR FAMILIES IN THE JESUIT TRADITION OF CURA PERSONALIS, CARING FOR THE WHOLE PERSON.",
+    "mission_statement": "SEE SCHEDULE OAS A PROUD MEMBER OF MEDSTAR HEALTH, MEDSTAR GEORGETOWN UNIVERSITY HOSPITAL'S (MEDSTAR GEORGETOWN) MISSION IS TO PROVIDE PHYSICAL AND SPIRITUAL COMFORT TO OUR PATIENTS AND THEIR FAMILIES IN THE JESUIT TRADITION OF CURA PERSONALIS, CARING FOR THE WHOLE PERSON. MEDSTAR GEORGETOWN IS AN ACUTE CARE TEACHING AND RESEARCH HOSPITAL LOCATED IN NORTHWEST WASHINGTON, D.C. IN FISCAL YEAR 2024, MEDSTAR GEORGETOWN HAD 15,872 INPATIENT ADMISSIONS AND 301,374 OUTPATIENT VISITS, INCLUDING 34,899 EMERGENCY VISITS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11948,
+    "output_tokens": 1036,
+    "thinking_tokens": 0,
+    "cost_usd": 0.006174
+  },
+  "latency_s": 6.45,
+  "llm_latency_s": 5.178
+}

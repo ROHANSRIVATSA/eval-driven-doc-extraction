@@ -1,0 +1,63 @@
+{
+  "filing_id": "202300249349300915",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 34,
+    "sch_h_p2": 35,
+    "sch_h_p3": 36
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.41,
+  "values": {
+    "ein": "364113692",
+    "org_name": "RML Health Providers Limited Partnership",
+    "state": "IL",
+    "tax_period_end": "2022-05-31",
+    "tax_year": 2021,
+    "gross_receipts": 153397163,
+    "voting_members": 4,
+    "employee_count": 1082,
+    "program_service_revenue_cy": 126312047,
+    "total_revenue_py": 131192921,
+    "total_revenue_cy": 130877659,
+    "salaries_cy": 65540044,
+    "total_expenses_cy": 126149836,
+    "revenue_less_expenses_cy": 4727823,
+    "total_assets_eoy": 140283567,
+    "total_liabilities_eoy": 80175420,
+    "net_assets_eoy": 60108147,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 320926,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 320926,
+    "total_community_benefit_net": 923635,
+    "total_community_benefit_pct": 0.0073,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 905286,
+    "medicare_revenue": 25030992,
+    "medicare_cost": 31501803,
+    "medicare_surplus_shortfall": -6470811,
+    "hospital_facilities_count": 2,
+    "mission_brief": "RML SPECIALTY HOSPITAL IS A LONG-TERM ACUTE CARE HOSPITAL DESIGNED FOR PATIENTS WHO NEED INTENSE, EXTENDED CARE. OUR MISSION IS TO PROVIDE QUALITY, COMPASSIONATE CARE TO PATIENTS WHO SUFFER FROM PROLONGED, SEVERE ILLNESS. WE SERVE PATIENTS TRANSFERRED FROM APPROXIMATELY 80 ACUTE CARE FACILITIES THROUGHOUT ILLINOIS.",
+    "mission_statement": "RML SPECIALTY HOSPITAL IS A LONG-TERM ACUTE CARE HOSPITAL DESIGNED FOR PATIENTS WHO NEED INTENSE, EXTENDED CARE. OUR MISSION IS TO PROVIDE QUALITY, COMPASSIONATE CARE TO PATIENTS WHO SUFFER FROM PROLONGED, SEVERE ILLNESS. WE SERVE PATIENTS TRANSFERRED FROM APPROXIMATELY 80 ACUTE CARE FACILITIES THROUGHOUT ILLINOIS."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11313,
+    "output_tokens": 957,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005786
+  },
+  "latency_s": 7.23,
+  "llm_latency_s": 5.127
+}

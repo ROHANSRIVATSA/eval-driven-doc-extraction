@@ -1,0 +1,62 @@
+{
+  "filing_id": "202401929349301625",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 35,
+    "sch_h_p2": 36,
+    "sch_h_p3": 37
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 60.28,
+  "values": {
+    "ein": "866007596",
+    "org_name": "Yuma Regional Medical Center",
+    "state": "AZ",
+    "tax_period_end": "2023-09-30",
+    "tax_year": 2022,
+    "gross_receipts": 1254254158,
+    "voting_members": 8,
+    "employee_count": 3091,
+    "program_service_revenue_cy": 802510970,
+    "total_revenue_py": 765906206,
+    "total_revenue_cy": 832437989,
+    "salaries_cy": 347225029,
+    "total_expenses_cy": 772968183,
+    "revenue_less_expenses_cy": 59469806,
+    "total_assets_eoy": 1307260079,
+    "total_liabilities_eoy": 438293571,
+    "net_assets_eoy": 868966508,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 4350268,
+    "unreimbursed_medicaid_net": 36411069,
+    "total_fa_means_tested_net": 40761337,
+    "total_community_benefit_net": 48277316,
+    "total_community_benefit_pct": 0.0677,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 60142880,
+    "medicare_revenue": 250039657,
+    "medicare_cost": 341510490,
+    "medicare_surplus_shortfall": -91470833,
+    "hospital_facilities_count": 6,
+    "mission_brief": "Through prudent use of resources, our 406-bed inpatient hospital, along with numerous outpatient clinics, serves as the healthcare hub for all of Yuma County.",
+    "mission_statement": "The mission of Yuma Regional Medical Center is to improve the health and wellbeing of individuals, families and the communities we serve through excellence, innovation and prudent use of resources."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11551,
+    "output_tokens": 887,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005683
+  },
+  "latency_s": 6.1,
+  "llm_latency_s": 4.798
+}

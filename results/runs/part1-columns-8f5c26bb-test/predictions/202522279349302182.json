@@ -1,0 +1,62 @@
+{
+  "filing_id": "202522279349302182",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 42,
+    "sch_h_p2": 43,
+    "sch_h_p3": 44
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 65.48,
+  "values": {
+    "ein": "042103606",
+    "org_name": "MOUNT AUBURN HOSPITAL",
+    "state": "MA",
+    "tax_period_end": "2024-09-30",
+    "tax_year": 2023,
+    "gross_receipts": 359867737,
+    "voting_members": 25,
+    "employee_count": 2267,
+    "program_service_revenue_cy": 342256368,
+    "total_revenue_py": 366578629,
+    "total_revenue_cy": 359721670,
+    "salaries_cy": 150635686,
+    "total_expenses_cy": 370609153,
+    "revenue_less_expenses_cy": -10887483,
+    "total_assets_eoy": 409856849,
+    "total_liabilities_eoy": 209168074,
+    "net_assets_eoy": 200688775,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 9657490,
+    "unreimbursed_medicaid_net": 628003,
+    "total_fa_means_tested_net": 10285493,
+    "total_community_benefit_net": 84887212,
+    "total_community_benefit_pct": 0.2292,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 2623191,
+    "medicare_revenue": 94765304,
+    "medicare_cost": 101680439,
+    "medicare_surplus_shortfall": -6915135,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE O",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11089,
+    "output_tokens": 823,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005384
+  },
+  "latency_s": 6.83,
+  "llm_latency_s": 5.473
+}

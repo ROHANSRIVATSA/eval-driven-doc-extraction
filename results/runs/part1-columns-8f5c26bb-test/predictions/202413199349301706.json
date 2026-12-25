@@ -1,0 +1,61 @@
+{
+  "filing_id": "202413199349301706",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 40,
+    "sch_h_p2": 41,
+    "sch_h_p3": 42
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 65.55,
+  "values": {
+    "ein": "131740126",
+    "org_name": "ST JOHNS RIVERSIDE HOSPITAL",
+    "state": "NY",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 314286986,
+    "voting_members": 22,
+    "employee_count": 2622,
+    "program_service_revenue_cy": 274210360,
+    "total_revenue_py": 331397889,
+    "total_revenue_cy": 314133493,
+    "salaries_cy": 227812104,
+    "total_expenses_cy": 366057114,
+    "revenue_less_expenses_cy": -51923621,
+    "total_assets_eoy": 171160338,
+    "total_liabilities_eoy": 262552846,
+    "net_assets_eoy": -91392508,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 728725,
+    "unreimbursed_medicaid_net": 54129754,
+    "total_fa_means_tested_net": 54858479,
+    "total_community_benefit_net": 57964515,
+    "total_community_benefit_pct": 0.1583,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 14178531,
+    "medicare_revenue": 53390032,
+    "medicare_cost": 59993140,
+    "medicare_surplus_shortfall": -6603108,
+    "hospital_facilities_count": 3,
+    "mission_brief": "THE HOSPITAL IS DEDICATED TO PROVIDING COMPREHENSIVE MEDICAL AND NURSING CARE TO EVERY PATIENT.",
+    "mission_statement": "THE HOSPITAL IS DEDICATED TO PROVIDING COMPREHENSIVE MEDICAL ANDNURSING CARE IN A COMPASSIONATE, PROFESSIONAL, RESPECTFUL AND ETHICALMANNER TO EVERY PATIENT. SEE SCHEDULE O."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11386,
+    "output_tokens": 885,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005628
+  },
+  "latency_s": 6.46,
+  "llm_latency_s": 5.183
+}

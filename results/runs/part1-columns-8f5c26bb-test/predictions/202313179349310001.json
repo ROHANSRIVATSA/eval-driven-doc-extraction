@@ -1,0 +1,61 @@
+{
+  "filing_id": "202313179349310001",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 35,
+    "sch_h_p2": 36,
+    "sch_h_p3": 37
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 60.12,
+  "values": {
+    "ein": "111888924",
+    "org_name": "GOOD SAMARITAN HOSPITAL MEDICAL CENTER",
+    "state": "NY",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 935108929,
+    "voting_members": 23,
+    "employee_count": 4336,
+    "program_service_revenue_cy": 827564013,
+    "total_revenue_py": 802832775,
+    "total_revenue_cy": 858734754,
+    "salaries_cy": 386883745,
+    "total_expenses_cy": 838010900,
+    "revenue_less_expenses_cy": 20723854,
+    "total_assets_eoy": 1037967992,
+    "total_liabilities_eoy": 747374698,
+    "net_assets_eoy": 290593294,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 10834543,
+    "unreimbursed_medicaid_net": 39608283,
+    "total_fa_means_tested_net": 51829740,
+    "total_community_benefit_net": 60114571,
+    "total_community_benefit_pct": 0.0718,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 28837173,
+    "medicare_revenue": 180714281,
+    "medicare_cost": 196614057,
+    "medicare_surplus_shortfall": -15899776,
+    "hospital_facilities_count": 1,
+    "mission_brief": "WE, AT CH, HUMBLY JOIN TOGETHER TO BRING CHRISTS HEALING MISSION AND THE MISSION OF MERCY OF THE CATHOLIC CHURCH EXPRESSED IN CATHOLIC HEALTH CARE TO OUR COMMUNITIES.",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11636,
+    "output_tokens": 875,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005678
+  },
+  "latency_s": 7.56,
+  "llm_latency_s": 5.667
+}

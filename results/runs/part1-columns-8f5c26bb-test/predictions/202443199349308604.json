@@ -1,0 +1,62 @@
+{
+  "filing_id": "202443199349308604",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 63.71,
+  "values": {
+    "ein": "356067049",
+    "org_name": "MARGARET MARY COMMUNITY HOSPITAL INC",
+    "state": "IN",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 240479436,
+    "voting_members": 13,
+    "employee_count": 876,
+    "program_service_revenue_cy": 127910974,
+    "total_revenue_py": 133659973,
+    "total_revenue_cy": 136253110,
+    "salaries_cy": 66574185,
+    "total_expenses_cy": 126966598,
+    "revenue_less_expenses_cy": 9286512,
+    "total_assets_eoy": 178555938,
+    "total_liabilities_eoy": 25288617,
+    "net_assets_eoy": 153267321,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 313010,
+    "unreimbursed_medicaid_net": 18540439,
+    "total_fa_means_tested_net": 18853449,
+    "total_community_benefit_net": 27178620,
+    "total_community_benefit_pct": 0.2141,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 9103366,
+    "medicare_revenue": 22592562,
+    "medicare_cost": 22039950,
+    "medicare_surplus_shortfall": 552612,
+    "hospital_facilities_count": 1,
+    "mission_brief": "IMPROVE THE HEALTH OF THE COMMUNITIES IT SERVES.",
+    "mission_statement": "IMPROVE THE HEALTH OF THE COMMUNITIES IT SERVES."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11799,
+    "output_tokens": 833,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005622
+  },
+  "latency_s": 6.98,
+  "llm_latency_s": 5.656
+}

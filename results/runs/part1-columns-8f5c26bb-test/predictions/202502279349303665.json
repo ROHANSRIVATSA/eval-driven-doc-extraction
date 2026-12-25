@@ -1,0 +1,62 @@
+{
+  "filing_id": "202502279349303665",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 38,
+    "sch_h_p2": 39,
+    "sch_h_p3": 40
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 62.3,
+  "values": {
+    "ein": "222592333",
+    "org_name": "SOUTHCOAST HOSPITALS GROUP INC",
+    "state": "MA",
+    "tax_period_end": "2024-09-30",
+    "tax_year": 2023,
+    "gross_receipts": 1287472657,
+    "voting_members": 15,
+    "employee_count": 6522,
+    "program_service_revenue_cy": 1149084086,
+    "total_revenue_py": 1121349892,
+    "total_revenue_cy": 1203785146,
+    "salaries_cy": 518646789,
+    "total_expenses_cy": 1109586238,
+    "revenue_less_expenses_cy": 94198908,
+    "total_assets_eoy": 1158657361,
+    "total_liabilities_eoy": 457094232,
+    "net_assets_eoy": 701563129,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 6924837,
+    "unreimbursed_medicaid_net": 21334989,
+    "total_fa_means_tested_net": 28259826,
+    "total_community_benefit_net": 60852461,
+    "total_community_benefit_pct": 0.0548,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 10180309,
+    "medicare_revenue": 478834154,
+    "medicare_cost": 550109307,
+    "medicare_surplus_shortfall": -71275153,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE O TO PROMOTE THE OPTIMAL HEALTH AND WELLBEING OF THE INDIVIDUALS AND FAMILIES IN THE COMMUNITIES SERVED BY SOUTHCOAST HOSPITALS GROUP. (SHG).",
+    "mission_statement": "TO PROMOTE THE OPTIMAL HEALTH AND WELL-BEING OF THE INDIVIDUALS AND FAMILIES IN THE COMMUNITIES SERVED BY SOUTHCOAST HOSPITALS GROUP. (SHG). (SEE SCHEDULE O)"
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11470,
+    "output_tokens": 919,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005738
+  },
+  "latency_s": 6.42,
+  "llm_latency_s": 4.919
+}

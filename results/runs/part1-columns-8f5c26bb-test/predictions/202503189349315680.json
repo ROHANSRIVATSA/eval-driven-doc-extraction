@@ -1,0 +1,61 @@
+{
+  "filing_id": "202503189349315680",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 48,
+    "sch_h_p2": 49,
+    "sch_h_p3": 50
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 64.06,
+  "values": {
+    "ein": "131740114",
+    "org_name": "MONTEFIORE MEDICAL CENTER",
+    "state": "NY",
+    "tax_period_end": "2024-12-31",
+    "tax_year": 2024,
+    "gross_receipts": 5916610122,
+    "voting_members": 33,
+    "employee_count": 23310,
+    "program_service_revenue_cy": 5521175096,
+    "total_revenue_py": 5057497655,
+    "total_revenue_cy": 5908041192,
+    "salaries_cy": 3290408391,
+    "total_expenses_cy": 5619420589,
+    "revenue_less_expenses_cy": 288620603,
+    "total_assets_eoy": 4988192084,
+    "total_liabilities_eoy": 5045748871,
+    "net_assets_eoy": -57556787,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 58444705,
+    "unreimbursed_medicaid_net": 449982241,
+    "total_fa_means_tested_net": 508426946,
+    "total_community_benefit_net": 977001974,
+    "total_community_benefit_pct": 0.17005,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 14073409,
+    "medicare_revenue": 366934752,
+    "medicare_cost": 420310440,
+    "medicare_surplus_shortfall": -53375688,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO HEAL, TO TEACH, TO DISCOVER AND TO ADVANCE THE HEALTH OF THE COMMUNITIES WE SERVE.",
+    "mission_statement": "MISSION: TO HEAL, TO TEACH, TO DISCOVER AND TO ADVANCE THE HEALTH OF THE COMMUNITIES WE SERVE. VISION: TO BE A PREMIER ACADEMIC MEDICAL CENTER THAT TRANSFORMS HEALTH AND ENRICHES LIVES..VALUES: HUMANITY, INNOVATION, TEAMWORK, DIVERSITY AND EQUITY - OUR VALUES DEFINE OUR PHILOSOPHY OF CARE. THEY SHAPE OUR ACTIONS AND MOTIVATE AND INSPIRE US TO PURSUE EXCELLENCE AND ACHIEVE OUR GOALS. SINCE 1884, MONTEFIORE HAS CARED FOR THE CHRONICALLY ILL AND HAS MADE IT A PRIORITY TO IMPROVE THE QUALITY OF LIFE FOR UNDERSERVED POPULATIONS. THIS FOUNDING BELIEF IS THE CORNERSTONE OF OUR MISSION, VISION AND VALUES. MONTEFIORE'S MISSION IS ROOTED IN OUR ENDURING COMMITMENT TO PROVIDE ONE STANDARD OF EXCELLENT CARE TO ALL PATIENTS REGARDLESS OF THEIR BACKGROUNDS OR ABILITY TO PAY. MONTEFIORE; THE UNIVERSITY HOSPITAL FOR ALBERT EINSTEIN COLLEGE OF MEDICINE, COMBINES NATIONALLY-RENOWNED CLINICAL AND RESEARCH EXPERTISE WITH COMPASSIONATE, PATIENT-CENTERED CARE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11828,
+    "output_tokens": 1124,
+    "thinking_tokens": 0,
+    "cost_usd": 0.006358
+  },
+  "latency_s": 7.93,
+  "llm_latency_s": 5.749
+}

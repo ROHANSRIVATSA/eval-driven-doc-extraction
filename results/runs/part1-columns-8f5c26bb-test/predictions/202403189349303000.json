@@ -1,0 +1,63 @@
+{
+  "filing_id": "202403189349303000",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 32,
+    "sch_h_p2": 33,
+    "sch_h_p3": 34
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 65.74,
+  "values": {
+    "ein": "951684082",
+    "org_name": "PROVIDENCE SAINT JOHN'S HEALTH CENTER",
+    "state": "WA",
+    "tax_period_end": "2023-12-31",
+    "tax_year": 2023,
+    "gross_receipts": 458509721,
+    "voting_members": 11,
+    "employee_count": 1983,
+    "program_service_revenue_cy": 439996473,
+    "total_revenue_py": 468149587,
+    "total_revenue_cy": 456923864,
+    "salaries_cy": 164293926,
+    "total_expenses_cy": 557013467,
+    "revenue_less_expenses_cy": -100089603,
+    "total_assets_eoy": 741508620,
+    "total_liabilities_eoy": 219571001,
+    "net_assets_eoy": 521937619,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 1705810,
+    "unreimbursed_medicaid_net": 32723120,
+    "total_fa_means_tested_net": 34428930,
+    "total_community_benefit_net": 39303309,
+    "total_community_benefit_pct": 0.0705,
+    "bad_debt_reported": false,
+    "bad_debt_expense": null,
+    "medicare_revenue": 190465209,
+    "medicare_cost": 286147354,
+    "medicare_surplus_shortfall": -95682145,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE OAS EXPRESSIONS OF GOD'S HEALING LOVE, WITNESSED THROUGH THE MINISTRY OF JESUS, WE ARE STEADFAST IN SERVING ALL, ESPECIALLY THOSE WHO ARE POOR AND VULNERABLE.",
+    "mission_statement": "AS EXPRESSIONS OF GOD'S HEALING LOVE, WITNESSED THROUGH THE MINISTRY OF JESUS, WE ARE STEADFAST IN SERVING ALL, ESPECIALLY THOSE WHO ARE POOR AND VULNERABLE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11203,
+    "output_tokens": 909,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005633
+  },
+  "latency_s": 6.52,
+  "llm_latency_s": 4.65
+}

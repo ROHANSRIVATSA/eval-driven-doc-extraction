@@ -1,0 +1,63 @@
+{
+  "filing_id": "202511269349301781",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 62,
+    "sch_h_p2": 63,
+    "sch_h_p3": 64
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.32,
+  "values": {
+    "ein": "231352166",
+    "org_name": "THE CHILDREN'S HOSPITAL OF PHILADELPHIA",
+    "state": "PA",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 3942954177,
+    "voting_members": 15,
+    "employee_count": 26456,
+    "program_service_revenue_cy": 3243581901,
+    "total_revenue_py": 3447182713,
+    "total_revenue_cy": 3858554683,
+    "salaries_cy": 1806459224,
+    "total_expenses_cy": 3633669226,
+    "revenue_less_expenses_cy": 224885457,
+    "total_assets_eoy": 8131937980,
+    "total_liabilities_eoy": 3761120540,
+    "net_assets_eoy": 4370817440,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 7485010,
+    "unreimbursed_medicaid_net": 231573870,
+    "total_fa_means_tested_net": 239058880,
+    "total_community_benefit_net": 549843476,
+    "total_community_benefit_pct": 0.1514,
+    "bad_debt_reported": false,
+    "bad_debt_expense": null,
+    "medicare_revenue": 1998385,
+    "medicare_cost": 6109574,
+    "medicare_surplus_shortfall": -4111189,
+    "hospital_facilities_count": 1,
+    "mission_brief": "SEE SCHEDULE O",
+    "mission_statement": "SEE SCHEDULE O"
+  },
+  "usage": {
+    "requests": 2,
+    "input_tokens": 11751,
+    "output_tokens": 842,
+    "thinking_tokens": 0,
+    "cost_usd": 0.00563
+  },
+  "latency_s": 17.33,
+  "llm_latency_s": 10.971
+}

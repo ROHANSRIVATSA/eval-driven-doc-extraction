@@ -1,0 +1,63 @@
+{
+  "filing_id": "202323189349304512",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 52,
+    "sch_h_p2": 53,
+    "sch_h_p3": 54
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 63.43,
+  "values": {
+    "ein": "131624135",
+    "org_name": "NEW YORK SOCIETY FOR THE RELIEF OF THE RUPTURED AND CRIPPLED MAINTAINING THE",
+    "state": "NY",
+    "tax_period_end": "2022-12-31",
+    "tax_year": 2022,
+    "gross_receipts": 1635765372,
+    "voting_members": 45,
+    "employee_count": 7008,
+    "program_service_revenue_cy": 1284860590,
+    "total_revenue_py": 1457664115,
+    "total_revenue_cy": 1509770732,
+    "salaries_cy": 833052131,
+    "total_expenses_cy": 1437437271,
+    "revenue_less_expenses_cy": 72333461,
+    "total_assets_eoy": 2854593557,
+    "total_liabilities_eoy": 1299535621,
+    "net_assets_eoy": 1555057936,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 16116512,
+    "unreimbursed_medicaid_net": 29177153,
+    "total_fa_means_tested_net": 46060112,
+    "total_community_benefit_net": 146478048,
+    "total_community_benefit_pct": 0.0993,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 3813827,
+    "medicare_revenue": 168867623,
+    "medicare_cost": 247300007,
+    "medicare_surplus_shortfall": -78432384,
+    "hospital_facilities_count": 1,
+    "mission_brief": "PROVIDE THE HIGHEST QUALITY PATIENT CARE, IMPROVE MOBILITY, & ENHANCE THE QUALITY OF LIFE FOR ALL, & ADVANCE THE SCIENCE OF ORTHOPEDIC SURG, RHEUMATOLOGY, & THEIR RELATED DISCIPLINES.",
+    "mission_statement": "THE MISSION OF HOSPITAL FOR SPECIAL SURGERY IS TO PROVIDE THE HIGHEST QUALITY PATIENT CARE, IMPROVE MOBILITY, AND ENHANCE THE QUALITY OF LIFE FOR ALL AND TO ADVANCE THE SCIENCE OF ORTHOPEDIC SURGERY, RHEUMATOLOGY, AND THEIR RELATED DISCIPLINES THROUGH RESEARCH AND EDUCATION. WE DO THIS REGARDLESS OF RACE, COLOR, CREED, SEXUAL ORIENTATION, OR ETHNIC ORIGIN."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11353,
+    "output_tokens": 1002,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005911
+  },
+  "latency_s": 6.07,
+  "llm_latency_s": 4.721
+}

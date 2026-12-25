@@ -1,0 +1,61 @@
+{
+  "filing_id": "202410969349300246",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 28,
+    "sch_h_p2": 29,
+    "sch_h_p3": 30
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title"
+  ],
+  "ocr_conf": 61.0,
+  "values": {
+    "ein": "466015787",
+    "org_name": "LANDMANN-JUNGMAN MEMORIAL HOSPITAL CORPORATION",
+    "state": "SD",
+    "tax_period_end": "2023-06-30",
+    "tax_year": 2022,
+    "gross_receipts": 6602709,
+    "voting_members": 7,
+    "employee_count": 79,
+    "program_service_revenue_cy": 6387218,
+    "total_revenue_py": 6853735,
+    "total_revenue_cy": 6602709,
+    "salaries_cy": 3885147,
+    "total_expenses_cy": 7002853,
+    "revenue_less_expenses_cy": -400144,
+    "total_assets_eoy": 5343296,
+    "total_liabilities_eoy": 1969886,
+    "net_assets_eoy": 3373410,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 28000,
+    "unreimbursed_medicaid_net": null,
+    "total_fa_means_tested_net": 28000,
+    "total_community_benefit_net": 528103,
+    "total_community_benefit_pct": 0.0754,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 240760,
+    "medicare_revenue": 2147084,
+    "medicare_cost": 2162448,
+    "medicare_surplus_shortfall": -15364,
+    "hospital_facilities_count": 1,
+    "mission_brief": "OPERATION OF A COMMUNITY CRITICAL ACCESS HOSPITAL.",
+    "mission_statement": "LANDMANN-JUNGMAN MEMORIAL HOSPITAL IS COMMITTED TO PROVIDING THE HIGHEST QUALITY HEALTHCARE WITH COMPASSION AND RESPECT. OUR COMMITMENT SHALL BE TO THE ETHICAL TREATMENT OF ALL PEOPLE THROUGHOUT THE CONTINUUM OF LIFE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11261,
+    "output_tokens": 823,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005436
+  },
+  "latency_s": 6.45,
+  "llm_latency_s": 4.908
+}

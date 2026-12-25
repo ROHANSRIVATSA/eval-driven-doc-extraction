@@ -1,0 +1,62 @@
+{
+  "filing_id": "202500319349301770",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 35,
+    "sch_h_p2": 36,
+    "sch_h_p3": 37
+  },
+  "page_notes": [
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 61.11,
+  "values": {
+    "ein": "450308379",
+    "org_name": "Hazen Memorial Hospital Association",
+    "state": "ND",
+    "tax_period_end": "2024-06-30",
+    "tax_year": 2023,
+    "gross_receipts": 21909839,
+    "voting_members": 12,
+    "employee_count": 162,
+    "program_service_revenue_cy": 17156907,
+    "total_revenue_py": 17323183,
+    "total_revenue_cy": 21892343,
+    "salaries_cy": 8736521,
+    "total_expenses_cy": 17204666,
+    "revenue_less_expenses_cy": 4687677,
+    "total_assets_eoy": 45729985,
+    "total_liabilities_eoy": 23954776,
+    "net_assets_eoy": 21775209,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": false,
+    "fa_at_cost_net": 65000,
+    "unreimbursed_medicaid_net": null,
+    "total_fa_means_tested_net": 65000,
+    "total_community_benefit_net": 138673,
+    "total_community_benefit_pct": 0.0081,
+    "bad_debt_reported": false,
+    "bad_debt_expense": 501784,
+    "medicare_revenue": 6969215,
+    "medicare_cost": 6974524,
+    "medicare_surplus_shortfall": -5309,
+    "hospital_facilities_count": 1,
+    "mission_brief": "To be the preeminent providers of innovative and collaborative healthcare services.",
+    "mission_statement": "Working together as partners to enhance the lives of area residents by providing a neighborhood of patient centered healthcare services that promote wellness, prevention, and care coordination."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11242,
+    "output_tokens": 814,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005408
+  },
+  "latency_s": 8.4,
+  "llm_latency_s": 6.452
+}

@@ -1,0 +1,63 @@
+{
+  "filing_id": "202331329349300743",
+  "variant": "scan",
+  "route": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "pages": {
+    "f990_p1": 0,
+    "f990_p2": 1,
+    "sch_h_p1": 33,
+    "sch_h_p2": 34,
+    "sch_h_p3": 35
+  },
+  "page_notes": [
+    "Form 990 page 2 header not read; assumed PDF page 2",
+    "Schedule H page 2 found by its section title",
+    "Schedule H page 3 found by its section title"
+  ],
+  "ocr_conf": 60.6,
+  "values": {
+    "ein": "520689917",
+    "org_name": "Baltimore Washington Medical Center Inc",
+    "state": "MD",
+    "tax_period_end": "2022-06-30",
+    "tax_year": 2021,
+    "gross_receipts": 624086338,
+    "voting_members": 19,
+    "employee_count": 3672,
+    "program_service_revenue_cy": 465919748,
+    "total_revenue_py": 470314982,
+    "total_revenue_cy": 500507626,
+    "salaries_cy": 193498441,
+    "total_expenses_cy": 447690339,
+    "revenue_less_expenses_cy": 52817287,
+    "total_assets_eoy": 632938478,
+    "total_liabilities_eoy": 285760314,
+    "net_assets_eoy": 347178164,
+    "fa_policy": true,
+    "fa_written_policy": true,
+    "community_benefit_report": true,
+    "fa_at_cost_net": 5153801,
+    "unreimbursed_medicaid_net": 0,
+    "total_fa_means_tested_net": 5153801,
+    "total_community_benefit_net": 16304361,
+    "total_community_benefit_pct": 0.0381,
+    "bad_debt_reported": true,
+    "bad_debt_expense": 16192287,
+    "medicare_revenue": 157325559,
+    "medicare_cost": 140915077,
+    "medicare_surplus_shortfall": 16410518,
+    "hospital_facilities_count": 1,
+    "mission_brief": "TO PROVIDE THE HIGHEST QUALITY HEALTHCARE SERVICES TO THE COMMUNITIES WE SERVE.",
+    "mission_statement": "THE MISSION OF BALTIMORE WASHINGTON MEDICAL CENTER (BWMC) IS TO PROVIDE THE HIGHEST QUALITY HEALTHCARE SERVICES TO THE COMMUNITIES WE SERVE. OUR VISION IS TO BE THE PREFERRED REGIONAL MEDICAL CENTER THROUGH NATIONALLY RECOGNIZED QUALITY, PERSONALIZED SERVICE AND OUTSTANDING PEOPLE."
+  },
+  "usage": {
+    "requests": 1,
+    "input_tokens": 11548,
+    "output_tokens": 894,
+    "thinking_tokens": 0,
+    "cost_usd": 0.005699
+  },
+  "latency_s": 8.36,
+  "llm_latency_s": 6.884
+}
