@@ -1,0 +1,679 @@
+{
+  "created_at": "2026-12-25T01:41:58+00:00",
+  "runs": [
+    "part1-columns-4e81674d-dev"
+  ],
+  "config_hash": "4e81674d7d59ff62038ac5430ca87c8a9655efe5bba22b7491246e7ee765547c",
+  "models": {
+    "cheap": "gemini-3.5-flash-lite",
+    "strong": "gemini-3.8-flash"
+  },
+  "split": "dev",
+  "split_sha256": "da9fcdbbf4e0594d5d4753567d17f342a4e81247d627a7435719c3e414af203c",
+  "documents": 150,
+  "scored_fields": 31,
+  "not_scored_yet": [
+    "mission_brief",
+    "mission_statement"
+  ],
+  "tolerances": {
+    "amount_dollars": 1,
+    "percent_fraction": 5.0001000000000005e-05
+  },
+  "overall": {
+    "accuracy": 0.9572,
+    "accuracy_ci95": [
+      0.951,
+      0.9634
+    ],
+    "hallucination_rate": 0.3922,
+    "hallucination_ci95": [
+      0.2419,
+      0.5625
+    ],
+    "outcomes": {
+      "correct": 4420,
+      "correct_null": 31,
+      "wrong": 154,
+      "missed": 25,
+      "hallucinated": 20,
+      "no_prediction": 0
+    }
+  },
+  "spread_across_runs": {
+    "accuracy_per_run": [
+      0.9572
+    ],
+    "min": 0.9572,
+    "max": 0.9572,
+    "stdev": 0.0
+  },
+  "by_variant": {
+    "clean": {
+      "documents": 108,
+      "accuracy": 0.9495
+    },
+    "scan": {
+      "documents": 42,
+      "accuracy": 0.977
+    }
+  },
+  "per_field": [
+    {
+      "field": "ein",
+      "type": "id",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "org_name",
+      "type": "name",
+      "accuracy": 0.8933,
+      "accuracy_ci95": [
+        0.84,
+        0.94
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 134,
+        "correct_null": 0,
+        "wrong": 16,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "state",
+      "type": "code",
+      "accuracy": 0.9533,
+      "accuracy_ci95": [
+        0.92,
+        0.98
+      ],
+      "hallucination_rate": 1.0,
+      "outcomes": {
+        "correct": 143,
+        "correct_null": 0,
+        "wrong": 6,
+        "missed": 0,
+        "hallucinated": 1,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "tax_period_end",
+      "type": "date",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "tax_year",
+      "type": "year",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "gross_receipts",
+      "type": "amount",
+      "accuracy": 0.9933,
+      "accuracy_ci95": [
+        0.98,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 0,
+        "wrong": 1,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "voting_members",
+      "type": "count",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "employee_count",
+      "type": "count",
+      "accuracy": 0.9533,
+      "accuracy_ci95": [
+        0.92,
+        0.9867
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 143,
+        "correct_null": 0,
+        "wrong": 6,
+        "missed": 1,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "program_service_revenue_cy",
+      "type": "amount",
+      "accuracy": 0.8067,
+      "accuracy_ci95": [
+        0.7465,
+        0.8667
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 121,
+        "correct_null": 0,
+        "wrong": 29,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_revenue_py",
+      "type": "amount",
+      "accuracy": 0.9933,
+      "accuracy_ci95": [
+        0.98,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 1,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_revenue_cy",
+      "type": "amount",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "salaries_cy",
+      "type": "amount",
+      "accuracy": 0.9933,
+      "accuracy_ci95": [
+        0.98,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 1,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_expenses_cy",
+      "type": "amount",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "revenue_less_expenses_cy",
+      "type": "amount",
+      "accuracy": 0.9933,
+      "accuracy_ci95": [
+        0.98,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 0,
+        "wrong": 1,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_assets_eoy",
+      "type": "amount",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_liabilities_eoy",
+      "type": "amount",
+      "accuracy": 0.9933,
+      "accuracy_ci95": [
+        0.98,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 0,
+        "wrong": 1,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "net_assets_eoy",
+      "type": "amount",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "fa_policy",
+      "type": "bool",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "fa_written_policy",
+      "type": "bool",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": 0.0,
+      "outcomes": {
+        "correct": 149,
+        "correct_null": 1,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "community_benefit_report",
+      "type": "bool",
+      "accuracy": 0.98,
+      "accuracy_ci95": [
+        0.9533,
+        1.0
+      ],
+      "hallucination_rate": 1.0,
+      "outcomes": {
+        "correct": 147,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 3,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "fa_at_cost_net",
+      "type": "amount",
+      "accuracy": 0.9733,
+      "accuracy_ci95": [
+        0.9467,
+        0.9933
+      ],
+      "hallucination_rate": 0.4286,
+      "outcomes": {
+        "correct": 142,
+        "correct_null": 4,
+        "wrong": 1,
+        "missed": 0,
+        "hallucinated": 3,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "unreimbursed_medicaid_net",
+      "type": "amount",
+      "accuracy": 0.9133,
+      "accuracy_ci95": [
+        0.8667,
+        0.9533
+      ],
+      "hallucination_rate": 0.125,
+      "outcomes": {
+        "correct": 123,
+        "correct_null": 14,
+        "wrong": 4,
+        "missed": 7,
+        "hallucinated": 2,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_fa_means_tested_net",
+      "type": "amount",
+      "accuracy": 0.94,
+      "accuracy_ci95": [
+        0.9,
+        0.9733
+      ],
+      "hallucination_rate": 0.3333,
+      "outcomes": {
+        "correct": 139,
+        "correct_null": 2,
+        "wrong": 6,
+        "missed": 2,
+        "hallucinated": 1,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_community_benefit_net",
+      "type": "amount",
+      "accuracy": 0.5933,
+      "accuracy_ci95": [
+        0.52,
+        0.6733
+      ],
+      "hallucination_rate": 0.0,
+      "outcomes": {
+        "correct": 88,
+        "correct_null": 1,
+        "wrong": 52,
+        "missed": 9,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "total_community_benefit_pct",
+      "type": "percent",
+      "accuracy": 0.9,
+      "accuracy_ci95": [
+        0.8533,
+        0.9467
+      ],
+      "hallucination_rate": 0.5,
+      "outcomes": {
+        "correct": 134,
+        "correct_null": 1,
+        "wrong": 12,
+        "missed": 2,
+        "hallucinated": 1,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "bad_debt_reported",
+      "type": "bool",
+      "accuracy": 0.94,
+      "accuracy_ci95": [
+        0.9,
+        0.9733
+      ],
+      "hallucination_rate": 1.0,
+      "outcomes": {
+        "correct": 141,
+        "correct_null": 0,
+        "wrong": 6,
+        "missed": 0,
+        "hallucinated": 3,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "bad_debt_expense",
+      "type": "amount",
+      "accuracy": 0.96,
+      "accuracy_ci95": [
+        0.9267,
+        0.9867
+      ],
+      "hallucination_rate": 0.2727,
+      "outcomes": {
+        "correct": 136,
+        "correct_null": 8,
+        "wrong": 2,
+        "missed": 1,
+        "hallucinated": 3,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "medicare_revenue",
+      "type": "amount",
+      "accuracy": 0.9867,
+      "accuracy_ci95": [
+        0.9667,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 148,
+        "correct_null": 0,
+        "wrong": 2,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "medicare_cost",
+      "type": "amount",
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 150,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "medicare_surplus_shortfall",
+      "type": "amount",
+      "accuracy": 0.98,
+      "accuracy_ci95": [
+        0.9533,
+        1.0
+      ],
+      "hallucination_rate": 1.0,
+      "outcomes": {
+        "correct": 147,
+        "correct_null": 0,
+        "wrong": 0,
+        "missed": 0,
+        "hallucinated": 3,
+        "no_prediction": 0
+      }
+    },
+    {
+      "field": "hospital_facilities_count",
+      "type": "count",
+      "accuracy": 0.9333,
+      "accuracy_ci95": [
+        0.8933,
+        0.9733
+      ],
+      "hallucination_rate": null,
+      "outcomes": {
+        "correct": 140,
+        "correct_null": 0,
+        "wrong": 9,
+        "missed": 1,
+        "hallucinated": 0,
+        "no_prediction": 0
+      }
+    }
+  ],
+  "cost": {
+    "requests": 153,
+    "input_tokens": 1028081,
+    "output_tokens": 125824,
+    "requests_per_document": 1.02,
+    "input_tokens_per_document": 6854,
+    "output_tokens_per_document": 839,
+    "usd_list_price_per_document": 0.004153,
+    "usd_free_tier": 0.0
+  },
+  "latency_s": {
+    "p50_per_run": [
+      4.1
+    ],
+    "p95_per_run": [
+      8.46
+    ]
+  },
+  "per_run": [
+    {
+      "run_id": "part1-columns-4e81674d-dev",
+      "accuracy": 0.9572,
+      "hallucination_rate": 0.3922,
+      "outcomes": {
+        "correct": 4420,
+        "correct_null": 31,
+        "wrong": 154,
+        "missed": 25,
+        "hallucinated": 20,
+        "no_prediction": 0
+      },
+      "git": {
+        "commit": "2781903d9541ee4f9a81bcf764ee3bfbfb963992",
+        "dirty": true
+      },
+      "usage": {
+        "requests": 153,
+        "input_tokens": 1028081,
+        "output_tokens": 125824,
+        "thinking_tokens": 0
+      },
+      "cost_usd_list_price": 0.622982,
+      "latency_s": {
+        "p50": 4.1,
+        "p95": 8.46
+      },
+      "routes": {
+        "ocr_text": 108,
+        "vision": 42
+      },
+      "failed": 0
+    }
+  ],
+  "bootstrap": {
+    "iterations": 2000,
+    "seed": 20261222,
+    "unit": "document"
+  }
+}
