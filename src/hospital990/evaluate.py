@@ -401,3 +401,123 @@ def report_markdown(res: dict[str, Any]) -> str:
         f"| {tot['wrong']} | {tot['missed']} | {tot['hallucinated']} | {tot['no_prediction']} |"
     )
     return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- compare
+
+
+def compare(
+    base: Sequence[Row],
+    new: Sequence[Row],
+    docs: list[str],
+    *,
+    iters: int = 2000,
+    seed: int = 20261222,
+) -> dict[str, Any]:
+    """Paired comparison of two configurations on the same filings.
+
+    Each document-field is averaged over the runs of its configuration, then the
+    difference new minus base is taken per document-field. The bootstrap resamples
+    documents and uses the same resample for both sides, so the interval is on the
+    difference itself. A document-field counts as improved when its averaged correctness
+    went up and as worse when it went down."""
+    fields = [f.name for f in SCORED]
+    b = doc_matrix(base, docs, fields)
+    n = doc_matrix(new, docs, fields)
+    cb, cn = b["correct"], n["correct"]
+    hb, hn = b["halluc"], n["halluc"]
+    nt = b["null_truth"]
+    rng = np.random.default_rng(seed)
+    n_docs = len(docs)
+
+    def deltas(idx: np.ndarray) -> tuple[float, np.ndarray, float]:
+        d_all = float(np.nanmean(cn[idx]) - np.nanmean(cb[idx]))
+        d_f = np.nanmean(cn[idx], axis=0) - np.nanmean(cb[idx], axis=0)
+        null = np.nansum(nt[idx])
+        d_h = float((np.nansum(hn[idx]) - np.nansum(hb[idx])) / null) if null else float("nan")
+        return d_all, d_f, d_h
+
+    point = deltas(np.arange(n_docs))
+    s_all = np.empty(iters)
+    s_f = np.empty((iters, len(fields)))
+    s_h = np.empty(iters)
+    for i in range(iters):
+        idx = rng.integers(0, n_docs, n_docs)
+        s_all[i], s_f[i], s_h[i] = deltas(idx)
+
+    diff = cn - cb
+    per_field = []
+    for j, f in enumerate(fields):
+        col = diff[:, j]
+        per_field.append(
+            {
+                "field": f,
+                "base_accuracy": _round(np.nanmean(cb[:, j])),
+                "new_accuracy": _round(np.nanmean(cn[:, j])),
+                "delta": _round(point[1][j]),
+                "delta_ci95": _ci(s_f[:, j][~np.isnan(s_f[:, j])]),
+                "improved": int(np.sum(col > 0)),
+                "worse": int(np.sum(col < 0)),
+            }
+        )
+    return {
+        "documents": n_docs,
+        "base_accuracy": _round(np.nanmean(cb)),
+        "new_accuracy": _round(np.nanmean(cn)),
+        "delta": _round(point[0]),
+        "delta_ci95": _ci(s_all),
+        "hallucination_delta": _round(point[2]),
+        "hallucination_delta_ci95": None if np.isnan(s_h).all() else _ci(s_h[~np.isnan(s_h)]),
+        "improved": int(np.sum(diff > 0)),
+        "worse": int(np.sum(diff < 0)),
+        "per_field": per_field,
+        "bootstrap": {"iterations": iters, "seed": seed, "unit": "document", "paired": True},
+    }
+
+
+def _pts(x: float | None) -> str:
+    return "n/a" if x is None else f"{100 * x:+.1f}"
+
+
+def _pts_ci(ci: list[float] | None) -> str:
+    return "n/a" if not ci else f"{100 * ci[0]:+.1f} to {100 * ci[1]:+.1f}"
+
+
+def compare_markdown(res: dict[str, Any]) -> str:
+    lines = [
+        f"# Compare: {res['base']['name']} (base) vs {res['new']['name']} (new)",
+        "",
+        f"- Split: {res['split']} ({res['documents']} filings, sha256 {res['split_sha256'][:16]})",
+        f"- Base: config {res['base']['config_hash'][:16]}, runs " + ", ".join(res["base"]["runs"]),
+        f"- New: config {res['new']['config_hash'][:16]}, runs " + ", ".join(res["new"]["runs"]),
+        "- Paired bootstrap over filings: both sides use the same resampled filings, so the "
+        "interval is on the difference.",
+        f"- Created: {res['created_at']}",
+        "",
+        "## Overall",
+        "",
+        "| Metric | Base | New | Change (points) | 95% CI of change |",
+        "|---|---|---|---|---|",
+        f"| Accuracy | {_pct(res['base_accuracy'])} | {_pct(res['new_accuracy'])} "
+        f"| {_pts(res['delta'])} | {_pts_ci(res['delta_ci95'])} |",
+        f"| Hallucination rate | {_pct(res['base']['hallucination_rate'])} "
+        f"| {_pct(res['new']['hallucination_rate'])} | {_pts(res['hallucination_delta'])} "
+        f"| {_pts_ci(res['hallucination_delta_ci95'])} |",
+        "",
+        f"Filing-fields that got better: {res['improved']}; got worse: {res['worse']} "
+        "(correctness averaged over each side's runs).",
+        "",
+        "## Fields that changed",
+        "",
+        "| Field | Base | New | Change (points) | 95% CI | Better | Worse |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for f in sorted(res["per_field"], key=lambda f: f["delta"] or 0, reverse=True):
+        if not f["improved"] and not f["worse"]:
+            continue
+        lines.append(
+            f"| {f['field']} | {_pct(f['base_accuracy'])} | {_pct(f['new_accuracy'])} "
+            f"| {_pts(f['delta'])} | {_pts_ci(f['delta_ci95'])} | {f['improved']} "
+            f"| {f['worse']} |"
+        )
+    return "\n".join(lines) + "\n"

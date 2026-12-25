@@ -8,6 +8,7 @@ hospital990 prepare        find pages and OCR them into the cache, in parallel (
 hospital990 extract        run the extractor on a split; writes predictions and traces
 hospital990 eval           score one or more runs of a config against the XML labels
 hospital990 report         print and save the per-field table of an eval
+hospital990 compare        paired before/after of two evals on the same filings
 hospital990 failures       export every failed field of an eval as a CSV to annotate
 hospital990 categories     count hand-assigned categories; writes docs/ERROR_ANALYSIS.md
 """
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import json
 import tempfile
 from collections.abc import Sequence
@@ -306,6 +308,50 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    from hospital990.evaluate import Row, compare, compare_markdown
+
+    root = Path(args.root)
+    ev_dir = root / "results" / "eval"
+    evs, rows = [], []
+    for name in (args.base, args.new):
+        ev = json.loads((ev_dir / f"{name}.json").read_text())
+        if ev["split"] == "test" and not args.final:
+            raise SystemExit(f"{name} is on the locked test split; pass --final")
+        evs.append(ev)
+        lines = (ev_dir / f"{name}.rows.jsonl").read_text().splitlines()
+        rows.append([Row(**json.loads(line)) for line in lines if line])
+    if evs[0]["split_sha256"] != evs[1]["split_sha256"]:
+        raise SystemExit("the two evals use different splits; compare like with like")
+    docs = sorted({r.filing_id for r in rows[0]})
+    if docs != sorted({r.filing_id for r in rows[1]}):
+        raise SystemExit("the two evals cover different filings; compare like with like")
+    res = compare(rows[0], rows[1], docs, iters=args.iterations)
+    res = {
+        "created_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "split": evs[0]["split"],
+        "split_sha256": evs[0]["split_sha256"],
+        **{
+            side: {
+                "name": name,
+                "runs": ev["runs"],
+                "config_hash": ev["config_hash"],
+                "models": ev["models"],
+                "accuracy": ev["overall"]["accuracy"],
+                "hallucination_rate": ev["overall"]["hallucination_rate"],
+            }
+            for side, name, ev in (("base", args.base, evs[0]), ("new", args.new, evs[1]))
+        },
+        **res,
+    }
+    name = args.name or f"compare_{args.base}_vs_{args.new}"
+    (ev_dir / f"{name}.json").write_text(json.dumps(res, indent=2) + "\n")
+    md = compare_markdown(res)
+    (ev_dir / f"{name}.md").write_text(md)
+    print(md)
+    return 0
+
+
 def cmd_failures(args: argparse.Namespace) -> int:
     from hospital990.config import RunConfig
     from hospital990.data.manifest import read_manifest
@@ -415,6 +461,14 @@ def build_parser() -> argparse.ArgumentParser:
     rp = sub.add_parser("report", help="print and save the per-field table of an eval")
     rp.add_argument("name", help="eval name under results/eval/")
     rp.set_defaults(func=cmd_report)
+
+    cp = sub.add_parser("compare", help="paired before/after of two evals on the same filings")
+    cp.add_argument("base", help="eval name of the baseline under results/eval/")
+    cp.add_argument("new", help="eval name of the change under results/eval/")
+    cp.add_argument("--name", help="output name (default compare_<base>_vs_<new>)")
+    cp.add_argument("--iterations", type=int, default=2000, help="bootstrap iterations")
+    cp.add_argument("--final", action="store_true", help="required for test-split evals")
+    cp.set_defaults(func=cmd_compare)
 
     fl = sub.add_parser("failures", help="export failed fields of an eval as a CSV")
     fl.add_argument("--eval", required=True, help="eval name under results/eval/")
