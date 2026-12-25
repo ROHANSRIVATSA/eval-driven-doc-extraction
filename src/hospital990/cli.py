@@ -43,7 +43,8 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
     p = _paths(args)
     entries = read_manifest(p["manifest"])
-    stats = fetch_manifest(entries, p["raw"])
+    kinds = ("xml",) if getattr(args, "xml_only", False) else ("xml", "pdf")
+    stats = fetch_manifest(entries, p["raw"], kinds=kinds)
     print(json.dumps(stats))
     return 0
 
@@ -448,9 +449,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     data = sub.add_parser("data", help="build and check the dataset")
     dsub = data.add_subparsers(dest="data_command", required=True)
-    dsub.add_parser("fetch", help="download manifest files, checking sha256").set_defaults(
-        func=cmd_fetch
+    fe = dsub.add_parser("fetch", help="download manifest files, checking sha256")
+    fe.add_argument(
+        "--xml-only", action="store_true", help="labels only (about 65 MB), to re-score results"
     )
+    fe.set_defaults(func=cmd_fetch)
     dsub.add_parser("align", help="check each PDF matches its XML").set_defaults(func=cmd_align)
     sp = dsub.add_parser("splits", help="freeze dev/calibration/test splits")
     sp.add_argument("--sizes", type=int, nargs=3, default=[150, 50, 100])
